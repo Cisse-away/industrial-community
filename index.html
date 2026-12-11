@@ -3777,7 +3777,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  const hints=['贡献源码与工具 ↗','共享数据与说明 ↗','共建接口与算法 ↗','沉淀实践与算例 ↗'];
  nodes.forEach((n,i)=>{const tag=document.createElement('span');tag.className='studio-meta';tag.textContent=hints[i];n.querySelector('.journey-node-copy').append(tag)});
  const panels=[
-  ['knowledge-core','button','<span class="knowledge-symbol" aria-hidden="true">▱<br>▱<br>▱</span><small>社区共建 · 持续积累</small><strong>开源知识库</strong><p>统一检索 · 关联复用</p><span class="knowledge-rule">保留来源、许可与版本</span><em>探索开放资源 ↗</em>'],
+  ['knowledge-core','button','<svg class="knowledge-symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 43 16 24 26 5 16Z"/><path d="m5 24 19 10 19-10M5 32l19 10 19-10"/></svg><small>社区共建 · 持续积累</small><strong>开源知识库</strong><p>统一检索 · 关联复用</p><span class="knowledge-rule">保留来源、许可与版本</span><em>探索开放资源 ↗</em>'],
   ['match-brief','section','<small>工程需求 / 设备监测</small><h3>找到适合场景的资源组合</h3><dl><dt>要解决什么</dt><dd>采集设备信号，观察运行趋势</dd><dt>需要哪些能力</dt><dd>监测界面、时序分析、设备接入</dd><dt>如何确认适用</dt><dd>核对接口、许可与验证算例</dd></dl><p>输出：供工程师确认的资源方案</p>'],
   ['assembly-steps','section','<strong>把资源连接成应用</strong><ol><li><b>01</b> 接口连接 <span>接入设备信号</span></li><li><b>02</b> 数据映射 <span>统一字段与单位</span></li><li><b>03</b> 能力集成 <span>组织界面与分析</span></li></ol>'],
   ['application-checks','section','<strong>应用前验证</strong><span>接口适配 · 数据校核 · 算例验证</span>'],
@@ -3820,18 +3820,19 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 </script>
 <!-- desktop-studio:end -->
 
+
 <!-- interactive-flow:start -->
 <style>.flow-map,.flow-note{display:none}
 #assembly-refined .studio-desktop .flow-map{display:block;position:absolute;inset:0;width:100%;height:430px;z-index:3;pointer-events:none;overflow:visible}
-#assembly-refined .flow-track{fill:none;stroke:#a5b9e5;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
-#assembly-refined .flow-packet{fill:none;stroke:#4534ff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 101;stroke-dashoffset:110;animation:resource-travel 2.4s ease-in-out 3 both}
+#assembly-refined .flow-track{fill:none;stroke:#8c9ac4;stroke-opacity:.38;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke-opacity .3s}
+#assembly-refined .flow-packet{fill:none;stroke:#6654ed;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 109;stroke-dashoffset:110;animation:resource-travel 3.2s ease-in-out 3 both;filter:drop-shadow(0 0 2px #7966f54d)}
 @keyframes resource-travel{0%{stroke-dashoffset:110;opacity:0}12%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 #assembly-refined .flow-map g{transition:opacity .25s}
 #assembly-refined .flow-inspecting .flow-map g{opacity:.16}
 #assembly-refined .flow-inspecting .flow-map g.flow-selected{opacity:1}
-#assembly-refined .flow-map g.flow-selected .flow-track{stroke:#4534ff;stroke-width:1.8}
-#assembly-refined .flow-map g.flow-selected .flow-packet{animation:resource-travel 1.8s ease-in-out 2 both}
-#assembly-refined#assembly-refined.cobalt-home .studio-desktop .journey-node.flow-selected{border-color:#695bff;box-shadow:0 0 0 3px #5144ff12,0 6px 16px #263b7610}
+#assembly-refined .flow-map g.flow-selected .flow-track{stroke:#7060ce;stroke-opacity:.75;stroke-width:1}
+#assembly-refined .flow-map g.flow-selected .flow-packet{animation:resource-travel 2.4s ease-in-out 2 both}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop .journey-node.flow-selected{border-color:#b8b1e5;box-shadow:0 8px 22px #313e6810}
 #assembly-refined .studio-desktop .journey-ai::before,#assembly-refined .studio-desktop .journey-machine::before{display:none}
 #assembly-refined .studio-desktop .flow-note{display:block;position:absolute;left:3%;right:3%;top:382px;z-index:4;font-size:10px;color:#657799;line-height:16px;text-align:right;pointer-events:none;letter-spacing:.2px}
 #assembly-refined .studio-desktop.flow-inspecting .flow-note{color:#4636d9}
@@ -3846,6 +3847,13 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #assembly-refined .flow-suspended .journey-node,#assembly-refined .flow-suspended .journey-ai b{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#assembly-refined .flow-packet{animation:none!important;display:none}#assembly-refined .flow-map g{transition:none}}
 @media(prefers-reduced-motion:reduce){#assembly-refined .studio-desktop .journey-node,#assembly-refined .studio-desktop .journey-ai b{animation:none!important}}
+/* Quiet surfaces let the content, rather than every container edge, lead. */
+#assembly-refined#assembly-refined.cobalt-home .journey.studio-desktop{border-color:#e2e5ec;background:radial-gradient(ellipse at 50% 45%,#f1f1fc 0%,#f7f8fb 60%,#f4f5f8 100%);box-shadow:0 16px 40px #29365306}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='0'] .journey-node,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-node{border-color:#e4e7ee;background:linear-gradient(145deg,#ffffffc9,#ffffff66);border-radius:14px;box-shadow:0 4px 16px #28365104}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='0'] .knowledge-core{border-color:#dadced;background:linear-gradient(145deg,#fff,#f0f0fa);box-shadow:0 14px 32px #4441730b,inset 0 1px 0 #fff;border-radius:20px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-ai,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .match-brief{border-color:#e1e3ed;background:linear-gradient(145deg,#ffffffde,#f4f4fa);box-shadow:0 8px 24px #34405d06;border-radius:16px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop .journey-ai b{border:1px solid #e2e1f1;background:linear-gradient(145deg,#fff,#efedf8);box-shadow:inset 0 1px 0 #fff;color:#5647c8}
+#assembly-refined#assembly-refined.cobalt-home .knowledge-symbol{width:44px;height:44px;display:block;transform:none;margin:0 0 10px;fill:none;stroke:#7065b6;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <script>(() => {
  const root=document.getElementById('assembly-refined');
@@ -3878,7 +3886,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  function highlight(i){
   hover=i;journey.classList.toggle('flow-inspecting',i>=0);
   nodes.forEach((n,j)=>n.classList.toggle('flow-selected',j===i));
-  [...svg.children].forEach(g=>g.classList.toggle('flow-selected',Number(g.dataset.flowResource)===i));
+  [...svg.children].forEach(g=>g.classList.toggle('flow-selected',i>=0&&Number(g.dataset.flowResource)===i));
   note.textContent=i<0?summaries[stage]:descriptions[stage][i];
  }
  function inspect(i){
@@ -3890,20 +3898,20 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   const next=Number(journey.dataset.step);if(next===stage)return;
   stage=next;svg.replaceChildren();
   if(stage===0){
-   route('M310 105 H340 V155 H370',0,.3);route('M690 105 H660 V155 H630',1,.65);
-   route('M310 279 H340 V235 H370',2,1);route('M690 279 H660 V235 H630',3,1.35);
+   route('M310 105 C342 105 338 155 370 155',0,.3);route('M690 105 C658 105 662 155 630 155',1,.65);
+   route('M310 279 C342 279 338 235 370 235',2,1);route('M690 279 C658 279 662 235 630 235',3,1.35);
   }else if(stage===1){
-   for(let i=0;i<4;i++)route(`M310 ${76+i*82} H345 V${155+i*25} H390`,i,.4+i*.4);
-   route('M700 120 H665 V170 H630',-1,.2);
-   route('M630 250 H665 V320 H700',-1,2.2);
+   for(let i=0;i<4;i++)route(`M310 ${76+i*82} C350 ${76+i*82} 350 ${155+i*25} 390 ${155+i*25}`,i,.4+i*.4);
+   route('M700 120 C665 120 665 170 630 170',-1,.2);
+   route('M630 250 C665 250 665 320 700 320',-1,2.2);
   }else if(stage===2){
    route('M210 150 H240',-1,.4);
    for(let i=0;i<4;i++)route(`M${335+i*180} 342 V326`,i,1+i*.4);
   }else{
    route('M720 158 H760',0,.3);
-   route('M760 210 H740 V260 H720',2,1);
+   route('M760 210 C735 210 745 260 720 260',2,1);
    route('M865 285 V314',1,1.7);
-   route('M865 357 V387 H295',3,2.4);
+   route('M865 357 V369 Q865 387 847 387 H295',3,2.4);
   }
   highlight(hover);
  }
