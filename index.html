@@ -3821,117 +3821,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 <!-- desktop-studio:end -->
 
 
-<!-- interactive-flow:start -->
-<style>.flow-map,.flow-note{display:none}
-#assembly-refined .studio-desktop .flow-map{display:block;position:absolute;inset:0;width:100%;height:430px;z-index:3;pointer-events:none;overflow:visible}
-#assembly-refined .flow-track{fill:none;stroke:#8c9ac4;stroke-opacity:.38;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke-opacity .3s}
-#assembly-refined .flow-packet{fill:none;stroke:#6654ed;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 109;stroke-dashoffset:110;animation:resource-travel 3.2s ease-in-out 3 both;filter:drop-shadow(0 0 2px #7966f54d)}
-@keyframes resource-travel{0%{stroke-dashoffset:110;opacity:0}12%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-#assembly-refined .flow-map g{transition:opacity .25s}
-#assembly-refined .flow-inspecting .flow-map g{opacity:.16}
-#assembly-refined .flow-inspecting .flow-map g.flow-selected{opacity:1}
-#assembly-refined .flow-map g.flow-selected .flow-track{stroke:#7060ce;stroke-opacity:.75;stroke-width:1}
-#assembly-refined .flow-map g.flow-selected .flow-packet{animation:resource-travel 2.4s ease-in-out 2 both}
-#assembly-refined#assembly-refined.cobalt-home .studio-desktop .journey-node.flow-selected{border-color:#b8b1e5;box-shadow:0 8px 22px #313e6810}
-#assembly-refined .studio-desktop .journey-ai::before,#assembly-refined .studio-desktop .journey-machine::before{display:none}
-#assembly-refined .studio-desktop .flow-note{display:block;position:absolute;left:3%;right:3%;top:382px;z-index:4;font-size:10px;color:#657799;line-height:16px;text-align:right;pointer-events:none;letter-spacing:.2px}
-#assembly-refined .studio-desktop.flow-inspecting .flow-note{color:#4636d9}
-#assembly-refined .flow-suspended .flow-packet{animation-play-state:paused}
-#assembly-refined .studio-desktop[data-step='1'] .journey-ai b{animation:capability-arrival 1.8s ease-in-out 3}
-#assembly-refined .studio-desktop[data-step='2'] .journey-node{animation:capability-arrival 1.4s ease-in-out 1 both}
-#assembly-refined .studio-desktop[data-step='2'] [data-resource='0']{animation-delay:1s}
-#assembly-refined .studio-desktop[data-step='2'] [data-resource='1']{animation-delay:1.4s}
-#assembly-refined .studio-desktop[data-step='2'] [data-resource='2']{animation-delay:1.8s}
-#assembly-refined .studio-desktop[data-step='2'] [data-resource='3']{animation-delay:2.2s}
-@keyframes capability-arrival{0%,100%{filter:brightness(1)}50%{filter:brightness(1.06);box-shadow:0 0 0 3px #5144ff20,0 0 20px #5144ff18}}
-#assembly-refined .flow-suspended .journey-node,#assembly-refined .flow-suspended .journey-ai b{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){#assembly-refined .flow-packet{animation:none!important;display:none}#assembly-refined .flow-map g{transition:none}}
-@media(prefers-reduced-motion:reduce){#assembly-refined .studio-desktop .journey-node,#assembly-refined .studio-desktop .journey-ai b{animation:none!important}}
-/* Quiet surfaces let the content, rather than every container edge, lead. */
-#assembly-refined#assembly-refined.cobalt-home .journey.studio-desktop{border-color:#e2e5ec;background:radial-gradient(ellipse at 50% 45%,#f1f1fc 0%,#f7f8fb 60%,#f4f5f8 100%);box-shadow:0 16px 40px #29365306}
-#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='0'] .journey-node,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-node{border-color:#e4e7ee;background:linear-gradient(145deg,#ffffffc9,#ffffff66);border-radius:14px;box-shadow:0 4px 16px #28365104}
-#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='0'] .knowledge-core{border-color:#dadced;background:linear-gradient(145deg,#fff,#f0f0fa);box-shadow:0 14px 32px #4441730b,inset 0 1px 0 #fff;border-radius:20px}
-#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-ai,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .match-brief{border-color:#e1e3ed;background:linear-gradient(145deg,#ffffffde,#f4f4fa);box-shadow:0 8px 24px #34405d06;border-radius:16px}
-#assembly-refined#assembly-refined.cobalt-home .studio-desktop .journey-ai b{border:1px solid #e2e1f1;background:linear-gradient(145deg,#fff,#efedf8);box-shadow:inset 0 1px 0 #fff;color:#5647c8}
-#assembly-refined#assembly-refined.cobalt-home .knowledge-symbol{width:44px;height:44px;display:block;transform:none;margin:0 0 10px;fill:none;stroke:#7065b6;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-</style>
-<script>(() => {
- const root=document.getElementById('assembly-refined');
- const journey=root?.querySelector('.journey');
- if(!journey)return;
- const nodes=[...journey.querySelectorAll('[data-resource]')];
- const ns='http://www.w3.org/2000/svg';
- const svg=document.createElementNS(ns,'svg');
- svg.setAttribute('viewBox','0 0 1000 430');
- svg.setAttribute('preserveAspectRatio','none');
- svg.setAttribute('aria-hidden','true');
- svg.classList.add('flow-map');
- journey.append(svg);
- const note=document.createElement('div');note.className='flow-note';journey.append(note);
- const descriptions=[
-  ['开放源码，复用已有的软件基础','共享数据，让分析有据可循','连接设备与算法，扩展软件能力','沉淀工程经验，帮助后续验证'],
-  ['应用框架 → 搭建设备监测界面','时序数据 → 描述设备运行趋势','设备接口 → 接入设备信号','验证算例 → 提供结果校核依据'],
-  ['应用框架负责界面与交互','运行数据支撑趋势分析','设备接口连接现场信号','验证依据帮助工程师校核结果'],
-  ['界面呈现设备运行状态','运行数据支持持续分析','设备信号返回监测软件','验证与改进沉淀为新的工程知识']
- ];
- const summaries=['开放共享 · 四类资源共同积累','需求牵引 · 关联适合场景的资源','能力组合 · 资源协同形成应用','实践回流 · 让使用成果成为新的贡献'];
- let stage=-1,hover=-1;
- function route(d,resource,delay){
-  const g=document.createElementNS(ns,'g');g.dataset.flowResource=resource;
-  for(const kind of ['track','packet']){
-   const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('pathLength','100');p.setAttribute('vector-effect','non-scaling-stroke');p.classList.add('flow-'+kind);p.style.animationDelay=delay+'s';g.append(p);
-  }
-  svg.append(g);
- }
- function highlight(i){
-  hover=i;journey.classList.toggle('flow-inspecting',i>=0);
-  nodes.forEach((n,j)=>n.classList.toggle('flow-selected',j===i));
-  [...svg.children].forEach(g=>g.classList.toggle('flow-selected',i>=0&&Number(g.dataset.flowResource)===i));
-  note.textContent=i<0?summaries[stage]:descriptions[stage][i];
- }
- function inspect(i){
-  // Reuse the existing carousel's pause action while a resource is inspected.
-  root.querySelector(`[data-stage="${stage}"]`)?.click();
-  highlight(i);
- }
- function render(){
-  const next=Number(journey.dataset.step);if(next===stage)return;
-  stage=next;svg.replaceChildren();
-  if(stage===0){
-   route('M310 105 C342 105 338 155 370 155',0,.3);route('M690 105 C658 105 662 155 630 155',1,.65);
-   route('M310 279 C342 279 338 235 370 235',2,1);route('M690 279 C658 279 662 235 630 235',3,1.35);
-  }else if(stage===1){
-   for(let i=0;i<4;i++)route(`M310 ${76+i*82} C350 ${76+i*82} 350 ${155+i*25} 390 ${155+i*25}`,i,.4+i*.4);
-   route('M700 120 C665 120 665 170 630 170',-1,.2);
-   route('M630 250 C665 250 665 320 700 320',-1,2.2);
-  }else if(stage===2){
-   route('M210 150 H240',-1,.4);
-   for(let i=0;i<4;i++)route(`M${335+i*180} 342 V326`,i,1+i*.4);
-  }else{
-   route('M720 158 H760',0,.3);
-   route('M760 210 C735 210 745 260 720 260',2,1);
-   route('M865 285 V314',1,1.7);
-   route('M865 357 V369 Q865 387 847 387 H295',3,2.4);
-  }
-  highlight(hover);
- }
- nodes.forEach((node,i)=>{
-  node.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')inspect(i)});
-  node.addEventListener('pointerleave',()=>highlight(-1));
-  node.addEventListener('focus',()=>inspect(i));
-  node.addEventListener('blur',()=>highlight(-1));
- });
- const feedback=journey.querySelector('.journey-return');
- feedback?.addEventListener('pointerenter',()=>highlight(3));
- feedback?.addEventListener('pointerleave',()=>highlight(-1));
- feedback?.addEventListener('focus',()=>highlight(3));
- feedback?.addEventListener('blur',()=>highlight(-1));
- new MutationObserver(render).observe(journey,{attributes:true,attributeFilter:['data-step']});
- document.addEventListener('visibilitychange',()=>journey.classList.toggle('flow-suspended',document.hidden));
- render();
-})();
-</script>
-<!-- interactive-flow:end -->
+
 <!-- software-workbench:start -->
 <style>#assembly-refined#assembly-refined.cobalt-home .journey-complete-app{display:none!important}
 #assembly-refined#assembly-refined.cobalt-home .software-workbench{position:relative;width:100%;height:220px;background:#f5f7fb;border:1px solid #d7deeb;border-radius:8px;overflow:hidden;color:#26334b;font:10px/1.5 Arial,"Microsoft YaHei",sans-serif;box-shadow:0 12px 25px #25334e12;text-align:left}
@@ -4034,5 +3924,155 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 })();
 </script>
 <!-- software-workbench:end -->
+
+<!-- interactive-flow:start -->
+<style>.flow-map,.flow-note{display:none}
+#assembly-refined .studio-desktop .flow-map{display:block;position:absolute;inset:0;width:100%;height:430px;z-index:3;pointer-events:none;overflow:visible}
+#assembly-refined .flow-band{fill:none;stroke-opacity:.22;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;transition:stroke-opacity .3s}
+#assembly-refined .flow-track{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke-opacity .3s}
+#assembly-refined .flow-packet{fill:none;stroke:#7b75da;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:17 93;stroke-dashoffset:110;animation:resource-travel 3.2s ease-in-out 3 both}
+@keyframes resource-travel{0%{stroke-dashoffset:110;opacity:0}12%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+#assembly-refined .flow-map g{transition:opacity .25s}
+#assembly-refined .flow-inspecting .flow-map g{opacity:.16}
+#assembly-refined .flow-inspecting .flow-map g.flow-selected{opacity:1}
+#assembly-refined .flow-map g.flow-selected .flow-band{stroke-opacity:.43}
+#assembly-refined .flow-map g.flow-selected .flow-track{stroke:#fff;stroke-opacity:.8;stroke-width:1.5}
+#assembly-refined .flow-map g.flow-selected .flow-packet{animation:resource-travel 2.4s ease-in-out 2 both}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop .journey-node.flow-selected{border-color:#b8b1e5;box-shadow:0 8px 22px #313e6810}
+#assembly-refined .studio-desktop .journey-ai::before,#assembly-refined .studio-desktop .journey-machine::before{display:none}
+#assembly-refined .studio-desktop .flow-note{display:block;position:absolute;left:3%;right:3%;top:382px;z-index:4;font-size:10px;color:#657799;line-height:16px;text-align:right;pointer-events:none;letter-spacing:.2px}
+#assembly-refined .studio-desktop.flow-inspecting .flow-note{color:#4636d9}
+#assembly-refined .flow-suspended .flow-packet{animation-play-state:paused}
+#assembly-refined .studio-desktop[data-step='1'] .journey-ai b{animation:capability-arrival 1.8s ease-in-out 3}
+#assembly-refined .studio-desktop[data-step='2'] .journey-node{animation:capability-arrival 1.4s ease-in-out 1 both}
+#assembly-refined .studio-desktop[data-step='2'] [data-resource='0']{animation-delay:1s}
+#assembly-refined .studio-desktop[data-step='2'] [data-resource='1']{animation-delay:1.4s}
+#assembly-refined .studio-desktop[data-step='2'] [data-resource='2']{animation-delay:1.8s}
+#assembly-refined .studio-desktop[data-step='2'] [data-resource='3']{animation-delay:2.2s}
+@keyframes capability-arrival{0%,100%{filter:brightness(1)}50%{filter:brightness(1.06);box-shadow:0 0 0 3px #5144ff20,0 0 20px #5144ff18}}
+#assembly-refined .flow-suspended .journey-node,#assembly-refined .flow-suspended .journey-ai b{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#assembly-refined .flow-packet{animation:none!important;display:none}#assembly-refined .flow-map g{transition:none}}
+@media(prefers-reduced-motion:reduce){#assembly-refined .studio-desktop .journey-node,#assembly-refined .studio-desktop .journey-ai b{animation:none!important}}
+/* Quiet surfaces let the content, rather than every container edge, lead. */
+#assembly-refined#assembly-refined.cobalt-home .journey.studio-desktop{border-color:#e2e5ec;background:radial-gradient(ellipse at 50% 45%,#f1f1fc 0%,#f7f8fb 60%,#f4f5f8 100%);box-shadow:0 16px 40px #29365306}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='0'] .journey-node,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-node{border-color:#e4e7ee;background:linear-gradient(145deg,#ffffffc9,#ffffff66);border-radius:14px;box-shadow:0 4px 16px #28365104}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='0'] .knowledge-core{border-color:#dadced;background:linear-gradient(145deg,#fff,#f0f0fa);box-shadow:0 14px 32px #4441730b,inset 0 1px 0 #fff;border-radius:20px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-ai,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .match-brief{border-color:#e1e3ed;background:linear-gradient(145deg,#ffffffde,#f4f4fa);box-shadow:0 8px 24px #34405d06;border-radius:16px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop .journey-ai b{border:1px solid #e2e1f1;background:linear-gradient(145deg,#fff,#efedf8);box-shadow:inset 0 1px 0 #fff;color:#5647c8}
+#assembly-refined#assembly-refined.cobalt-home .knowledge-symbol{width:44px;height:44px;display:block;transform:none;margin:0 0 10px;fill:none;stroke:#7065b6;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+/* A ribbon carries the relationship; the receiving surface responds in place. */
+#assembly-refined .studio-desktop[data-step='0'] .knowledge-core{animation:knowledge-receive 3.2s ease-in-out 3 .8s}
+@keyframes knowledge-receive{0%,100%{box-shadow:0 14px 32px #4441730b,inset 0 1px 0 #fff}55%{box-shadow:0 14px 32px #6254be19,0 0 0 5px #8171db0c,inset 0 1px 0 #fff;border-color:#bfb5e8}}
+#assembly-refined .studio-desktop[data-step='1'] .flow-map g[data-flow-resource]{animation:match-ribbon 4.8s ease-in-out 2;animation-delay:var(--flow-delay)}
+@keyframes match-ribbon{0%,65%,100%{opacity:.3}18%,42%{opacity:1}}
+#assembly-refined .studio-desktop[data-step='1'] .journey-node{animation:match-resource 4.8s ease-in-out 2}
+#assembly-refined .studio-desktop[data-step='1'] [data-resource='0']{animation-delay:.4s}
+#assembly-refined .studio-desktop[data-step='1'] [data-resource='1']{animation-delay:.8s}
+#assembly-refined .studio-desktop[data-step='1'] [data-resource='2']{animation-delay:1.2s}
+#assembly-refined .studio-desktop[data-step='1'] [data-resource='3']{animation-delay:1.6s}
+@keyframes match-resource{0%,65%,100%{box-shadow:0 4px 16px #28365104}18%,42%{border-color:#b9b1e2;box-shadow:0 7px 22px #6152ad14}}
+#assembly-refined .studio-desktop.flow-inspecting .flow-map g{animation:none;opacity:.16}
+#assembly-refined .studio-desktop.flow-inspecting .flow-map g.flow-selected{opacity:1}
+#assembly-refined .studio-desktop.flow-inspecting .journey-node{animation:none}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop.flow-inspecting .journey-node.flow-selected{border-color:#b5a8e4;box-shadow:0 8px 24px #6152ad1a}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .sw-toolbar{animation:software-receive 1.5s ease-in-out 1 1s}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .sw-trend{animation:software-receive 1.5s ease-in-out 1 1.4s}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .sw-equipment{animation:software-receive 1.5s ease-in-out 1 1.8s}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .sw-status{animation:software-receive 1.5s ease-in-out 1 2.2s}
+@keyframes software-receive{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 2px #9e92de80,0 5px 18px #7e6ac91a;background:#f2efff}}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'][data-flow-focus='0'] .sw-toolbar,
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'][data-flow-focus='1'] .sw-trend,
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'][data-flow-focus='2'] .sw-equipment,
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'][data-flow-focus='3'] .sw-status{animation:none;background:#f2efff;box-shadow:inset 0 0 0 1px #b3a7e5;border-radius:5px}
+#assembly-refined .studio-desktop.flow-suspended .flow-map g,#assembly-refined .studio-desktop.flow-suspended .knowledge-core,
+#assembly-refined .studio-desktop.flow-suspended .sw-toolbar,#assembly-refined .studio-desktop.flow-suspended .sw-trend,#assembly-refined .studio-desktop.flow-suspended .sw-equipment,#assembly-refined .studio-desktop.flow-suspended .sw-status{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#assembly-refined .studio-desktop .flow-map g,#assembly-refined .studio-desktop .knowledge-core,
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop .sw-toolbar,#assembly-refined#assembly-refined.cobalt-home .studio-desktop .sw-trend,#assembly-refined#assembly-refined.cobalt-home .studio-desktop .sw-equipment,#assembly-refined#assembly-refined.cobalt-home .studio-desktop .sw-status{animation:none!important}}
+</style>
+<script>(() => {
+ const root=document.getElementById('assembly-refined');
+ const journey=root?.querySelector('.journey');
+ if(!journey)return;
+ const nodes=[...journey.querySelectorAll('[data-resource]')];
+ const ns='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 0 1000 430');
+ svg.setAttribute('preserveAspectRatio','none');
+ svg.setAttribute('aria-hidden','true');
+ svg.classList.add('flow-map');
+ journey.append(svg);
+ const note=document.createElement('div');note.className='flow-note';journey.append(note);
+ const descriptions=[
+  ['开放源码，复用已有的软件基础','共享数据，让分析有据可循','连接设备与算法，扩展软件能力','沉淀工程经验，帮助后续验证'],
+  ['应用框架 → 搭建设备监测界面','时序数据 → 描述设备运行趋势','设备接口 → 接入设备信号','验证算例 → 提供结果校核依据'],
+  ['应用框架负责界面与交互','运行数据支撑趋势分析','设备接口连接现场信号','验证依据帮助工程师校核结果'],
+  ['界面呈现设备运行状态','运行数据支持持续分析','设备信号返回监测软件','验证与改进沉淀为新的工程知识']
+ ];
+ const summaries=['开放共享 · 四类资源共同积累','需求牵引 · 关联适合场景的资源','能力组合 · 资源协同形成应用','实践回流 · 让使用成果成为新的贡献'];
+ let stage=-1,hover=-1;
+ function route(d,resource,delay){
+  const g=document.createElementNS(ns,'g');g.dataset.flowResource=resource;
+  g.style.setProperty('--flow-delay',delay+'s');
+  const defs=document.createElementNS(ns,'defs'),gradient=document.createElementNS(ns,'linearGradient');
+  const gradientId='resource-ribbon-'+stage+'-'+svg.children.length;
+  gradient.setAttribute('id',gradientId);gradient.setAttribute('gradientUnits','userSpaceOnUse');
+  gradient.setAttribute('x1','0');gradient.setAttribute('y1','0');gradient.setAttribute('x2','1000');gradient.setAttribute('y2','430');
+  [['0%','#7a94ec'],['50%','#7065df'],['100%','#88b9dc']].forEach(([offset,color])=>{const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color',color);gradient.append(stop)});
+  defs.append(gradient);g.append(defs);
+  for(const kind of ['band','track','packet']){
+   const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('pathLength','100');p.classList.add('flow-'+kind);if(kind==='band')p.setAttribute('stroke','url(#'+gradientId+')');p.style.animationDelay=delay+'s';g.append(p);
+  }
+  svg.append(g);
+ }
+ function highlight(i){
+  hover=i;journey.classList.toggle('flow-inspecting',i>=0);
+  journey.dataset.flowFocus=String(i);
+  nodes.forEach((n,j)=>n.classList.toggle('flow-selected',j===i));
+  [...svg.children].forEach(g=>g.classList.toggle('flow-selected',i>=0&&Number(g.dataset.flowResource)===i));
+  note.textContent=i<0?summaries[stage]:descriptions[stage][i];
+ }
+ function inspect(i){
+  // Reuse the existing carousel's pause action while a resource is inspected.
+  root.querySelector(`[data-stage="${stage}"]`)?.click();
+  highlight(i);
+ }
+ function render(){
+  const next=Number(journey.dataset.step);if(next===stage)return;
+  stage=next;svg.replaceChildren();
+  if(stage===0){
+   route('M310 105 C342 105 338 155 370 155',0,.3);route('M690 105 C658 105 662 155 630 155',1,.65);
+   route('M310 279 C342 279 338 235 370 235',2,1);route('M690 279 C658 279 662 235 630 235',3,1.35);
+  }else if(stage===1){
+   for(let i=0;i<4;i++)route(`M310 ${76+i*82} C350 ${76+i*82} 350 ${155+i*25} 390 ${155+i*25}`,i,.4+i*.4);
+   route('M700 120 C665 120 665 170 630 170',-1,.2);
+   route('M630 250 C665 250 665 320 700 320',-1,2.2);
+  }else if(stage===2){
+   route('M210 150 H240',-1,.4);
+   for(let i=0;i<4;i++)route(`M${335+i*180} 342 V326`,i,1+i*.4);
+  }else{
+   route('M720 158 H760',0,.3);
+   route('M760 210 C735 210 745 260 720 260',2,1);
+   route('M865 285 V314',1,1.7);
+   route('M865 357 V369 Q865 387 847 387 H295',3,2.4);
+  }
+  highlight(hover);
+ }
+ nodes.forEach((node,i)=>{
+  node.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')inspect(i)});
+  node.addEventListener('pointerleave',()=>highlight(-1));
+  node.addEventListener('focus',()=>inspect(i));
+  node.addEventListener('blur',()=>highlight(-1));
+ });
+ const feedback=journey.querySelector('.journey-return');
+ feedback?.addEventListener('pointerenter',()=>highlight(3));
+ feedback?.addEventListener('pointerleave',()=>highlight(-1));
+ feedback?.addEventListener('focus',()=>highlight(3));
+ feedback?.addEventListener('blur',()=>highlight(-1));
+ new MutationObserver(render).observe(journey,{attributes:true,attributeFilter:['data-step']});
+ document.addEventListener('visibilitychange',()=>journey.classList.toggle('flow-suspended',document.hidden));
+ render();
+})();
+</script>
+<!-- interactive-flow:end -->
 </body>
 </html>
