@@ -3925,12 +3925,13 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 </script>
 <!-- software-workbench:end -->
 
+
 <!-- interactive-flow:start -->
 <style>.flow-map,.flow-note{display:none}
 #assembly-refined .studio-desktop .flow-map{display:block;position:absolute;inset:0;width:100%;height:430px;z-index:3;pointer-events:none;overflow:visible}
-#assembly-refined .flow-band{fill:none;stroke-opacity:.22;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;transition:stroke-opacity .3s}
-#assembly-refined .flow-track{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke-opacity .3s}
-#assembly-refined .flow-packet{fill:none;stroke:#7b75da;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:17 93;stroke-dashoffset:110;animation:resource-travel 3.2s ease-in-out 3 both}
+#assembly-refined .flow-band{fill:none;stroke-opacity:.22;stroke-width:12;stroke-linecap:butt;stroke-linejoin:round;transition:stroke-opacity .3s}
+#assembly-refined .flow-track{fill:none;stroke:#fff;stroke-opacity:.4;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;transition:stroke-opacity .3s}
+#assembly-refined .flow-packet{fill:none;stroke:#7b75da;stroke-width:5;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:20 90;stroke-dashoffset:110;animation:resource-travel 3.2s ease-in-out 3 both}
 @keyframes resource-travel{0%{stroke-dashoffset:110;opacity:0}12%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 #assembly-refined .flow-map g{transition:opacity .25s}
 #assembly-refined .flow-inspecting .flow-map g{opacity:.16}
@@ -4018,9 +4019,25 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   gradient.setAttribute('id',gradientId);gradient.setAttribute('gradientUnits','userSpaceOnUse');
   gradient.setAttribute('x1','0');gradient.setAttribute('y1','0');gradient.setAttribute('x2','1000');gradient.setAttribute('y2','430');
   [['0%','#7a94ec'],['50%','#7065df'],['100%','#88b9dc']].forEach(([offset,color])=>{const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color',color);gradient.append(stop)});
-  defs.append(gradient);g.append(defs);
+  // Follow each route's own direction, including vertical and returning paths.
+  let x=0,y=0,start;
+  for(const command of d.match(/[MHVCQ][^MHVCQ]*/g)){
+   const values=command.slice(1).match(/-?\d+(?:\.\d+)?/g).map(Number);
+   if(command[0]==='H')x=values[0];else if(command[0]==='V')y=values[0];else [x,y]=values.slice(-2);
+   if(!start)start=[x,y];
+  }
+  const fade=document.createElementNS(ns,'linearGradient');
+  fade.setAttribute('id',gradientId+'-fade');fade.setAttribute('gradientUnits','userSpaceOnUse');
+  fade.setAttribute('x1',String(start[0]));fade.setAttribute('y1',String(start[1]));fade.setAttribute('x2',String(x));fade.setAttribute('y2',String(y));
+  [['0%',0],['18%',1],['82%',1],['100%',0]].forEach(([offset,opacity])=>{const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color','#fff');stop.setAttribute('stop-opacity',String(opacity));fade.append(stop)});
+  const mask=document.createElementNS(ns,'mask');mask.setAttribute('id',gradientId+'-mask');mask.setAttribute('maskUnits','userSpaceOnUse');mask.setAttribute('x','-20');mask.setAttribute('y','-20');mask.setAttribute('width','1040');mask.setAttribute('height','470');
+  const maskPath=document.createElementNS(ns,'path');maskPath.setAttribute('d',d);maskPath.setAttribute('fill','none');maskPath.setAttribute('stroke','url(#'+gradientId+'-fade)');maskPath.setAttribute('stroke-width','32');mask.append(maskPath);
+  const soft=document.createElementNS(ns,'filter');soft.setAttribute('id',gradientId+'-soft');soft.setAttribute('filterUnits','userSpaceOnUse');soft.setAttribute('x','0');soft.setAttribute('y','0');soft.setAttribute('width','1000');soft.setAttribute('height','430');
+  const blur=document.createElementNS(ns,'feGaussianBlur');blur.setAttribute('stdDeviation','1.2');soft.append(blur);
+  for(const definition of [gradient,fade,mask,soft])defs.append(definition);
+  g.append(defs);
   for(const kind of ['band','track','packet']){
-   const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('pathLength','100');p.classList.add('flow-'+kind);if(kind==='band')p.setAttribute('stroke','url(#'+gradientId+')');p.style.animationDelay=delay+'s';g.append(p);
+   const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('pathLength','100');p.setAttribute('mask','url(#'+gradientId+'-mask)');p.classList.add('flow-'+kind);if(kind==='band')p.setAttribute('stroke','url(#'+gradientId+')');if(kind==='packet')p.setAttribute('filter','url(#'+gradientId+'-soft)');p.style.animationDelay=delay+'s';g.append(p);
   }
   svg.append(g);
  }
