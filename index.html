@@ -3882,6 +3882,27 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #assembly-refined#assembly-refined.cobalt-home .practice-outputs{font-size:9px;line-height:2.1}
 #assembly-refined#assembly-refined.cobalt-home .practice-outputs b{font-weight:500;color:#52617a}
 #assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .plan-items strong{font-size:9px;white-space:nowrap}
+/* A contribution packet returns to the same library, rather than a bare return label. */
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .journey-return{left:39%;top:338px;width:55%;height:56px;padding:7px 12px;display:flex;align-items:center;gap:11px;text-align:left;border:1px solid #ddd9ed;border-radius:11px;background:linear-gradient(115deg,#fff,#f1eff9);box-shadow:0 5px 16px #55516a08;cursor:pointer}
+#assembly-refined .return-package{position:relative;display:block;flex:none;width:35px;height:36px}
+#assembly-refined .return-package i{position:absolute;inset:1px 7px 3px 1px;border:1px solid #d4cce9;border-radius:4px;background:#f1eef9;transform:rotate(-12deg)}
+#assembly-refined .return-package i+i{transform:rotate(9deg);inset:2px 3px 1px 5px;background:#faf9ff}
+#assembly-refined .return-package svg{position:absolute;inset:5px 7px;width:23px;height:28px;fill:#fff;stroke:#8b7fb2;stroke-width:1.3;stroke-linejoin:round}
+#assembly-refined .return-content{display:flex;flex-direction:column;gap:5px;min-width:0}
+#assembly-refined .return-content strong{font-size:11px;font-weight:500;color:#4f4a68;line-height:1.4}
+#assembly-refined .return-artifacts{display:flex;gap:5px}
+#assembly-refined .return-artifacts i{font-style:normal;font-size:8px;line-height:1.6;color:#827898;background:#eeebf6;border:1px solid #e5e0f0;border-radius:4px;padding:0 5px}
+#assembly-refined .return-action{margin-left:auto;font-size:10px;color:#6652ae;white-space:nowrap;line-height:1.8}
+#assembly-refined .return-action small{display:block;font-size:8px;color:#9a91ac;font-weight:400}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .knowledge-return{left:3%;top:340px;width:28%;height:54px;display:flex;align-items:center;gap:10px;padding:7px 11px;border:1px solid #dad6ec;border-radius:10px;background:linear-gradient(120deg,#f4f1fc,#fafbff);color:#66578b;text-align:left;box-shadow:0 4px 12px #51477706}
+#assembly-refined .knowledge-return svg{width:29px;height:29px;flex:none;fill:#e9e3f5;stroke:#9b8cbd;stroke-width:1.8;stroke-linejoin:round}
+#assembly-refined .knowledge-return>span{display:flex;flex-direction:column;gap:1px}
+#assembly-refined .knowledge-return small{font-size:7px;color:#9b90ac;line-height:1.4}
+#assembly-refined .knowledge-return strong{font-size:12px;font-weight:500;line-height:1.5}
+#assembly-refined .knowledge-return em{font-size:8px;font-style:normal;color:#968ba8;line-height:1.4}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .return-label{display:block;left:31%;width:8%;top:348px;text-align:center;font-size:8px;color:#a399b7;letter-spacing:.5px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .journey-return:hover,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .knowledge-return:hover{border-color:#b8abd7;box-shadow:0 5px 18px #7b6b9e12}
+#assembly-refined#assembly-refined.cobalt-home .journey-compact .journey-return .return-package,#assembly-refined#assembly-refined.cobalt-home .journey-compact .journey-return .return-content,#assembly-refined#assembly-refined.cobalt-home .journey-compact .journey-return .return-action small{display:none}
 </style>
 <script>(() => {
  const root=document.getElementById('assembly-refined'),journey=root.querySelector('.journey');
@@ -3899,7 +3920,8 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   ['application-workspace','section','<h3>让软件进入工程实践 <span>APP-01</span></h3><p>配置与验证 → 连接现场 → 形成运行反馈</p>'],
   ['application-feedback','section','<small>03 / 运行反馈</small><strong>留下可复用的成果</strong><span class="practice-outputs"><b>监测记录</b> 温振与工况<br><b>问题反馈</b> 异常与复现<br><b>改进算例</b> 修复与对照</span><em>整理后贡献回同一个资源库</em>'],
   ['application-input','section','<small>输入 · APP-01</small><strong>设备监测软件</strong><span>由 M-01 资源方案组合</span>'],
-  ['knowledge-return','button','<span>↳</span> 改进回到开源资源库']
+  ['knowledge-return','button','<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 43 16 24 26 5 16Z"/><path d="m5 24 19 10 19-10M5 32l19 10 19-10"/></svg><span><small>同一个库 · L-01</small><strong>开源资源库</strong><em>积累新版本，供下一次复用</em></span>'],
+  ['return-label','div','归档复用']
  ];
  panels.forEach(([name,tag,html])=>{const panel=document.createElement(tag);panel.className='stage-enrichment '+name;panel.innerHTML=html;if(tag==='button'){panel.type='button';panel.dataset.destination='resources'}journey.append(panel)});
  journey.querySelector('.plan-continue')?.addEventListener('click',()=>root.querySelector('[data-stage="2"]').click());
@@ -3911,6 +3933,8 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   journey.classList.toggle('studio-desktop',active);
   if(!active)return;
   const stage=Number(journey.dataset.step);
+  const contribution=journey.querySelector('.journey-return');
+  if(contribution && !contribution.querySelector('.return-package'))contribution.innerHTML='<span class="return-package" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 24 28"><path d="M5 2h9l5 5v19H5Z M14 2v6h5 M8 13h8 M8 17h8 M8 21h5"/></svg></span><span class="return-content"><strong>将工程成果整理为一次贡献</strong><span class="return-artifacts"><i>监测记录</i><i>问题反馈</i><i>改进算例</i></span></span><span class="return-action">提交贡献 ↗<small>附来源 · 许可 · 版本</small></span>';
   nodes.forEach((n,i)=>{
    const col=i%2,row=Math.floor(i/2);let x,y,w,h;
    if(stage===0){x=3+col*66;y=28+row*174;w=28;h=154;}
@@ -4047,6 +4071,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 })();
 </script>
 <!-- software-workbench:end -->
+
 
 
 
@@ -4197,8 +4222,8 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
    route('M310 190 H370',0,.3);
    route('M550 190 H580',3,.8);
    route('M760 190 H790',2,1.3);
-   route('M875 289 V326',1,1.8);
-   route('M680 354 V369 Q680 387 662 387 H295',3,2.4);
+   route('M875 289 C875 311 850 318 850 338',1,1.8);
+   route('M390 372 C361 372 342 372 310 372',3,2.4);
   }
   highlight(hover);
  }
