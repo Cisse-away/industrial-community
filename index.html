@@ -3932,5 +3932,107 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 })();
 </script>
 <!-- interactive-flow:end -->
+<!-- software-workbench:start -->
+<style>#assembly-refined#assembly-refined.cobalt-home .journey-complete-app{display:none!important}
+#assembly-refined#assembly-refined.cobalt-home .software-workbench{position:relative;width:100%;height:220px;background:#f5f7fb;border:1px solid #d7deeb;border-radius:8px;overflow:hidden;color:#26334b;font:10px/1.5 Arial,"Microsoft YaHei",sans-serif;box-shadow:0 12px 25px #25334e12;text-align:left}
+#assembly-refined#assembly-refined.cobalt-home .software-workbench *{box-sizing:border-box}
+#assembly-refined#assembly-refined.cobalt-home .software-workbench header.sw-chrome{display:flex;align-items:center;flex-wrap:nowrap;gap:7px;height:30px;padding:0 10px;margin:0;border:0;border-bottom:1px solid #e3e7ef;background:#fff;grid-column:auto;width:100%;min-height:0}
+#assembly-refined#assembly-refined.cobalt-home .sw-logo{display:grid;place-items:center;background:#5145d5;color:#fff;width:18px;height:18px;border-radius:5px;font-size:13px}
+#assembly-refined#assembly-refined.cobalt-home .sw-chrome strong{font-size:11px;white-space:nowrap}
+#assembly-refined#assembly-refined.cobalt-home .sw-demo{font-size:8px;color:#727a95;background:#f0f1f8;border-radius:3px;padding:1px 5px;white-space:nowrap}
+#assembly-refined#assembly-refined.cobalt-home .sw-chrome-end{margin-left:auto;font-size:8px;color:#8892a6;white-space:nowrap}
+#assembly-refined#assembly-refined.cobalt-home .sw-chrome-end i{font-style:normal;color:#58637c;margin-left:12px}
+#assembly-refined#assembly-refined.cobalt-home .sw-layout{display:grid;grid-template-columns:84px minmax(0,1fr);height:calc(100% - 48px)}
+#assembly-refined#assembly-refined.cobalt-home .sw-nav{position:relative;background:#fcfdff;border-right:1px solid #e3e7ef;padding:12px 6px}
+#assembly-refined#assembly-refined.cobalt-home .sw-nav>small{display:block;font-size:7px;letter-spacing:1px;color:#9aa3b6;margin:0 7px 11px}
+#assembly-refined#assembly-refined.cobalt-home .software-workbench .sw-nav button{display:block;width:100%;padding:7px 5px;border:0;border-radius:5px;background:none;color:#6d7890;font-size:9px;text-align:left;white-space:nowrap;margin:3px 0;cursor:pointer}
+#assembly-refined#assembly-refined.cobalt-home .sw-nav button span{margin-right:5px}
+#assembly-refined#assembly-refined.cobalt-home .software-workbench .sw-nav button[aria-pressed=true]{color:#5745c7;background:#eeebfd;font-weight:600}
+#assembly-refined#assembly-refined.cobalt-home .sw-nav-bottom{position:absolute;bottom:12px;left:11px;font-size:7px;color:#99a2b1;white-space:nowrap}
+#assembly-refined#assembly-refined.cobalt-home .sw-online-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:#5b9e86;margin-right:4px;vertical-align:middle}
+#assembly-refined#assembly-refined.cobalt-home .sw-main{padding:9px 10px;min-width:0;overflow:auto}
+#assembly-refined#assembly-refined.cobalt-home .sw-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+#assembly-refined#assembly-refined.cobalt-home .sw-toolbar h3{font-size:12px;font-weight:650;line-height:1.4;margin:0 0 1px;color:#26334b}
+#assembly-refined#assembly-refined.cobalt-home .sw-toolbar small{font-size:8px;color:#94a0b3}
+#assembly-refined#assembly-refined.cobalt-home .sw-toolbar label{font-size:8px;color:#8993a6;display:flex;align-items:center;gap:6px}
+#assembly-refined#assembly-refined.cobalt-home .sw-toolbar select{max-width:112px;background:#fff;border:1px solid #dce2ee;border-radius:4px;padding:4px;font:9px Arial,"Microsoft YaHei",sans-serif;color:#52617a}
+#assembly-refined#assembly-refined.cobalt-home .sw-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:8px}
+#assembly-refined#assembly-refined.cobalt-home .sw-metrics>div{background:#fff;border:1px solid #e5e9f0;border-radius:6px;padding:6px 9px}
+#assembly-refined#assembly-refined.cobalt-home .sw-metrics span{font-size:8px;color:#8190a7;display:block}
+#assembly-refined#assembly-refined.cobalt-home .sw-metrics strong{font-size:18px;line-height:1.2;font-weight:600;color:#29364d;display:block;font-variant-numeric:tabular-nums}
+#assembly-refined#assembly-refined.cobalt-home .sw-metrics strong small{font-size:8px;font-weight:400;color:#8b97ab}
+#assembly-refined#assembly-refined.cobalt-home .sw-metrics em{font-style:normal;font-size:7px;color:#99a4b6;display:block}
+#assembly-refined#assembly-refined.cobalt-home .sw-analysis{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:8px}
+#assembly-refined#assembly-refined.cobalt-home .sw-trend,#assembly-refined .sw-equipment{background:#fff;border:1px solid #e5e9f0;border-radius:6px;padding:8px 9px;min-width:0}
+#assembly-refined#assembly-refined.cobalt-home .sw-trend>div:first-child{display:flex;align-items:center;justify-content:space-between}
+#assembly-refined#assembly-refined.cobalt-home .sw-trend strong,#assembly-refined .sw-equipment>strong{font-size:9px;font-weight:600}
+#assembly-refined#assembly-refined.cobalt-home .sw-trend>div>span{font-size:7px;color:#9ca6b7}
+#assembly-refined#assembly-refined.cobalt-home .sw-chart{display:flex;gap:4px;margin-top:7px;height:57px}
+#assembly-refined#assembly-refined.cobalt-home .sw-chart .sw-axis{width:12px;flex:none;font-size:7px;line-height:19px;color:#a5afbd}
+#assembly-refined#assembly-refined.cobalt-home .sw-chart svg{width:calc(100% - 16px);height:100%;overflow:visible}
+#assembly-refined#assembly-refined.cobalt-home .sw-grid{fill:none;stroke:#edf0f5;stroke-width:1}
+#assembly-refined#assembly-refined.cobalt-home .sw-area{fill:#eeebfc}
+#assembly-refined#assembly-refined.cobalt-home .sw-line{fill:none;stroke:#8070d4;stroke-width:1.7;vector-effect:non-scaling-stroke}
+#assembly-refined#assembly-refined.cobalt-home .sw-times{display:flex;justify-content:space-between;padding-left:16px;color:#a5afbd;font-size:7px}
+#assembly-refined#assembly-refined.cobalt-home .sw-device-art{height:63px;margin:1px 0;background-image:var(--journey-device);background-size:255% auto;background-position:5% 57%;border-radius:4px}
+#assembly-refined#assembly-refined.cobalt-home .sw-equipment>b{display:block;font-size:8px;font-weight:500;text-align:center}
+#assembly-refined#assembly-refined.cobalt-home .sw-equipment>small{display:block;font-size:7px;color:#91a294;text-align:center;margin-top:2px}
+#assembly-refined#assembly-refined.cobalt-home .sw-activity{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:8px;background:#fff;border:1px solid #e5e9f0;padding:5px 8px;border-radius:5px;white-space:nowrap}
+#assembly-refined#assembly-refined.cobalt-home .sw-activity strong{font-size:8px;font-weight:500}
+#assembly-refined#assembly-refined.cobalt-home .sw-activity>span{color:#98a2b4;overflow:hidden;text-overflow:ellipsis}
+#assembly-refined#assembly-refined.cobalt-home .sw-activity button{font-size:8px;border:0;background:none;color:#7865c4;padding:0;margin-left:auto;white-space:nowrap;cursor:pointer}
+#assembly-refined#assembly-refined.cobalt-home .sw-status{height:18px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 10px;background:#fff;border-top:1px solid #e5e9f0;font-size:7px;color:#98a2b4;white-space:nowrap;overflow:hidden}
+#assembly-refined#assembly-refined.cobalt-home .sw-table-title{font-size:10px;color:#4d5b73;margin:12px 0}
+#assembly-refined#assembly-refined.cobalt-home .sw-table-title>span{float:right;font-size:8px;color:#98a2b4}
+#assembly-refined#assembly-refined.cobalt-home .software-workbench table{width:100%;border-collapse:collapse;background:#fff;font-size:9px}
+#assembly-refined#assembly-refined.cobalt-home .software-workbench th,#assembly-refined .software-workbench td{padding:9px 6px;text-align:left;border-bottom:1px solid #e8ecf3;white-space:nowrap}
+#assembly-refined#assembly-refined.cobalt-home .software-workbench th{color:#8a96ab;font-size:8px;font-weight:400;background:#f0f3f9}
+#assembly-refined#assembly-refined.cobalt-home .sw-state{color:#6e9b89}
+#assembly-refined#assembly-refined.cobalt-home .sw-warning{color:#af8a4f}
+#assembly-refined#assembly-refined.cobalt-home .sw-explanation{font-size:9px;line-height:1.8;color:#919cb0;margin:15px 0 0}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop .software-workbench{height:307px}
+#assembly-refined#assembly-refined.cobalt-home .journey-compact .software-workbench{height:220px}
+#assembly-refined#assembly-refined.cobalt-home .journey-compact .sw-layout{grid-template-columns:65px minmax(0,1fr)}
+#assembly-refined#assembly-refined.cobalt-home .journey-compact .sw-chrome-end,#assembly-refined .journey-compact .sw-equipment,#assembly-refined .journey-compact .sw-toolbar label,#assembly-refined .journey-compact .sw-status span:first-child{display:none}
+#assembly-refined#assembly-refined.cobalt-home .journey-compact .sw-analysis{grid-template-columns:minmax(0,1fr)}
+#assembly-refined#assembly-refined.cobalt-home .journey-compact .sw-nav button{font-size:8px;padding:7px 3px}
+#assembly-refined#assembly-refined.cobalt-home .journey-compact .sw-metrics strong{font-size:14px}
+#assembly-refined#assembly-refined.cobalt-home .journey-compact .sw-metrics>div{padding:4px}
+#assembly-refined#assembly-refined.cobalt-home .journey-compact .sw-main{padding:7px}
+</style>
+<script>(() => {
+ const root=document.getElementById('assembly-refined'),journey=root?.querySelector('.journey');
+ if(!journey)return;
+ const screen=journey.querySelector('.journey-screen');
+ const app=document.createElement('section');app.className='software-workbench';app.setAttribute('aria-label','设备监测软件交互示例');
+ app.innerHTML=`<header class="sw-chrome"><span class="sw-logo">▥</span><strong>设备监测工作台</strong><span class="sw-demo">演示数据</span><span class="sw-chrome-end">工作空间 / 产线 A <i>工程师</i></span></header>
+ <div class="sw-layout"><nav class="sw-nav" aria-label="软件功能"><small>MONITOR</small><button type="button" data-sw-view="overview" aria-pressed="true"><span>◫</span> 运行总览</button><button type="button" data-sw-view="devices" aria-pressed="false"><span>▤</span> 设备台账</button><button type="button" data-sw-view="alerts" aria-pressed="false"><span>◇</span> 告警记录</button><div class="sw-nav-bottom"><span class="sw-online-dot"></span> 本地演示环境</div></nav>
+ <div class="sw-main"><div class="sw-toolbar"><div><h3>运行总览</h3><small>产线 A / 泵组监测</small></div><label>监测设备 <select aria-label="选择监测设备"><option value="pump">P-101 循环泵</option><option value="motor">M-201 驱动电机</option></select></label></div><div class="sw-content"></div></div></div>
+ <div class="sw-status"><span>资源组合：应用框架 · 时序数据 · 设备接口 · 验证算例</span><span>示例环境 / 未连接现场设备</span></div>`;
+ screen.append(app);
+ const records={pump:{name:'P-101 循环泵',temperature:'42.6',vibration:'1.8',speed:'1480',path:'M0 61 C20 61 22 40 42 45 S69 67 91 50 S119 28 143 39 S171 53 192 32 S225 38 246 24 S277 37 300 23',scope:'泵组监测'},motor:{name:'M-201 驱动电机',temperature:'48.2',vibration:'2.1',speed:'1492',path:'M0 57 C21 53 22 67 45 48 S75 55 97 38 S126 46 148 32 S173 52 195 37 S225 20 247 31 S280 15 300 22',scope:'电机监测'}};
+ let view='overview',device='pump';
+ function draw(){
+  const data=records[device];
+  app.querySelector('.sw-toolbar h3').textContent={overview:'运行总览',devices:'设备台账',alerts:'告警记录'}[view];
+  app.querySelector('.sw-toolbar small').textContent='产线 A / '+data.scope;
+  app.querySelectorAll('[data-sw-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.swView===view)));
+  const content=app.querySelector('.sw-content');
+  if(view==='overview')content.innerHTML=`<div class="sw-metrics"><div><span>轴承温度</span><strong>${data.temperature}<small> °C</small></strong><em>参考区间 20–65 °C</em></div><div><span>振动速度</span><strong>${data.vibration}<small> mm/s</small></strong><em>示例采样值</em></div><div><span>设备转速</span><strong>${data.speed}<small> rpm</small></strong><em>运行状态 · 平稳</em></div></div>
+  <div class="sw-analysis"><section class="sw-trend"><div><strong>温度趋势</strong><span>最近 1 小时</span></div><div class="sw-chart"><span class="sw-axis">65<br>45<br>25</span><svg viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="设备温度趋势示例"><path class="sw-grid" d="M0 15H300 M0 45H300 M0 75H300"/><path class="sw-area" d="${data.path} L300 90H0Z"/><path class="sw-line" d="${data.path}"/></svg></div><div class="sw-times"><span>09:00</span><span>09:30</span><span>10:00</span></div></section><section class="sw-equipment"><strong>当前设备</strong><div class="sw-device-art" aria-hidden="true"></div><b>${data.name}</b><small><i class="sw-online-dot"></i> 示例状态：运行中</small></section></div>
+  <div class="sw-activity"><strong>最近记录</strong><span>10:00:00　示例采样数据已载入</span><button type="button" data-sw-view="alerts">查看记录 →</button></div>`;
+  else if(view==='devices')content.innerHTML=`<div class="sw-table-title">设备台账 <span>2 台示例设备</span></div><table><thead><tr><th>设备名称</th><th>设备类型</th><th>数据接口</th><th>状态</th></tr></thead><tbody><tr><td>P-101 循环泵</td><td>离心泵</td><td>OPC UA</td><td><span class="sw-state">演示运行</span></td></tr><tr><td>M-201 驱动电机</td><td>三相电机</td><td>Modbus TCP</td><td><span class="sw-state">演示运行</span></td></tr></tbody></table><p class="sw-explanation">接入真实设备前，需配置接口地址、采样频率及字段映射，并完成连接验证。</p>`;
+  else content.innerHTML=`<div class="sw-table-title">${data.name} <span>示例事件记录</span></div><table><thead><tr><th>时间</th><th>级别</th><th>事件</th><th>处理状态</th></tr></thead><tbody><tr><td>10:00:00</td><td>信息</td><td>采样数据载入</td><td>已记录</td></tr><tr><td>09:42:18</td><td><span class="sw-warning">提示</span></td><td>温度阈值示例事件</td><td>待复核</td></tr><tr><td>09:00:00</td><td>信息</td><td>示例会话启动</td><td>已记录</td></tr></tbody></table><p class="sw-explanation">此处展示告警处理流程，阈值与事件均为演示内容。</p>`;
+ }
+ function pause(){root.querySelector('[data-stage="'+journey.dataset.step+'"]').click()}
+ app.addEventListener('click',e=>{pause();const button=e.target.closest('[data-sw-view]');if(button){view=button.dataset.swView;draw()}});
+ app.querySelector('select').addEventListener('change',e=>{pause();device=e.target.value;draw()});
+ function syncVisibility(){app.hidden=Number(journey.dataset.step)<2}
+ new MutationObserver(syncVisibility).observe(journey,{attributes:true,attributeFilter:['data-step']});
+ syncVisibility();
+ draw();
+})();
+</script>
+<!-- software-workbench:end -->
 </body>
 </html>
