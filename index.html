@@ -3804,6 +3804,75 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-flow-focus='1'] [data-plan-resource='1'],
 #assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-flow-focus='2'] [data-plan-resource='2'],
 #assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-flow-focus='3'] [data-plan-resource='3']{border-color:#baade2;background:#f0ecfb}
+/* Each stage prioritizes its own work; inherited artifacts become compact summaries. */
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .matching-input{display:flex;align-items:center;gap:12px;left:3%;width:66%;top:22px;height:38px;padding:0 13px;background:#f0eef8;border:1px solid #e1ddee;border-radius:8px}
+#assembly-refined .matching-input small{font-size:9px;color:#8b80aa}
+#assembly-refined .matching-input strong{font-size:12px;color:#5c547b;font-weight:500}
+#assembly-refined .matching-input>span{font-size:9px;color:#a09aad;margin-left:auto}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .matching-workspace{display:block;left:3%;width:66%;top:72px;height:279px;background:#ffffffb8;border:1px solid #e0e4ee;border-radius:13px;padding:12px}
+#assembly-refined#assembly-refined.cobalt-home .matching-workspace h3{font-size:15px;font-weight:600;margin:0 0 10px;line-height:21px}
+#assembly-refined .matching-workspace h3>span{float:right;font-size:9px;font-weight:400;color:#8574bb;background:#f1edfa;border-radius:4px;padding:0 7px}
+#assembly-refined .matching-columns{display:grid;grid-template-columns:38% 31% 31%;font-size:8px;color:#a0a9b9;line-height:15px}
+#assembly-refined .matching-row{display:grid;grid-template-columns:38% 31% 31%;align-items:center;height:55px;border-top:1px solid #eef0f6;font-size:11px;color:#536079}
+#assembly-refined .matching-row strong{font-size:11px;font-weight:500}
+#assembly-refined .matching-row>span{font-size:9px;line-height:1.6;color:#8994a7;padding-right:5px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-node{padding:5px 9px;border-radius:6px;background:#f4f1fc}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-thumb,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-ai{display:none}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-node-copy{gap:2px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-node-copy strong{font-size:11px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .journey-node-copy small{font-size:8px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .resource-plan{left:76%;width:21%;top:92px;height:257px;padding:10px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .resource-plan h3{font-size:12px;margin:5px 0 8px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .plan-demand,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .plan-items small{display:none}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .plan-items button{height:29px;padding:3px 6px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .plan-items i{width:19px;height:19px;font-size:9px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .resource-plan{left:3%;width:94%;top:22px;height:56px;padding:8px 12px;display:grid;grid-template-columns:22% 1fr;grid-template-rows:16px 23px;column-gap:10px;border-radius:8px;background:#f0eef8;box-shadow:none}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .plan-input{grid-column:1;grid-row:1;font-size:8px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .resource-plan h3{grid-column:1;grid-row:2;font-size:11px;margin:0;justify-content:flex-start;gap:8px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .plan-demand,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .plan-review,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .plan-assembly,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .plan-items small{display:none}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .plan-items{grid-column:2;grid-row:1/3;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:6px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .plan-items button{height:29px;padding:3px 5px;gap:5px;border-color:#e3deef}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .plan-items strong{font-size:10px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .plan-items i{width:18px;height:18px;font-size:9px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .journey-ai{left:3%;top:102px;width:25%;padding:5px 8px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .assembly-steps{display:block;left:3%;top:161px;width:25%;padding:0 9px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .assembly-steps>strong{font-size:14px;font-weight:600}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .assembly-steps li{font-size:12px;padding:10px 0;margin:0;border-bottom:1px solid #e0e4ee}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .assembly-steps li span{font-size:10px;margin-top:4px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .journey-screen{left:34%;width:63%;top:86px;height:292px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='2'] .software-workbench{height:244px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .application-input{display:flex;flex-direction:column;gap:5px;left:3%;top:33px;width:28%}
+#assembly-refined .application-input small{font-size:9px;color:#968bac}
+#assembly-refined .application-input strong{font-size:13px;font-weight:500;color:#657187}
+#assembly-refined .application-input>span{font-size:9px;color:#a4aab7}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .journey-screen{left:3%;width:28%;top:104px;height:226px;padding:5px;background:#fff}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .software-workbench{height:214px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-layout{grid-template-columns:minmax(0,1fr)}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-nav,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-equipment,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-toolbar label,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-chrome-end,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-status,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-activity,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .journey-node{display:none}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-analysis{grid-template-columns:minmax(0,1fr)}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-main{padding:7px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-metrics>div{padding:4px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-metrics strong{font-size:14px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-metrics em{display:none}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-chrome strong{font-size:9px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .sw-demo{font-size:7px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .application-workspace{display:block;left:36%;width:61%;top:24px;height:346px;padding:17px 14px;background:#ffffff9c;border:1px solid #e0e4ee;border-radius:14px;z-index:1}
+#assembly-refined#assembly-refined.cobalt-home .application-workspace h3{font-size:17px;font-weight:600;line-height:1.6;margin:0 0 5px}
+#assembly-refined .application-workspace h3>span{float:right;font:9px/1.8 Arial;color:#a19ab8;padding:3px 7px;background:#f0edf7;border-radius:4px}
+#assembly-refined .application-workspace p{font-size:10px;color:#8e98ac;margin:0}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .application-checks,#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .application-feedback{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;left:37%;width:18%;top:118px;height:171px;padding:13px 10px;border:1px solid #e2e5ef;border-radius:10px;background:#f8f9fc;text-align:left}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .application-feedback{left:79%;width:17%}
+#assembly-refined .application-checks small,#assembly-refined .application-feedback small{font-size:9px;color:#9185b0}
+#assembly-refined .application-feedback strong,#assembly-refined .application-checks strong{font-size:12px;font-weight:600;line-height:1.7}
+#assembly-refined .application-checks span,#assembly-refined .application-feedback span{font-size:9px;color:#8c98ac;line-height:1.9}
+#assembly-refined .application-checks em,#assembly-refined .application-feedback em{font-size:8px;color:#a2a8b5;line-height:1.7;font-style:normal}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .journey-machine{left:58%;width:18%;top:118px;height:171px;padding:10px 7px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .journey-machine::after{content:'02 / 接入设备';position:absolute;top:9px;left:9px;font-size:9px;color:#9185b0}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .journey-device-art{height:83px;margin-top:19px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .journey-machine strong{font-size:11px;margin-top:5px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .journey-return{left:39%;right:auto;width:55%;top:326px;height:28px;padding:4px 8px}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='1'] .matching-workspace{z-index:1}
+#assembly-refined#assembly-refined.cobalt-home .studio-desktop[data-step='3'] .journey-machine{z-index:4}
 </style>
 <script>(() => {
  const root=document.getElementById('assembly-refined'),journey=root.querySelector('.journey');
@@ -3812,10 +3881,15 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  const hints=['贡献源码与工具 ↗','共享数据与说明 ↗','共建接口与算法 ↗','沉淀实践与算例 ↗'];
  nodes.forEach((n,i)=>{const tag=document.createElement('span');tag.className='studio-meta';tag.textContent=hints[i];n.querySelector('.journey-node-copy').append(tag)});
  const panels=[
-  ['knowledge-core','button','<svg class="knowledge-symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 43 16 24 26 5 16Z"/><path d="m5 24 19 10 19-10M5 32l19 10 19-10"/></svg><small>社区共建 · 持续积累</small><strong>开源知识库</strong><p>统一检索 · 关联复用</p><span class="knowledge-rule">保留来源、许可与版本</span><em>探索开放资源 ↗</em>'],
+  ['knowledge-core','button','<svg class="knowledge-symbol" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 43 16 24 26 5 16Z"/><path d="m5 24 19 10 19-10M5 32l19 10 19-10"/></svg><small>归集成果 · L-01</small><strong>开源知识库</strong><p>统一检索 · 关联复用</p><span class="knowledge-rule">保留来源、许可与版本</span><em>探索开放资源 ↗</em>'],
   ['resource-plan','section','<small class="plan-output">匹配输出 / 已选资源方案</small><small class="plan-input">组合输入 / 沿用匹配结果</small><h3>设备监测 <em>M-01</em></h3><p class="plan-demand">需求：采集设备信号，分析运行趋势</p><div class="plan-items"><button type="button" data-plan-resource="0"><i>A</i><span><strong>应用框架</strong><small>监测界面与交互</small></span></button><button type="button" data-plan-resource="1"><i>B</i><span><strong>时序数据</strong><small>运行信号与趋势分析</small></span></button><button type="button" data-plan-resource="2"><i>C</i><span><strong>设备接口</strong><small>接入电机与泵组</small></span></button><button type="button" data-plan-resource="3"><i>D</i><span><strong>验证算例</strong><small>校核数据与结果</small></span></button></div><small class="plan-review">示例方案 · 接口与许可待工程确认</small><button type="button" class="plan-continue">使用此方案组合 →</button><p class="plan-assembly">接口连接 → 数据映射 → 功能集成</p>'],
   ['assembly-steps','section','<strong>把资源连接成应用</strong><ol><li><b>01</b> 接口连接 <span>接入设备信号</span></li><li><b>02</b> 数据映射 <span>统一字段与单位</span></li><li><b>03</b> 能力集成 <span>组织界面与分析</span></li></ol>'],
-  ['application-checks','section','<strong>应用前验证</strong><span>接口适配 · 数据校核 · 算例验证</span>'],
+  ['application-checks','section','<small>01 / 配置验证</small><strong>确认应用条件</strong><span>配置接口地址与采样频率<br>校核字段、单位与算例</span><em>通过验证后再接入现场</em>'],
+  ['matching-input','section','<small>输入 · L-01</small><strong>开源知识库</strong><span>项目 · 数据 · 组件 · 知识</span>'],
+  ['matching-workspace','section','<h3>把工程需求对应到资源 <span>AI 辅助匹配</span></h3><div class="matching-columns"><span>设备监测需求</span><span>匹配依据</span><span>选出的资源</span></div><div class="matching-row"><strong>搭建监测界面</strong><span>界面结构可扩展</span></div><div class="matching-row"><strong>观察运行趋势</strong><span>信号连续且带时间戳</span></div><div class="matching-row"><strong>接入电机与泵组</strong><span>设备协议与接口适配</span></div><div class="matching-row"><strong>判断结果是否可信</strong><span>具备可复现的校核依据</span></div>'],
+  ['application-workspace','section','<h3>让软件进入工程实践 <span>APP-01</span></h3><p>配置与验证 → 连接现场 → 形成运行反馈</p>'],
+  ['application-feedback','section','<small>03 / 运行反馈</small><strong>发现问题，持续改进</strong><span>观察设备状态与运行趋势<br>记录异常与验证结果</span><em>输出：工程记录与改进建议</em>'],
+  ['application-input','section','<small>输入 · APP-01</small><strong>设备监测软件</strong><span>由 M-01 资源方案组合</span>'],
   ['knowledge-return','button','<span>↳</span> 改进回到开源知识库']
  ];
  panels.forEach(([name,tag,html])=>{const panel=document.createElement(tag);panel.className='stage-enrichment '+name;panel.innerHTML=html;if(tag==='button'){panel.type='button';panel.dataset.destination='resources'}journey.append(panel)});
@@ -3831,8 +3905,8 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   nodes.forEach((n,i)=>{
    const col=i%2,row=Math.floor(i/2);let x,y,w,h;
    if(stage===0){x=3+col*66;y=28+row*174;w=28;h=154;}
-   else if(stage===1){x=3;y=40+i*82;w=28;h=72;}
-   else if(stage===2){x=37+i*15;y=342;w=14;h=29;}
+   else if(stage===1){x=48;y=135+i*55;w=20;h=45;}
+   else if(stage===2){x=35+i*15.5;y=347;w=14.5;h=27;}
    else{x=4+i*17;y=342;w=16;h=29;}
    n.style.setProperty('--x',x+'%');n.style.setProperty('--y',y+'px');n.style.setProperty('--w',w+'%');n.style.setProperty('--h',h+'px');
   });
@@ -3843,10 +3917,10 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   if(stage>=1)nodes.forEach((n,i)=>{n.querySelector('.journey-node-copy strong').textContent=names[i]});
   const caption=journey.querySelector('.journey-caption');
   const captions=[
-   '<b>开源资源库</b>四类资源保留来源、许可与版本，汇入可检索、可关联的开源知识库。',
-   '<b>需求匹配</b>从知识库选择四项资源，形成 M-01 设备监测方案，作为下一步的组合输入。',
-   '<b>能力组合</b>沿用 M-01 方案，将 A–D 四项匹配结果装配为右侧设备监测软件。',
-   '<b>工程应用</b>配置验证后连接设备，将代码改进、验证算例与实践经验贡献回知识库。'
+   '<b>开源资源库</b>四类资源保留来源、许可与版本，汇入可检索、可关联的 L-01 开源知识库。',
+   '<b>需求匹配</b>围绕设备监测需求，根据界面、数据、接口和校核条件，选出 M-01 资源方案。',
+   '<b>能力组合</b>将 M-01 中的资源连接、映射、集成，形成 APP-01 设备监测软件。',
+   '<b>工程应用</b>验证 APP-01 的应用条件，连接现场设备，将运行记录和改进建议回馈知识库。'
   ];
   if(caption)caption.innerHTML=captions[stage];
  }
@@ -3934,7 +4008,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  if(!journey)return;
  const screen=journey.querySelector('.journey-screen');
  const app=document.createElement('section');app.className='software-workbench';app.setAttribute('aria-label','设备监测软件交互示例');
- app.innerHTML=`<header class="sw-chrome"><span class="sw-logo">▥</span><strong>设备监测工作台</strong><span class="sw-demo">M-01 · 演示数据</span><span class="sw-chrome-end">工作空间 / 产线 A <i>工程师</i></span></header>
+ app.innerHTML=`<header class="sw-chrome"><span class="sw-logo">▥</span><strong>设备监测工作台</strong><span class="sw-demo">APP-01 · 演示数据</span><span class="sw-chrome-end">工作空间 / 产线 A <i>工程师</i></span></header>
  <div class="sw-layout"><nav class="sw-nav" aria-label="软件功能"><small>MONITOR</small><button type="button" data-sw-view="overview" aria-pressed="true"><span>◫</span> 运行总览</button><button type="button" data-sw-view="devices" aria-pressed="false"><span>▤</span> 设备台账</button><button type="button" data-sw-view="alerts" aria-pressed="false"><span>◇</span> 告警记录</button><div class="sw-nav-bottom"><span class="sw-online-dot"></span> 本地演示环境</div></nav>
  <div class="sw-main"><div class="sw-toolbar"><div><h3>运行总览</h3><small>产线 A / 泵组监测</small></div><label>监测设备 <select aria-label="选择监测设备"><option value="pump">P-101 循环泵</option><option value="motor">M-201 驱动电机</option></select></label></div><div class="sw-content"></div></div></div>
  <div class="sw-status"><span>资源组合：应用框架 · 时序数据 · 设备接口 · 验证算例</span><span>示例环境 / 未连接现场设备</span></div>`;
@@ -3963,6 +4037,8 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 })();
 </script>
 <!-- software-workbench:end -->
+
+
 
 
 
@@ -4100,17 +4176,18 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
    route('M310 105 C342 105 338 155 370 155',0,.3);route('M690 105 C658 105 662 155 630 155',1,.65);
    route('M310 279 C342 279 338 235 370 235',2,1);route('M690 279 C658 279 662 235 630 235',3,1.35);
   }else if(stage===1){
-   for(let i=0;i<4;i++)route(`M310 ${76+i*82} C350 ${76+i*82} 350 ${155+i*25} 390 ${155+i*25}`,i,.4+i*.4);
-   route('M630 170 C665 170 665 140 700 140',-1,1.8);
-   route('M630 250 C665 250 665 270 700 270',-1,2.2);
+   for(let i=0;i<4;i++)route(`M440 ${158+i*55} H480`,i,.4+i*.4);
+   route('M360 60 V72',-1,.2);
+   route('M690 240 H760',-1,2.2);
   }else if(stage===2){
-   route('M290 348 C325 348 325 290 360 290',-1,.4);
-   for(let i=0;i<4;i++)route(`M${440+i*150} 342 V326`,i,1+i*.4);
+   route('M280 230 H340',-1,.4);
+   for(let i=0;i<4;i++)route(`M${422+i*155} 347 V338`,i,1+i*.4);
   }else{
-   route('M720 158 H760',0,.3);
-   route('M760 210 C735 210 745 260 720 260',2,1);
-   route('M865 285 V314',1,1.7);
-   route('M865 357 V369 Q865 387 847 387 H295',3,2.4);
+   route('M310 190 H370',0,.3);
+   route('M550 190 H580',3,.8);
+   route('M760 190 H790',2,1.3);
+   route('M875 289 V326',1,1.8);
+   route('M680 354 V369 Q680 387 662 387 H295',3,2.4);
   }
   highlight(hover);
  }
