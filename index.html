@@ -3648,7 +3648,7 @@ nodes.forEach((node,i)=>node.addEventListener('click',()=>{root.querySelector('[
 (()=>{
 const root=document.getElementById('assembly-refined'),journey=root.querySelector('.journey'),dialog=document.getElementById('community-directory');
 const groups={projects:{name:'开源项目',items:[['参数化建模工具','完整工具与应用框架，支持几何建模、参数配置和扩展开发。'],['设备监测应用框架','组织设备视图、数据接入与趋势分析，为监测软件提供基础结构。']]},components:{name:'工业组件',items:[['几何内核与求解器','可复用的软件能力模块，支撑几何处理与工程计算。'],['设备接口与数据分析','连接设备信号，组织时序数据并提供分析接口。']]},data:{name:'工业数据',items:[['材料参数与验证数据','用于工程计算、算例对照和结果验证的数据资源。'],['设备信号与时序数据','用于分析运行状态、构建趋势和验证算法的数据集。']]},knowledge:{name:'工程知识',items:[['技术文档与实践经验','记录接口使用、环境配置和研发实践。'],['工程算例与复现记录','说明验证条件、步骤和结果，帮助他人复用成果。']]}};
-const pages={practice:{title:'工程实践',intro:'从具体工程问题出发，理解资源如何形成应用，以及怎样完成验证。',items:[['设备监测：从采集到趋势分析','设备接口接入信号，时序数据支持分析，应用框架组织设备视图。还可切换到结构仿真和生产排程场景。'],['工程验证：从配置到复现','记录软硬件环境、接口配置与算例结果，再将可复用的经验贡献回社区。']],note:'场景说明与首页演示，尚非已发布的真实项目案例。',action:'查看实践反馈',run:()=>root.querySelectorAll('.sp-tab')[2].click()},contribute:{title:'参与社区共建',intro:'不止代码，每一种工程经验都可以成为他人继续创新的起点。',items:[['贡献项目与组件','分享源码、接口说明、测试和修复记录，形成可复用的软件能力。'],['共享工业数据','整理设备信号、材料参数和验证数据，并补充字段与使用说明。'],['沉淀工程知识','记录技术文档、配置过程和可复现的工程算例。'],['贡献实践与改进','将应用中的问题、改进和验证经验带回资源库，支持下一次复用。']],note:'贡献路径说明；在线提交功能尚未接入。'},feedback:{title:'贡献实践与改进',intro:'让应用成果回到开源资源库，让下一位参与者从更好的起点开始。',items:[['改进代码与接口','整理问题复现步骤、修改内容和测试结果，贡献给相关项目。'],['补充数据与算例','整理可共享的数据、字段说明和验证条件。'],['分享实践与文档','记录环境配置、应用过程、经验与已知限制。']],note:'实践回流路径预览，暂未接入提交服务。'},join:{title:'加入开源工业软件社区',intro:'连接开发者与工程师，发现可复用的成果，也让你的经验帮助更多人。',items:[['发现与学习','浏览项目、组件、数据和工程知识，找到适合自己的起点。'],['协作与贡献','从文档、数据、测试或代码开始，逐步参与社区共建。']],note:'注册目前为界面预览，账号服务尚未接入。',action:'前往注册',run:()=>root.querySelector('[data-account="register"]').click()},news:{title:'社区动态',intro:'关注社区交流、项目进展与技术分享。',items:[['社区交流','技术分享、实践工作坊和共建讨论。'],['项目与技术进展','版本更新、贡献记录与工程经验分享。']],note:'栏目预览，尚无已发布的动态内容。'},partners:{title:'生态伙伴',intro:'连接开发者、产业用户与教育科研力量。',items:[['开源项目与技术社区','围绕工具、组件和协作规范开展共建。'],['产业企业与高校科研','连接工程场景、研究成果和应用验证。']],note:'栏目预览，实际伙伴信息待接入。'}};
+const pages={practice:{title:'工程实践',intro:'从具体工程问题出发，理解资源如何形成应用，以及怎样完成验证。',items:[['设备监测：从采集到趋势分析','设备接口接入信号，时序数据支持分析，应用框架组织设备视图。还可切换到结构仿真和生产排程场景。'],['工程验证：从配置到复现','记录软硬件环境、接口配置与算例结果，再将可复用的经验贡献回社区。']],note:'场景说明与首页演示，尚非已发布的真实项目案例。',action:'查看实践与贡献',run:()=>root.querySelectorAll('.sp-tab')[2].click()},contribute:{title:'参与社区共建',intro:'不止代码，每一种工程经验都可以成为他人继续创新的起点。',items:[['贡献项目与组件','分享源码、接口说明、测试和修复记录，形成可复用的软件能力。'],['共享工业数据','整理设备信号、材料参数和验证数据，并补充字段与使用说明。'],['沉淀工程知识','记录技术文档、配置过程和可复现的工程算例。'],['贡献实践与改进','将应用中的问题、改进和验证经验带回资源库，支持下一次复用。']],note:'贡献路径说明；在线提交功能尚未接入。'},feedback:{title:'贡献实践与改进',intro:'让应用成果回到开源资源库，让下一位参与者从更好的起点开始。',items:[['改进代码与接口','整理问题复现步骤、修改内容和测试结果，贡献给相关项目。'],['补充数据与算例','整理可共享的数据、字段说明和验证条件。'],['分享实践与文档','记录环境配置、应用过程、经验与已知限制。']],note:'实践回流路径预览，暂未接入提交服务。'},join:{title:'加入开源工业软件社区',intro:'连接开发者与工程师，发现可复用的成果，也让你的经验帮助更多人。',items:[['发现与学习','浏览项目、组件、数据和工程知识，找到适合自己的起点。'],['协作与贡献','从文档、数据、测试或代码开始，逐步参与社区共建。']],note:'注册目前为界面预览，账号服务尚未接入。',action:'前往注册',run:()=>root.querySelector('[data-account="register"]').click()},news:{title:'社区动态',intro:'关注社区交流、项目进展与技术分享。',items:[['社区交流','技术分享、实践工作坊和共建讨论。'],['项目与技术进展','版本更新、贡献记录与工程经验分享。']],note:'栏目预览，尚无已发布的动态内容。'},partners:{title:'生态伙伴',intro:'连接开发者、产业用户与教育科研力量。',items:[['开源项目与技术社区','围绕工具、组件和协作规范开展共建。'],['产业企业与高校科研','连接工程场景、研究成果和应用验证。']],note:'栏目预览，实际伙伴信息待接入。'}};
 function list(items){const container=dialog.querySelector('.directory-list');container.replaceChildren();items.forEach(([title,copy])=>{const article=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=title;p.textContent=copy;article.append(h,p);container.append(article)})}
 function show(kind,category='projects'){
 const nav=dialog.querySelector('.directory-tabs'),action=dialog.querySelector('.directory-action');nav.replaceChildren();action.hidden=true;action.onclick=null;
@@ -4292,10 +4292,8 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #sp .view{background:#f4f7ff;height:calc(100% - 75px);position:relative}
 #sp .view svg{height:100%;width:100%}
 #sp .note{position:absolute;bottom:3.5%;width:100%;text-align:center;color:#52618a;font-size:12px}
-#sp .chip{position:absolute;left:50%;top:45%;transform:translateX(-50%);padding:5px 15px;background:white;border:1px solid #dadcf9;border-radius:20px;color:#5144c4}
-#sp .choices select,#sp .back-app{color:#4f46bd;background:#f2f3ff;border-radius:5px;border:1px solid #d8def5;font:inherit;padding:3px 6px}
+#sp .choices select{color:#4f46bd;background:#f2f3ff;border-radius:5px;border:1px solid #d8def5;font:inherit;padding:3px 6px}
 #sp .choices select{margin-left:auto;max-width:36%}
-#sp .back-app{padding:1px 7px;font-size:12px}
 #assembly-refined#assembly-refined #sp .app{container-type:inline-size}
 @container(max-width:420px){
  #assembly-refined#assembly-refined #sp .sw-layout{grid-template-columns:65px minmax(0,1fr)}
@@ -4318,8 +4316,6 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  #sp.sp-small .demand{top:10%;right:3%;text-align:center}
  #sp.sp-small .app{left:2%;right:2%;top:39%;height:49%}
  #sp.sp-small .note{padding:0 6px;bottom:2%}
- #sp.sp-small .feedback{gap:5px;top:22%}
- #sp.sp-small .chip{white-space:nowrap;top:48%}
 @media(max-width:720px){
  #assembly-refined#assembly-refined.cobalt-home footer nav .sp-tab{padding:6px 0;gap:3px}
  #assembly-refined#assembly-refined.cobalt-home footer nav .sp-tab span{font-size:11px}
@@ -4342,11 +4338,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #sp .matches button:after{content:"↗";float:right;color:#7a85a3}
 #sp .label strong{font-size:15px}
 #sp .app[data-link] :is(.view,.sw-analysis),#sp .app[data-link="1"] .sw-metrics,#sp .app[data-link="2"] .sw-equipment{outline:2px solid #8372ee;outline-offset:-2px}
-#sp .back-app{position:absolute;top:21.5%;right:7%;z-index:2;border:0;background:transparent}
-#sp .case{position:absolute;top:18%;left:37%;right:10%;padding:18px 22px;display:flex;align-items:center;gap:14px;border:1px solid #e0e5f6;border-radius:13px;background:linear-gradient(130deg,#fff,#f8faff);box-shadow:0 8px 22px #3046790c}
-#sp .case strong{display:block;font-size:16px;margin-top:4px;color:#223356}
 
-#sp .chip{top:48%}
 #sp.sp-small .resource-art{width:72px;height:65px}
 #sp.sp-small .app{top:54%;height:44%;left:2%;right:2%}
 #sp.sp-small .matches{top:36%;left:12%;width:76%;gap:0}
@@ -4354,12 +4346,6 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #sp.sp-small .matches button{font-size:11px;padding:1px 4px}
 #sp.sp-small .demand b{display:none}
 
-#sp.sp-small .case{left:33%;right:2%;top:12%;padding:13px 8px;gap:6px}
-#sp.sp-small .back-app{top:26%;left:2%;right:auto;font-size:10px;padding:0}
-#sp.sp-small .case .quote{font-size:13px}
-#sp.sp-small .case .feedback{gap:3px}
-#sp.sp-small .case .feedback button{font-size:10px;padding:3px;flex:1}
-#sp.sp-small .chip{top:46%}
 #sp.sp-small .label small{white-space:normal}
 #sp.sp-small .label{width:46%}
 #sp.sp-small .label strong{font-size:12px}
@@ -4382,7 +4368,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #sp .deck-hint{position:absolute;right:4%;top:5%;font-size:11px;color:#53668f}
 #sp[data-scene="1"] .demand{top:4.5%}
 #sp[data-scene="0"] .deck{opacity:0;transform:translate(45%,-15%) scale(.2);pointer-events:none}
-#sp[data-scene="2"] .deck{transform:translate(-76%,-8%) scale(.48);pointer-events:none}
+#sp[data-scene="2"] .deck{transform:translate(-77%,13%) scale(.45);pointer-events:none}
 #sp:not([data-scene="1"]) .deck .app:not([data-depth="0"]){opacity:0}
 #sp.sp-small .deck{--step:12px;--grip:31px;top:48%;left:2%;right:2%;height:50%}
 #sp.sp-small .deck .sheet-title{font-size:11px;gap:4px;padding:0;white-space:nowrap}
@@ -4391,16 +4377,11 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #sp.sp-small .deck-hint{display:none}
 #sp.sp-small[data-scene="1"] .demand{top:3%}
 #sp.sp-small .matches{top:34%;width:80%;left:10%}
-#sp.sp-small[data-scene="2"] .deck{transform:translate(1%,-80%) scale(.29)}
-#sp.sp-small[data-scene="2"] .back-app{top:25%}
+#sp.sp-small[data-scene="2"] .deck{transform:translate(4%,-94%) scale(.31)}
 @media(prefers-reduced-motion:reduce){#sp .deck,#sp .deck .sheet-title,#sp .deck .app{transition:none}}
-#sp .case svg{width:42px;flex:none}
-#sp.sp-small .case svg{width:26px}
-#sp .back-app,#sp.sp-small .back-app{inset:15% auto auto 3%;width:26%;height:33%;padding:0;display:grid;place-items:center;border-radius:8px;transition:background .2s}
 #sp .back-app span{opacity:0;background:#262a62db;color:white;border-radius:5px;padding:5px 8px}
 #sp .back-app:is(:focus-visible,:hover){background:#424a9426}
 #sp .back-app:is(:focus-visible,:hover) span{opacity:1}
-#sp.sp-small .back-app{top:12%;height:15%;width:28%}
 #sp .load{margin-left:auto;font-size:10px;white-space:nowrap}
 #sp .linked,#sp .app[data-link="0"] .sw-toolbar{background:#e8ebff}
 #sp[data-pick="0"] .matches button:nth-of-type(1),#sp[data-pick="1"] .matches button:nth-of-type(2),#sp[data-pick="2"] .matches button:nth-of-type(3){background:#e4e9ff;color:#3f3abc}
@@ -4438,6 +4419,37 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #assembly-refined#assembly-refined #sp.sp-small .sw-axis{line-height:13px}
 #sp.sp-small .label small{font-size:10px}
 @container(max-width:350px){#sp .load{font-size:9px}#sp .choices{gap:3px;padding:3px}#sp .choices button{padding:3px 5px}}
+/* Practice: four independent ways to contribute, reviewed before reuse. */
+#sp .back-app{position:absolute;left:3%;width:24%;top:30%;height:30%;border-radius:8px}
+#sp .practice-caption,#sp .library-link,#sp .review-node{position:absolute;text-align:center}
+#sp .practice-caption{left:1%;width:28%;top:62%}
+#sp .practice-caption small,#sp .library-link small,#sp .review-node small{display:block;line-height:1.8}
+#sp .ways{position:absolute;left:34%;width:25%;top:10%;height:66%;display:grid;grid-template-rows:repeat(4,1fr);gap:8px}
+#sp .ways button{display:flex;align-items:center;gap:9px;padding:0 10px;background:linear-gradient(120deg,#fff,#f7f9ff);border:1px solid #d8e1f6;box-shadow:0 3px 0 #e2e9fc;border-radius:11px;transition:transform .25s,box-shadow .25s}
+#sp .ways button[aria-pressed=true]{transform:translateY(-2px);border-color:#8f91eb;background:#fff;color:#453acb;box-shadow:0 3px 0 #b5c0fb,0 8px 18px #5359ba1c}
+#sp .ways svg{width:40px;flex:none}
+#sp .ways strong{font-size:14px;white-space:nowrap}
+#sp .ways small{margin-left:auto}
+#sp .review-node{left:69.7%;top:43%;transform:translate(-50%,-50%);background:#fafbff;border:1px solid #cbd3f3;padding:9px 8px 6px;border-radius:10px;font-size:13px;color:#474a95;font-weight:600}
+#sp .review-node small{font-weight:400}
+#sp .library-link{left:74%;width:24%;top:24%;height:49%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0}
+#sp .library-link:hover strong{color:#4434d0}
+#sp .example{position:absolute;left:5%;width:90%;top:80%;display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;line-height:1.6}
+#sp .example b{flex:none;color:#5147ce;background:#e5e9ff;border-radius:5px;font-size:11px;padding:4px 9px}
+#sp .ai-note{position:absolute;bottom:3%;width:100%;text-align:center;color:#627395;font-size:11px}
+@media(max-width:850px){#sp .ways button{gap:4px;padding:0 5px}#sp .ways svg{width:31px}}
+#sp.sp-small .back-app{top:5%;left:5%;width:30%;height:13%}
+#sp.sp-small .practice-caption{top:7%;left:36%;width:58%}
+#sp.sp-small .ways{top:21%;height:21%;left:4%;width:92%;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px}
+#sp.sp-small .ways button{justify-content:center}
+#sp.sp-small .ways small{display:none}
+#sp.sp-small .ways strong{font-size:13px}
+#sp.sp-small .example{top:45%;font-size:12px;gap:7px;background:#f6f8ff;border-radius:8px;padding:6px;text-wrap:pretty}
+#sp.sp-small .example b{font-size:10px;padding:3px 5px}
+#sp.sp-small .review-node{left:26%;top:78%}
+#sp.sp-small .library-link{left:50%;width:48%;top:65%;height:27%}
+#sp.sp-small .ai-note{bottom:2%;font-size:10px}
+
 
 
 
@@ -4453,18 +4465,57 @@ const canvas=sp.firstChild,c=canvas.getContext('2d');
 const heading=document.createElement('div');
 heading.className='sp-heading';
 q('.scene-heading').append(heading);
-const titles=['开源资源共建','AI 应用构建','工程实践反馈'];
-const desc=['汇聚项目、数据、组件与知识','匹配资源，组合适配','沉淀经验，优化模型'];
+const titles=['开源资源共建','AI 应用构建','工程实践与贡献'];
+const desc=['汇聚项目、数据、组件与知识','匹配资源，组合适配','分享实践，协作改进'];
 const scenarios=[
  ['结构仿真','分析支架在不同载荷下的应力和位移','几何模型 · 网格组件 · 有限元求解器','载荷与求解日志','对照试验与仿真结果','补充材料参数','材料数据与验证算例','评测求解器选择'],
  ['设备监测','监测泵组和电机的温度、振动与异常事件','监测模板 · 温振样本 · OPC UA 组件','温振与告警记录','复核启停误报','区分启停和运行阈值','工况样本与告警规则','评测工况识别'],
  ['生产排程','根据订单交期和设备可用时间安排生产','订单数据 · 排程算法 · 甘特图组件','任务与设备负荷','对照计划和实际交期','增加维护时间约束','调度案例与约束规则','评测约束匹配']
 ];
-const feedback=[
- ['螺栓孔附近的网格需要加密','局部加密算例','评测网格选择'],
- ['泵组启动时出现振动误报','启停工况样本','评测误报识别'],
- ['排程与设备维护时间冲突','设备维护约束','评测排程方案']
+const paths=[
+ ['反馈问题','问题单','M6 7h20v14H15l-6 5v-5H6ZM16 10v5m0 3v.3'],
+ ['分享实践','案例文档','M8 4h11l6 6v18H8ZM19 4v7h6M12 16h9m-9 5h7'],
+ ['贡献改进','代码补丁','M10 9v14m12-14v3q0 5-6 5h-6M7 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M19 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M7 26a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
+ ['参与验证','对照算例','M16 4l10 4v8q0 7-10 12Q6 23 6 16V8ZM11 15l4 4 7-8']
 ];
+function contributionExamples(){
+ const device=app.querySelector('select').value==='motor'?'电机':'泵组';
+ const load=loadCase?'侧向':'竖向';
+ return [
+  ['附上'+load+'载荷与网格设置，说明孔边应力不稳定的现象。','分享支架孔边局部加密的操作步骤。','向网格组件提交自动识别孔边的规则。','在同一载荷下，对比三种网格密度的应力结果。'],
+  ['记录'+device+'启动时的振动误报，附上复现步骤。','分享'+device+'启停工况与振动曲线的判读方法。','为告警组件补充区分启动和稳定运行的逻辑。','用脱敏的'+device+'运行样本回放，对比新旧规则的误报。'],
+  [modes[2]?'对照两套方案，说明订单 05 如何避开维护时段。':'标出订单 05 与车床维护时段的冲突，附上排程条件。','分享把维护日历纳入车间排程的案例。','向排程组件提交排除设备维护时段的约束。','用同一批订单复测两套方案，核对维护时段是否仍有任务。']
+ ][scene];
+}
+function contributionMarkup(name){
+ const cards=paths.map(([title,kind,icon],i)=>`<button type="button" aria-pressed="false">
+ <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="7" width="36" height="34" rx="9" fill="#b1c2fc"/><rect x="4" y="3" width="36" height="34" rx="9" fill="#e3eaff" stroke="white"/><path transform="translate(6 4)" d="${icon}" fill="none" stroke="#5149cb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+ <strong>${title}</strong><small>${kind}</small></button>`).join('');
+ return `<button class="back-app" aria-label="返回${name}应用"><span>查看应用 ↗</span></button>
+ <div class="practice-caption"><strong>${name}应用</strong><small>${roles[scene]} · 工程实践</small></div>
+ <div class="ways" role="group" aria-label="选择贡献方式">${cards}</div>
+ <div class="review-node">社区协作<small>复现 · 评审</small></div>
+ <button class="library-link" data-destination="resources"><strong>开源资源库 ↗</strong><small>收录通过评审的成果</small></button>
+ <div class="example"><b></b><span aria-live="polite"></span></div>
+ <div class="ai-note">经审核的案例可用于改进 AI 资源匹配</div>`;
+}
+function bindContributions(layer){
+ const examples=contributionExamples(),buttons=layer.querySelectorAll('.ways button');
+ function select(j){
+  focus=j;
+  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)));
+  layer.querySelector('.example b').textContent=paths[j][1]+'示例';
+  layer.querySelector('.example span').textContent=examples[j];
+  layer.querySelector('.review-node small').textContent=['复现 · 讨论','整理 · 审阅','测试 · 评审','复核 · 对照'][j];
+  draw();
+ }
+ buttons.forEach((b,j)=>{
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')select(j)};
+  b.onfocus=b.onclick=()=>select(j);
+ });
+ layer.querySelector('.back-app').onclick=()=>show(1);
+ select(scene===2&&modes[2]?3:0);
+}
 const roles=['仿真工程师','设备工程师','生产计划员'];
 const links=[['几何模型 → 支架外形','网格组件 → 单元划分','求解器 → 应力与位移'],['监测模板 → 运行总览','温振样本 → 指标趋势','OPC UA → 信号接口'],['订单数据 → 任务清单','排程算法 → 方案分配','甘特图 → 设备时间轴']];
 let pose,origin,box,hoverTimer,resumeTimer,hovering=false;
@@ -4588,10 +4639,7 @@ function show(i){
     label(small?18:11,small?31:59,'开源资源库','')+label(small?68:32,small?31:59,'工业垂类 AI 大模型','')+
     '<div class="matches"><small>匹配与适配 · 示例</small>'+links[scene].map((item,j)=>'<button><i>0'+(j+1)+'</i>'+item+'</button>').join('')+'</div>';
   }else{
-   const [finding,resource,evaluation]=feedback[scene];
-   const summary=scene===2&&modes[2]?'均衡方案避开了设备维护时段':finding;
-   const device=scene===1&&app.querySelector('select').value==='motor'?'电机':'泵组';
-   html+='<button class="back-app" aria-label="返回'+d[0]+'应用"><span>查看应用 ↗</span></button><div class="case"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e1e8ff"/><path fill="#5865c8" d="M7 34q2-10 13-10t13 10q-13 11-26 0"/><circle cx="20" cy="17" r="7" fill="#fff"/><path d="M11 16a9 9 0 0 1 18 0h2v2H9v-2Z" fill="#5865c8"/><path d="M20 7v6" stroke="white"/></svg><div><small>'+roles[scene]+'反馈 · 示例</small><strong class="quote">'+summary.replace('泵组',device)+'</strong></div></div><div class="chip">整理与审核</div>'+label(30,84,'开源资源库',resource)+label(70,84,'模型评测与优化',evaluation);
+   html=contributionMarkup(d[0]);
   }
  }
  layer.innerHTML=html;sp.lastChild.replaceWith(layer);
@@ -4616,7 +4664,7 @@ function show(i){
  }
  delete box.dataset.link;
 
- if(i===2)layer.querySelector('.back-app').onclick=()=>show(1);
+ if(i===2)bindContributions(layer);
  control();draw();
 }
 function work(){
@@ -4766,17 +4814,30 @@ function draw(){
   ribbon(w*(small?.18:.11),y,w*(small?.68:.32),y,focus);
   ribbon(w*(small?.68:.32),y,w*(small?.84:.55),h*(small?.57:.46),focus);
  }else{
-  const card=sp.querySelector('.case');
-  const mid=card.offsetTop+card.offsetHeight/2;
-  ribbon(w*.23,mid,w*.38,mid,-1);
-  ribbon(w*.55,mid,w*.5,h*.52,-1);
-  for(const x of [.30,.70])ribbon(w*.5,h*.51,w*x,h*.70,-1);
+  if(small){
+   for(let j=0;j<4;j++){
+    const x=w*(j%2?.74:.26),y=h*(j<2?.26:.375);
+    ribbon(w*.5,h*.135,x,y,j);
+   }
+   const example=sp.querySelector('.example');
+   const y=example.offsetTop+example.offsetHeight/2;
+   ribbon(w*(focus%2?.74:.26),h*.375,w*.48,y,focus);
+   ribbon(w*.48,y,w*.26,h*.78,-1);
+   ribbon(w*.26,h*.78,w*.74,h*.78,-1);
+  }else{
+   for(let j=0;j<4;j++){
+    const y=h*(.173+.17*j);
+    ribbon(w*.22,h*.43,w*.39,y,j);
+    ribbon(w*.55,y,w*.697,h*.43,j);
+   }
+   ribbon(w*.697,h*.43,w*.86,h*.43,-1);
+  }
  }
  const k=Math.min(1,w/820);
  const destinations=[
   [.5,.455,Math.min(1.16,w/720),.67,.46,0],
   small?[.18,.22,.36,.68,.22,.44]:[.11,.415,.55*k,.32,.415,.73*k],
-  [.30,.685,small?.5:.68,.70,.685,small?.51:.71]
+  small?[.74,.77,.52,.85,.42,0]:[.86,.425,.83*k,.84,.42,0]
  ][stage];
  const p=motion.matches||!origin?1:Math.min(1,(t-start)/.84);
  const f=p*p*(3-2*p);
