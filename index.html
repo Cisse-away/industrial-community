@@ -4366,14 +4366,15 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #assembly-refined#assembly-refined.cobalt-home.viewport-fit .home-actions{display:flex;flex-flow:row nowrap;align-items:center;gap:16px}
 @media(prefers-reduced-motion:reduce){#sp .app{transition:none}}
 /* A fixed grip on each window keeps the pointer on the selected sheet. */
-#sp .deck{position:absolute;--step:18px;--grip:36px;left:44%;right:3%;top:12%;height:82%;isolation:isolate;transform-origin:0 0;transition:transform .78s cubic-bezier(.22,.74,.2,1),opacity .35s}
-#sp .deck .app{inset:calc(var(--grip) + 2 * var(--step)) 0 0;height:auto;z-index:3;transform:translateY(0);transition:transform .38s cubic-bezier(.2,.8,.23,1),opacity .22s,background-color .32s;border:1px solid #bbc9ef;box-shadow:0 14px 25px #30438a21,0 5px 0 #cad5f5}
+/* Keep tab feet on the straight edge of the narrowest sheet, clear of both corners. */
+#sp .deck{--sheet-radius:11px;--rear-inset:4%;--tab-inset:calc(var(--rear-inset) + var(--sheet-radius) + 2px);--tab-gap:5px;--tab-pitch:calc((100% - 2 * var(--tab-inset) + var(--tab-gap)) / 3);--slide:.38s cubic-bezier(.2,.8,.23,1);position:absolute;--step:18px;--grip:36px;left:44%;right:3%;top:12%;height:82%;isolation:isolate;transform-origin:0 0;transition:transform .78s cubic-bezier(.22,.74,.2,1),opacity .35s}
+#sp .deck .app{inset:calc(var(--grip) + 2 * var(--step)) 0 0;height:auto;z-index:3;border-radius:var(--sheet-radius);transform:translate(0,0) scaleX(1);transition:transform var(--slide),opacity .22s,background-color .32s;border:1px solid #bbc9ef;box-shadow:0 14px 25px #30438a21,0 5px 0 #cad5f5}
 #sp .deck .app[data-depth="1"]{z-index:2;transform:translate(2%,calc(-1 * var(--step))) scaleX(.96);box-shadow:0 -3px 12px #334b831f;background:#e6edff}
-#sp .deck .app[data-depth="2"]{z-index:1;transform:translate(4%,calc(-2 * var(--step))) scaleX(.92);box-shadow:0 -4px 14px #334b831f;background:#d5dffc}
+#sp .deck .app[data-depth="2"]{z-index:1;transform:translate(var(--rear-inset),calc(-2 * var(--step))) scaleX(.92);box-shadow:0 -4px 14px #334b831f;background:#d5dffc}
 #sp .deck .app:not([data-depth="0"])>*{visibility:hidden}
 #sp .deck .app[data-depth="0"]{animation:raise-sheet .38s ease-out}
-@keyframes raise-sheet{from{transform:translate(2%,-13px) scale(.96);filter:brightness(.94)}to{transform:none}}
-#sp .deck .sheet-title{position:absolute;z-index:5;left:calc(4% + var(--slot)*31%);width:30%;height:calc(var(--grip) + 1px);top:calc((2 - var(--depth)) * var(--step));display:flex;align-items:center;justify-content:center;gap:7px;color:#475a8b;font-size:13px;font-weight:600;background:linear-gradient(#f3f7ff,#d5dffc);border:1px solid #b5c6f0;border-bottom:none;border-radius:11px 11px 0 0;transition:top .32s ease,background .25s,color .25s,box-shadow .25s}
+@keyframes raise-sheet{from{filter:brightness(.94)}to{filter:brightness(1)}}
+#sp .deck .sheet-title{position:absolute;z-index:5;left:calc(var(--tab-inset) + var(--slot) * var(--tab-pitch));width:calc(var(--tab-pitch) - var(--tab-gap));height:calc(var(--grip) + 1px);top:calc((2 - var(--depth)) * var(--step));display:flex;align-items:center;justify-content:center;gap:7px;color:#475a8b;font-size:13px;font-weight:600;background:linear-gradient(#f3f7ff,#d5dffc);border:1px solid #bbc9ef;border-bottom:none;border-radius:11px 11px 0 0;transition:top var(--slide),background .25s,color .25s,box-shadow .25s}
 #sp .deck .sheet-title::before{content:"";position:absolute;inset:calc((var(--depth) - 2)*var(--step)) 0 calc(-1 * var(--depth)*var(--step))}
 #sp .deck .sheet-title[hidden]{display:none}
 #sp .deck .sheet-title svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -4384,7 +4385,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #sp[data-scene="2"] .deck{transform:translate(-76%,-8%) scale(.48);pointer-events:none}
 #sp:not([data-scene="1"]) .deck .app:not([data-depth="0"]){opacity:0}
 #sp.sp-small .deck{--step:12px;--grip:31px;top:48%;left:2%;right:2%;height:50%}
-#sp.sp-small .deck .sheet-title{font-size:11px;gap:4px}
+#sp.sp-small .deck .sheet-title{font-size:11px;gap:4px;padding:0;white-space:nowrap}
 #sp.sp-small .deck .sheet-title svg{width:14px}
 
 #sp.sp-small .deck-hint{display:none}
