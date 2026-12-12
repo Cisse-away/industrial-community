@@ -4257,11 +4257,11 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #assembly-refined#assembly-refined.cobalt-home .scene-heading{display:flex!important;align-items:center;justify-content:space-between}
 #assembly-refined#assembly-refined.cobalt-home .scene-heading .sp-heading{display:flex!important;align-items:center;width:100%;gap:14px;font:600 14px/26px "Microsoft YaHei";color:#263555}
 .sp-heading small{color:#6559dc;font:600 10px/1.5 Arial;letter-spacing:1px}
-#assembly-refined .sp-heading button{margin-left:auto;background:transparent;color:#575986;border:0;cursor:pointer;font:12px inherit}
+#assembly-refined .sp-heading button{margin-left:auto;background:transparent;color:#575986;border:0;cursor:pointer;font:12px/1.6 "Microsoft YaHei"}
 #assembly-refined#assembly-refined.cobalt-home footer nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 #assembly-refined#assembly-refined.cobalt-home footer nav .sp-tab{display:flex;align-items:center;gap:10px;text-align:left;justify-content:center;cursor:pointer}
 #assembly-refined#assembly-refined.cobalt-home footer nav .sp-tab span{font-size:13px}
-#assembly-refined#assembly-refined.cobalt-home footer nav .sp-tab em{display:block;font:10px/1.7 'Microsoft YaHei';color:#768199}
+#assembly-refined#assembly-refined.cobalt-home footer nav .sp-tab em{display:block;font:11px/1.6 'Microsoft YaHei';color:#586781}
 #sp{position:relative;height:430px;isolation:isolate;overflow:hidden;font:12px/1.6 Arial,'Microsoft YaHei',sans-serif;color:#243659;border:1px solid #dce3f3;border-radius:18px;background:radial-gradient(ellipse at 50% 20%,#fff 0%,#f4f7ff 55%,#e8eefa);perspective:1000px;text-align:left}
 #sp *{box-sizing:border-box}
 #sp canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -4277,10 +4277,10 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #sp .label{position:absolute;text-align:center;transform:translateX(-50%);white-space:nowrap}
 #sp .label strong,#sp .label small{display:block}
 #sp .label strong{font-size:17px}
-#sp .bar{position:absolute;inset:4% 3% auto;display:flex;align-items:center;gap:6px}
-#sp .bar button,#sp .choices button{padding:5px 12px;background:#fff;border:1px solid #dee4f5;border-radius:6px}
+
+#sp .choices button{padding:5px 12px;background:#fff;border:1px solid #dee4f5;border-radius:6px}
 #sp button[aria-pressed=true]{background:#5146d8;color:white;border-color:#5146d8}
-#sp .bar small{margin-left:auto}
+
 #sp .demand{position:absolute;top:14%;left:3%;font-size:14px;font-weight:600}
 #sp .app{position:absolute;left:42%;right:3%;top:25%;height:61%;border-radius:11px;box-shadow:0 18px 34px #33447922,0 5px 0 #d6def6;background:white;border:1px solid #d3dcf2;overflow:hidden;transform-origin:left;animation:dock .9s ease-out both}
 @keyframes dock{from{transform:perspective(850px) rotateY(-24deg) translateY(12px);opacity:.15}}
@@ -4292,11 +4292,6 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #sp .view{background:#f4f7ff;height:calc(100% - 75px);position:relative}
 #sp .view svg{height:100%;width:100%}
 #sp .note{position:absolute;bottom:3.5%;width:100%;text-align:center;color:#52618a;font-size:12px}
-#sp .feedback{position:absolute;left:4%;right:4%;top:20%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-#sp .feedback button{background:#ffffffed;border-radius:10px;padding:12px 4px;box-shadow:0 7px 0 #dce4f8,0 18px 25px #36479a14;border:1px solid #d7dff3}
-#sp .feedback small{display:block}
-#sp .feedback button:hover{transform:translateY(-3px)}
-#sp .feedback button[aria-pressed=true]{border-color:#7164da;color:#5144d1}
 #sp .chip{position:absolute;left:50%;top:45%;transform:translateX(-50%);padding:5px 15px;background:white;border:1px solid #dadcf9;border-radius:20px;color:#5144c4}
 #sp .choices select,#sp .back-app{color:#4f46bd;background:#f2f3ff;border-radius:5px;border:1px solid #d8def5;font:inherit;padding:3px 6px}
 #sp .choices select{margin-left:auto;max-width:36%}
@@ -4315,11 +4310,11 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  #sp.sp-small{height:490px;font-size:10px}
  #sp.sp-small .tile{width:30%}
  #sp.sp-small .journey-thumb{height:auto;aspect-ratio:1.5}
- #sp.sp-small .tile small,#sp.sp-small .bar small,#sp.sp-small .apphead small{display:none}
+ #sp.sp-small .tile small,#sp.sp-small .apphead small{display:none}
  #sp.sp-small strong,#sp.sp-small .label strong,#sp.sp-small .demand{font-size:12px}
  #sp.sp-small small,#sp.sp-small .note{font-size:10px}
- #sp.sp-small .bar{justify-content:center;top:2%}
- #sp.sp-small .bar button{padding:5px 8px}
+
+
  #sp.sp-small .demand{top:10%;right:3%;text-align:center}
  #sp.sp-small .app{left:2%;right:2%;top:39%;height:49%}
  #sp.sp-small .note{padding:0 6px;bottom:2%}
@@ -4331,6 +4326,120 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  #assembly-refined#assembly-refined.cobalt-home footer nav .sp-tab em{display:none}
 }
 @media(prefers-reduced-motion:reduce){#sp *{animation:none!important;transition:none!important}}
+#sp .layer{pointer-events:none;animation:appear .5s ease both}
+#sp .layer button{pointer-events:auto}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}}
+#sp .resource-art{width:110px;height:95px;filter:drop-shadow(0 8px 6px #475bbe33);margin-bottom:5px}
+#sp .app{animation:none;transition:transform .84s cubic-bezier(.33,0,.21,1),opacity .45s;transform-origin:top left;left:45%;right:3%;height:67%;top:24%}
+
+
+#sp .demand b{font-size:11px;font-weight:500;color:#5149cb;background:#e7e9fe;padding:5px 9px;border-radius:4px;margin-right:6px}
+#sp .matches{position:absolute;top:67%;left:4%;width:37%;display:grid;gap:2px}
+#sp .matches small{color:#515e7a;border-bottom:1px solid #d2dcee;padding:0 6px 4px}
+#sp .matches button{text-align:left;padding:2px 6px;font-size:12px;line-height:1.6;border-radius:4px}
+#sp .matches i{font:11px monospace;color:#544be1;margin-right:14px}
+#sp .matches button:is(:hover,:focus){color:#4533da;background:#e4e6fd}
+#sp .matches button:after{content:"↗";float:right;color:#7a85a3}
+#sp .label strong{font-size:15px}
+#sp .app[data-link] :is(.view,.sw-analysis),#sp .app[data-link="1"] .sw-metrics,#sp .app[data-link="2"] .sw-equipment{outline:2px solid #8372ee;outline-offset:-2px}
+#sp .back-app{position:absolute;top:21.5%;right:7%;z-index:2;border:0;background:transparent}
+#sp .case{position:absolute;top:18%;left:37%;right:10%;padding:18px 22px;display:flex;align-items:center;gap:14px;border:1px solid #e0e5f6;border-radius:13px;background:linear-gradient(130deg,#fff,#f8faff);box-shadow:0 8px 22px #3046790c}
+#sp .case strong{display:block;font-size:16px;margin-top:4px;color:#223356}
+
+#sp .chip{top:48%}
+#sp.sp-small .resource-art{width:72px;height:65px}
+#sp.sp-small .app{top:54%;height:44%;left:2%;right:2%}
+#sp.sp-small .matches{top:36%;left:12%;width:76%;gap:0}
+#sp.sp-small .matches small{display:none}
+#sp.sp-small .matches button{font-size:11px;padding:1px 4px}
+#sp.sp-small .demand b{display:none}
+
+#sp.sp-small .case{left:33%;right:2%;top:12%;padding:13px 8px;gap:6px}
+#sp.sp-small .back-app{top:26%;left:2%;right:auto;font-size:10px;padding:0}
+#sp.sp-small .case .quote{font-size:13px}
+#sp.sp-small .case .feedback{gap:3px}
+#sp.sp-small .case .feedback button{font-size:10px;padding:3px;flex:1}
+#sp.sp-small .chip{top:46%}
+#sp.sp-small .label small{white-space:normal}
+#sp.sp-small .label{width:46%}
+#sp.sp-small .label strong{font-size:12px}
+#assembly-refined#assembly-refined.cobalt-home.viewport-fit .home-actions{display:flex;flex-flow:row nowrap;align-items:center;gap:16px}
+@media(prefers-reduced-motion:reduce){#sp .app{transition:none}}
+/* A fixed grip on each window keeps the pointer on the selected sheet. */
+#sp .deck{position:absolute;--step:18px;--grip:36px;left:44%;right:3%;top:12%;height:82%;isolation:isolate;transform-origin:0 0;transition:transform .78s cubic-bezier(.22,.74,.2,1),opacity .35s}
+#sp .deck .app{inset:calc(var(--grip) + 2 * var(--step)) 0 0;height:auto;z-index:3;transform:translateY(0);transition:transform .38s cubic-bezier(.2,.8,.23,1),opacity .22s,background-color .32s;border:1px solid #bbc9ef;box-shadow:0 14px 25px #30438a21,0 5px 0 #cad5f5}
+#sp .deck .app[data-depth="1"]{z-index:2;transform:translate(2%,calc(-1 * var(--step))) scaleX(.96);box-shadow:0 -3px 12px #334b831f;background:#e6edff}
+#sp .deck .app[data-depth="2"]{z-index:1;transform:translate(4%,calc(-2 * var(--step))) scaleX(.92);box-shadow:0 -4px 14px #334b831f;background:#d5dffc}
+#sp .deck .app:not([data-depth="0"])>*{visibility:hidden}
+#sp .deck .app[data-depth="0"]{animation:raise-sheet .38s ease-out}
+@keyframes raise-sheet{from{transform:translate(2%,-13px) scale(.96);filter:brightness(.94)}to{transform:none}}
+#sp .deck .sheet-title{position:absolute;z-index:5;left:calc(4% + var(--slot)*31%);width:30%;height:calc(var(--grip) + 1px);top:calc((2 - var(--depth)) * var(--step));display:flex;align-items:center;justify-content:center;gap:7px;color:#475a8b;font-size:13px;font-weight:600;background:linear-gradient(#f3f7ff,#d5dffc);border:1px solid #b5c6f0;border-bottom:none;border-radius:11px 11px 0 0;transition:top .32s ease,background .25s,color .25s,box-shadow .25s}
+#sp .deck .sheet-title::before{content:"";position:absolute;inset:calc((var(--depth) - 2)*var(--step)) 0 calc(-1 * var(--depth)*var(--step))}
+#sp .deck .sheet-title[hidden]{display:none}
+#sp .deck .sheet-title svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#sp .deck .sheet-title[aria-pressed=true]{background:linear-gradient(120deg,#5554eb,#4133c7);color:white;border-color:#514bd5;box-shadow:0 5px 14px #4545c32e}
+#sp .deck-hint{position:absolute;right:4%;top:5%;font-size:11px;color:#53668f}
+#sp[data-scene="1"] .demand{top:4.5%}
+#sp[data-scene="0"] .deck{opacity:0;transform:translate(45%,-15%) scale(.2);pointer-events:none}
+#sp[data-scene="2"] .deck{transform:translate(-76%,-8%) scale(.48);pointer-events:none}
+#sp:not([data-scene="1"]) .deck .app:not([data-depth="0"]){opacity:0}
+#sp.sp-small .deck{--step:12px;--grip:31px;top:48%;left:2%;right:2%;height:50%}
+#sp.sp-small .deck .sheet-title{font-size:11px;gap:4px}
+#sp.sp-small .deck .sheet-title svg{width:14px}
+
+#sp.sp-small .deck-hint{display:none}
+#sp.sp-small[data-scene="1"] .demand{top:3%}
+#sp.sp-small .matches{top:34%;width:80%;left:10%}
+#sp.sp-small[data-scene="2"] .deck{transform:translate(1%,-80%) scale(.29)}
+#sp.sp-small[data-scene="2"] .back-app{top:25%}
+@media(prefers-reduced-motion:reduce){#sp .deck,#sp .deck .sheet-title,#sp .deck .app{transition:none}}
+#sp .case svg{width:42px;flex:none}
+#sp.sp-small .case svg{width:26px}
+#sp .back-app,#sp.sp-small .back-app{inset:15% auto auto 3%;width:26%;height:33%;padding:0;display:grid;place-items:center;border-radius:8px;transition:background .2s}
+#sp .back-app span{opacity:0;background:#262a62db;color:white;border-radius:5px;padding:5px 8px}
+#sp .back-app:is(:focus-visible,:hover){background:#424a9426}
+#sp .back-app:is(:focus-visible,:hover) span{opacity:1}
+#sp.sp-small .back-app{top:12%;height:15%;width:28%}
+#sp .load{margin-left:auto;font-size:10px;white-space:nowrap}
+#sp .linked,#sp .app[data-link="0"] .sw-toolbar{background:#e8ebff}
+#sp[data-pick="0"] .matches button:nth-of-type(1),#sp[data-pick="1"] .matches button:nth-of-type(2),#sp[data-pick="2"] .matches button:nth-of-type(3){background:#e4e9ff;color:#3f3abc}
+#sp .matches button{transition:color .3s,background .3s}
+#sp .matches small,#sp .label small{font-size:12px}
+#assembly-refined#assembly-refined.cobalt-home .governance-foundation :is(span,small,a){font-size:11px}
+#assembly-refined#assembly-refined #sp .sw-main{padding:6px 8px}
+#assembly-refined#assembly-refined #sp :is(.sw-toolbar,.sw-metrics){margin-bottom:4px}
+#assembly-refined#assembly-refined #sp .sw-toolbar small{display:none}
+#assembly-refined#assembly-refined #sp .sw-status{justify-content:flex-end}
+#assembly-refined#assembly-refined #sp .sw-equipment{line-height:1.25}
+#assembly-refined#assembly-refined #sp .sw-equipment>strong{font-size:9px}
+#assembly-refined#assembly-refined #sp.sp-small .sw-nav-bottom{display:none}
+#assembly-refined#assembly-refined #sp.sp-small .sw-status{justify-content:center}
+#sp .deck[data-pick="0"] .app[data-depth="0"] .apphead strong,
+#sp .deck[data-pick="1"] .app[data-depth="0"] .choices,
+#sp .deck[data-pick="2"] .app[data-depth="0"] .view{box-shadow:inset 0 -2px #8f94fc}
+#assembly-refined#assembly-refined #sp .sw-metrics>div{padding:3px 6px}
+#assembly-refined#assembly-refined #sp :is(.sw-trend,.sw-equipment){padding:4px 6px}
+#assembly-refined#assembly-refined #sp .sw-device-art{background:none;height:45px}
+#assembly-refined#assembly-refined #sp .sw-metrics em{display:none}
+#assembly-refined#assembly-refined #sp .sw-activity{margin-top:4px;padding:3px 6px}
+#assembly-refined#assembly-refined #sp :is(.sw-toolbar small,.sw-metrics span,.sw-activity,.sw-activity button,.sw-status,.sw-equipment>b,.sw-times){font-size:9px;color:#586784}
+#assembly-refined#assembly-refined #sp .sw-chart{height:49px;margin-top:3px}
+#assembly-refined#assembly-refined #sp .sw-axis{line-height:16px}
+#assembly-refined#assembly-refined #sp .sw-equipment>small{font-size:8px;margin:0}
+#assembly-refined#assembly-refined #sp .sw-nav button{font-size:10px}
+#assembly-refined#assembly-refined #sp .sw-trend strong{font-size:10px}
+#assembly-refined#assembly-refined #sp .sw-status span:first-child{display:none}
+#sp.sp-small{height:550px}
+#assembly-refined#assembly-refined #sp.sp-small .sw-activity{display:none}
+#assembly-refined#assembly-refined #sp.sp-small .sw-metrics>div{padding:2px}
+#assembly-refined#assembly-refined #sp.sp-small .sw-main{padding:4px}
+#assembly-refined#assembly-refined #sp.sp-small .sw-chart{height:41px}
+#assembly-refined#assembly-refined #sp.sp-small .sw-axis{line-height:13px}
+#sp.sp-small .label small{font-size:10px}
+@container(max-width:350px){#sp .load{font-size:9px}#sp .choices{gap:3px;padding:3px}#sp .choices button{padding:3px 5px}}
+
+
+
 </style>
 <script>(()=>{
 const root=document.getElementById('assembly-refined'),q=s=>root.querySelector(s);
@@ -4350,68 +4459,168 @@ const scenarios=[
  ['设备监测','监测泵组和电机的温度、振动与异常事件','监测模板 · 温振样本 · OPC UA 组件','温振与告警记录','复核启停误报','区分启停和运行阈值','工况样本与告警规则','评测工况识别'],
  ['生产排程','根据订单交期和设备可用时间安排生产','订单数据 · 排程算法 · 甘特图组件','任务与设备负荷','对照计划和实际交期','增加维护时间约束','调度案例与约束规则','评测约束匹配']
 ];
+const feedback=[
+ ['螺栓孔附近的网格需要加密','局部加密算例','评测网格选择'],
+ ['泵组启动时出现振动误报','启停工况样本','评测误报识别'],
+ ['排程与设备维护时间冲突','设备维护约束','评测排程方案']
+];
+const roles=['仿真工程师','设备工程师','生产计划员'];
+const links=[['几何模型 → 支架外形','网格组件 → 单元划分','求解器 → 应力与位移'],['监测模板 → 运行总览','温振样本 → 指标趋势','OPC UA → 信号接口'],['订单数据 → 任务清单','排程算法 → 方案分配','甘特图 → 设备时间轴']];
+let pose,origin,box,hoverTimer,resumeTimer,hovering=false;
+// Dedicated illustrations follow the selected device, independent of the old scene.
+const equipmentArt = motor=>`<svg viewBox="0 0 130 60" width="100%" height="100%" aria-hidden="true">
+ <defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#46618b"/><stop offset=".26" stop-color="#cedcf4"/><stop offset=".55" stop-color="#758fb9"/><stop offset="1" stop-color="#263c63"/></linearGradient>
+ <linearGradient id="enamel" x2="0" y2="1"><stop stop-color="#21389d"/><stop offset=".32" stop-color="#809ffb"/><stop offset="1" stop-color="#172c85"/></linearGradient></defs>
+ <ellipse cx="64" cy="54" rx="52" ry="5" fill="#d9e1f1"/>
+ <path d="M27 48h76l8 5H18Z" fill="#465e88"/>
+ <g stroke="#344c82" fill="url(#steel)"><rect x="37" y="39" width="12" height="12"/><rect x="84" y="39" width="12" height="12"/>
+ <rect x="42" y="13" width="64" height="33" rx="7" fill="url(#enamel)"/>
+ <ellipse cx="45" cy="30" rx="11" ry="17"/>
+ <path d="M54 17h44M56 21h45M57 26h45M57 31h45M56 36h45M54 41h44" stroke-width="2"/>
+ <rect x="65" y="6" width="22" height="9" rx="2"/>
+ ${motor?'<rect x="16" y="26" width="30" height="8" rx="3"/><ellipse cx="17" cy="30" rx="2" ry="4"/>':'<path d="M26 23V7h12v16" fill="url(#enamel)"/><rect x="22" y="4" width="20" height="5" rx="1"/><circle cx="32" cy="32" r="18" fill="url(#enamel)"/><circle cx="29" cy="32" r="12"/><circle cx="29" cy="32" r="7" fill="#21385e"/>'}</g></svg>`;
+function syncEquipment(){
+ const art=app.querySelector('.sw-device-art');
+ if(art)art.innerHTML=equipmentArt(app.querySelector('select').value==='motor');
+}
+new MutationObserver(syncEquipment).observe(app.querySelector('.sw-content'),{childList:true});
+syncEquipment();
+const deck=document.createElement('div');
+deck.className='deck';
+deck.setAttribute('role','group');
+deck.setAttribute('aria-label','选择工业应用');
+sp.insertBefore(deck,sp.lastChild);
+const sheets=scenarios.map(([name],j)=>{
+ const title=document.createElement('button'),panel=document.createElement('div');
+ title.className='sheet-title';title.type='button';
+ panel.className='app';panel.id='industry-panel-'+j;
+ title.setAttribute('aria-controls',panel.id);
+ title.style.setProperty('--slot',j);
+ const shapes=['M2 6 10 2 18 6 10 10ZM2 6V14L10 18 18 14V6M10 10V18','M1 11H5L8 4 12 16 15 9H19','M3 4H12M7 10H18M3 16H9'];
+ title.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+shapes[j]+'"/></svg>'+name;
+ const activate=()=>{
+  if(stage!==1)return;
+  clearTimeout(hoverTimer);
+  if(scene!==j){scene=j;show(1)}
+ };
+ title.onpointerenter=e=>{if(e.pointerType==='mouse')hoverTimer=setTimeout(activate,120)};
+ title.onpointerleave=()=>clearTimeout(hoverTimer);
+ title.onfocus=title.onclick=activate;
+ title.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();sheets[(j+(e.key==='ArrowRight'?1:2))%3].title.focus();
+  }
+ };
+ deck.append(title);
+ return {panel,title};
+});
+sheets.forEach(({panel})=>deck.append(panel));
+function reveal(i){
+ deck.inert=i!==1;
+ sheets.forEach(({panel,title},j)=>{
+  const depth=(j-scene+3)%3;
+  title.setAttribute('aria-pressed',String(!depth));
+  title.hidden=i!==1;
+  title.style.setProperty('--depth',depth);
+  panel.inert=!!depth||i!==1;
+  panel.dataset.depth=depth;
+  delete panel.dataset.link;
+ });
+ box=sheets[scene].panel;
+ if(i&&!box.childElementCount)work();
+}
+function resourceIcon(i){
+ const cube=(x,y)=>'<g transform="translate('+x+' '+y+')"><path fill="#5675e6" d="M0 0l17 8v19L0 19Z"/><path fill="url(#ice'+i+')" d="M17 8l17-8v19l-17 8Z"/><path fill="#e6f6ff" d="M0 0l17-8 17 8-17 8Z"/></g>';
+ const content=[
+  '<path fill="#536edc" d="M15 19L73 6l8 5v48L22 75l-7-5Z"/><path d="M22 24L81 11v49L22 75Z" fill="url(#ice0)"/><path d="M27 32L76 21v34L27 68Z" fill="#354cb9"/><path d="M43 40l-8 8 8 4m16-16 8 4-8 9M54 33l-6 21" fill="none" stroke="white" stroke-width="3"/>',
+  [48,32,16].map(y=>'<g transform="translate(0 '+y+')"><path fill="url(#ice1)" d="M19 0v13a31 11 0 0 0 62 0V0Z"/><ellipse cx="50" rx="31" ry="11" fill="#e6efff"/><ellipse cx="50" rx="23" ry="7" fill="#a4bfff"/><circle cx="67" cy="15" r="2" fill="white"/></g>').join(''),
+  cube(33,18)+cube(13,30)+cube(53,30)+cube(33,42)+'<g transform="translate(48 23) scale(1 .82)"><circle r="19" stroke="#4659d3" stroke-width="8" stroke-dasharray="8 5" fill="#899cff"/><circle r="15" stroke="#4354cb" stroke-width="5" fill="url(#ice2)"/><circle r="7" fill="#4354cb"/></g>',
+  '<path d="M8 33L49 10l44 22v23L51 78 8 56Z" fill="#586bdd"/><path d="M8 32L50 9l43 22v18L51 71 8 51Z" fill="url(#ice3)"/><path d="M8 30L50 7l43 22L51 53Z" fill="#eaf3ff"/><path d="M25 29l24-13 7 4-24 13zm14 8 24-13m-16 17 24-13" stroke="#647de5" stroke-width="3" fill="none"/>'
+ ];
+ return '<svg class="resource-art" aria-hidden="true" viewBox="0 0 100 84"><defs><linearGradient id="ice'+i+'"><stop stop-color="#adcaff"/><stop offset=".38" stop-color="#f7fcff"/><stop offset=".72" stop-color="#93adfa"/><stop offset="1" stop-color="#5273d7"/></linearGradient></defs><g stroke="#f8fbff" stroke-width=".8" stroke-linejoin="round">'+content[i]+'</g></svg>';
+}
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let stage=0,scene=0,paused=motion.matches,manual=false,timer,start=0,focus=-1,angle=0,target=0,w,h,small,frame,prev=0,t=0;
+let stage=0,scene=0,paused=motion.matches,timer,start=0,focus=-1,angle=0,target=0,w,h,small,frame,prev=0,t=0;
 const modes=[0,0,0];
 let loadCase=0;
 function control(){
  clearTimeout(timer);
  heading.innerHTML='<small>0'+(stage+1)+' / 03</small><span aria-live="polite">'+titles[stage]+'</span><button type="button">'+(paused?'▷ 播放':'Ⅱ 暂停')+'</button>';
- heading.lastChild.onclick=()=>{paused=!paused;control()};
- if(!paused)timer=setTimeout(()=>{if(!manual&&stage===2)scene=(scene+1)%3;show((stage+1)%3)},[6800,11000,8500][stage]);
+ heading.lastChild.onclick=()=>{paused=!paused;hovering=false;control()};
+ if(!paused&&!hovering)timer=setTimeout(()=>{if(stage===2)scene=(scene+1)%3;show((stage+1)%3)},[6800,11000,8500][stage]);
+}
+function hold(e){
+ if(e.pointerType!=='mouse')return;
+ clearTimeout(resumeTimer);clearTimeout(timer);hovering=true;
+}
+function release(){
+ clearTimeout(hoverTimer);clearTimeout(resumeTimer);
+ resumeTimer=setTimeout(()=>{hovering=false;if(!paused)control()},900);
 }
 function pause(){if(!paused){paused=true;control()}}
 const tabs=titles.map((title,i)=>{
  const b=document.createElement('button');b.className='sp-tab';
  b.innerHTML='<small>0'+(i+1)+'</small><span>'+title+'<em>'+desc[i]+'</em></span>';
  b.onclick=()=>{pause();if(stage!==i)show(i)};
- b.onpointerenter=e=>{if(e.pointerType==='mouse')b.click()};
+ b.onpointerenter=e=>{if(e.pointerType==='mouse'){hold(e);if(stage!==i)show(i)}};
+ b.onpointerleave=release;
  q('footer nav').append(b);return b;
 });
 root.addEventListener('focusin',e=>{if(e.target.closest('dialog'))pause()});
 function label(x,y,a,b){return '<div class="label" style="left:'+x+'%;top:'+y+'%"><strong>'+a+'</strong><small>'+b+'</small></div>'}
 function show(i){
- stage=i;start=t;focus=-1;target=0;
+ clearTimeout(hoverTimer);const swap=stage===i&&i===1;origin=pose;stage=i;sp.dataset.scene=i;start=t;focus=-1;target=0;
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- const d=scenarios[scene],layer=document.createElement('div');layer.className='layer';
+ const d=scenarios[scene],layer=document.createElement('div');layer.className='layer';if(swap)layer.style.animation='none';
  let html='';
  if(!i){
   const kinds=['开源项目','工业数据','工业组件','工程知识'];
   kinds.forEach((name,j)=>{
    const x=j%2?83:17,y=j<2?24:71;
-   html+='<button class="tile" data-destination="resources" style="left:'+x+'%;top:'+y+'%;translate:-50% -50%;--crop:'+(j%2*100)+'% '+(j<2?0:100)+'%"><span class="journey-thumb"></span><strong>'+name+'</strong><small>'+['开发者贡献源码','企业共享样本','团队开放接口','工程师分享算例'][j]+'</small></button>';
+   html+='<button class="tile" data-destination="resources" style="left:'+x+'%;top:'+y+'%;translate:-50% -50%">'+resourceIcon(j)+'<strong>'+name+'</strong><small>'+['开发者贡献源码','企业共享样本','团队开放组件','工程师分享算例'][j]+'</small></button>';
   });
-  html+=label(50,73,'开源资源库','来源 · 许可 · 版本')+'<div class="note">汇聚不同领域的贡献，让工程成果可以被检索与复用</div>';
+  html+=label(50,74,'开源资源库','来源 · 许可 · 版本')+'<div class="note">汇聚不同领域的贡献，让工程成果可以被检索与复用</div>';
  }else{
-  html='<div class="bar">'+scenarios.map((a,j)=>'<button aria-pressed="'+(scene===j)+'">'+a[0]+'</button>').join('')+'<small>工程场景演示 · 预置数据</small></div>';
+  html='';
   if(i===1){
-   html+='<div class="demand">“'+d[1]+'”</div>'+label(small?66:21,small?23:70,'工业垂类 AI 大模型','需求理解 → 匹配 → 组合适配')+'<div class="app"></div><div class="note">开源资源库选用示例　'+d[2]+'</div>';
+   html+='<div class="deck-hint">悬停或点击窗口，切换应用</div><div class="demand"><b>'+roles[scene]+'</b> “'+d[1]+'”</div>'+
+    label(small?18:11,small?31:59,'开源资源库','')+label(small?68:32,small?31:59,'工业垂类 AI 大模型','')+
+    '<div class="matches"><small>匹配与适配 · 示例</small>'+links[scene].map((item,j)=>'<button><i>0'+(j+1)+'</i>'+item+'</button>').join('')+'</div>';
   }else{
-   html+='<div class="demand">需求提出者使用'+d[0]+'应用，反馈实践效果</div><div class="feedback">'+['运行反馈','实践效果','改进建议'].map((a,j)=>'<button><strong>'+a+'</strong><small>'+d[j+3]+'</small></button>').join('')+'</div><div class="chip">整理与审核 · 反馈示意</div>'+label(26,82,'开源资源库',d[6])+label(74,82,'模型评测与优化',d[7]);
+   const [finding,resource,evaluation]=feedback[scene];
+   const summary=scene===2&&modes[2]?'均衡方案避开了设备维护时段':finding;
+   const device=scene===1&&app.querySelector('select').value==='motor'?'电机':'泵组';
+   html+='<button class="back-app" aria-label="返回'+d[0]+'应用"><span>查看应用 ↗</span></button><div class="case"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e1e8ff"/><path fill="#5865c8" d="M7 34q2-10 13-10t13 10q-13 11-26 0"/><circle cx="20" cy="17" r="7" fill="#fff"/><path d="M11 16a9 9 0 0 1 18 0h2v2H9v-2Z" fill="#5865c8"/><path d="M20 7v6" stroke="white"/></svg><div><small>'+roles[scene]+'反馈 · 示例</small><strong class="quote">'+summary.replace('泵组',device)+'</strong></div></div><div class="chip">整理与审核</div>'+label(30,84,'开源资源库',resource)+label(70,84,'模型评测与优化',evaluation);
   }
  }
  layer.innerHTML=html;sp.lastChild.replaceWith(layer);
  layer.querySelectorAll('.tile').forEach((b,j)=>{
   b.dataset.directory=['projects','data','components','knowledge'][j];
-  b.onpointerenter=b.onfocus=()=>{focus=j;pause();draw()};
+  b.onpointerenter=b.onfocus=()=>{focus=j;draw()};
   b.onpointerleave=b.onblur=()=>{focus=-1;draw()};
  });
- layer.querySelectorAll('.bar button').forEach((b,j)=>b.onclick=()=>{pause();manual=true;scene=j;show(stage);sp.querySelectorAll('.bar button')[j].focus({preventScroll:true})});
- layer.querySelectorAll('.feedback button').forEach((b,j)=>b.onclick=()=>{
-  focus=j;layer.querySelectorAll('.feedback button').forEach(el=>el.setAttribute('aria-pressed',el===b));
-  layer.querySelector('.chip').textContent=['整理可共享样本','整理对照结果','整理改进需求'][j]+' · 待审核';draw();
- });
- if(i===1)work();
- if(i===2){
-  const demand=layer.querySelector('.demand');
-  demand.innerHTML='<button class="back-app">‹ '+d[0]+'应用</button> 需求提出者反馈实践效果';
-  demand.firstChild.onclick=()=>show(1);
+ reveal(i);
+ if(i===1){
+  layer.querySelectorAll('.matches button').forEach((b,j)=>{
+   const highlight=()=>{
+    focus=j;box.dataset.link=j;
+    if(scene===1&&app.querySelector('[data-sw-view="overview"]').getAttribute('aria-pressed')!=='true')app.querySelector('[data-sw-view="overview"]').click();
+    if(scene===2&&j===1){box.querySelector('.choices').classList.add('linked')}
+    if(scene===0&&modes[0]!==[0,2,1][j]){modes[0]=[0,2,1][j];work()}
+    draw();
+   };
+   b.onpointerenter=b.onfocus=b.onclick=highlight;
+   b.onpointerleave=b.onblur=()=>{focus=-1;delete box.dataset.link;box.querySelector('.linked')?.classList.remove('linked');draw()};
+  });
  }
+ delete box.dataset.link;
+
+ if(i===2)layer.querySelector('.back-app').onclick=()=>show(1);
  control();draw();
 }
 function work(){
- const box=sp.querySelector('.app');
- if(scene===1){box.append(app);app.hidden=false;return}
+
+ if(scene===1){box.replaceChildren(app);app.hidden=false;return}
  const mode=modes[scene],sim=scene===0;
  const names=sim?['应力','位移','网格']:['交期优先','负荷均衡'];
  box.innerHTML='<div class="apphead"><strong>'+(sim?'支架 · 结构仿真':'车间 · 生产排程')+'</strong><small>预置算例 / 演示数据</small></div><div class="choices">'+names.map((a,j)=>'<button aria-pressed="'+(mode===j)+'">'+a+'</button>').join('')+'</div><div class="view"><svg viewBox="0 0 400 160"></svg></div>';
@@ -4431,11 +4640,20 @@ function work(){
   const shape='M110 28L155 11L267 53Q295 63 290 94L284 120L232 146L102 99Z M136 56a13 10 0 1 0 26 0a13 10 0 1 0 -26 0 M223 97a19 14 0 1 0 38 0a19 14 0 1 0 -38 0';
   svg+='<path d="'+shape+'" fill="#204680" transform="translate(0 8)"/><path d="'+shape+'" fill-rule="evenodd" fill="'+(mode===2?'#c4daf5':'url(#stress)')+'"/><path d="'+shape+'" fill-rule="evenodd" fill="url(#mesh)" opacity="'+(mode===2?1:.38)+'"/><path stroke="#49517e" stroke-width="2" fill="none" d="M250 10V46m-6-7 6 7 6-7"/><text x="12" y="24">支架模型</text><text x="12" y="44">'+names[mode]+'视图</text>';
   if(loadCase)svg=svg.replace('<linearGradient ','<linearGradient gradientTransform="rotate(90 .5 .5)" ').replace('M250 10V46m-6-7 6 7 6-7','M325 76H283m7-6-7 6 7 6');
-  if(mode!==2)colors.forEach((col,j)=>svg+='<rect x="350" y="'+(32+j*18)+'" width="10" height="18" fill="'+col+'"/>');
+  svg+='<g font-size="10"><path stroke="#a5b6de" fill="none" d="M17 51v78m0-67h8m-8 21h8m-8 21h8m-8 21h8"/><text x="28" y="65">铝合金</text><text x="28" y="86">固定孔壁</text><text x="28" y="107">'+(loadCase?'侧向':'竖向')+' 1 kN</text><text x="28" y="128">三角网格</text></g><g stroke="#18a5a7" fill="none" stroke-width="2"><ellipse cx="149" cy="56" rx="16" ry="13"/><path d="M135 50l-6-4m5 11h-8m10 6-7 5"/></g>';
+  if(mode!==2){
+   const peak=mode===1?(loadCase ? .36 : .24):(loadCase?96:72);
+   svg+='<text x="338" y="20">'+(mode?'位移 mm':'应力 MPa')+'</text>';
+   colors.forEach((col,j)=>svg+='<rect x="342" y="'+(32+j*18)+'" width="10" height="18" fill="'+col+'"/><text x="357" y="'+(45+j*18)+'">'+(peak*j/(colors.length-1)).toFixed(mode?2:0)+'</text>');
+  }
  }else{
   ['08:00','10:00','12:00','14:00','16:00'].forEach((a,j)=>svg+='<text x="'+(74+j*70)+'" y="19">'+a+'</text><path stroke="#dae3f4" d="M'+(76+j*70)+' 24v130"/>');
   ['车床','铣床','加工中心'].forEach((a,j)=>svg+='<text x="12" y="'+(51+j*42)+'">'+a+'</text>');
-  (mode?[[0,0,80],[1,0,108],[2,0,95],[0,90,120],[1,118,96],[2,105,104]]:[[0,0,80],[0,90,108],[1,0,95],[1,105,120],[0,204,96],[2,0,104]]).forEach(([row,x,len],j)=>svg+='<g transform="translate('+(76+x)+' '+(32+42*row)+')"><rect rx="4" width="'+len+'" height="28" fill="'+['#6459ca','#418acf','#328c98'][j%3]+'"/><text fill="white" x="10" y="18">订单 0'+(j+1)+'</text></g>');
+  const tasks=mode?[[0,0,80],[1,0,108],[2,0,95],[0,90,120],[1,118,96],[2,105,104]]:[[0,0,80],[0,90,108],[1,0,95],[1,105,120],[0,204,96],[2,0,104]];
+  tasks.forEach(([row,x,len],j)=>svg+='<g transform="translate('+(76+x)+' '+(32+42*row)+')"><rect rx="4" width="'+len+'" height="28" fill="'+['#6459ca','#418acf','#328c98'][j%3]+'"/><text fill="white" x="'+(!mode&&j===4?50:10)+'" y="18">订单 0'+(j+1)+'</text></g>');
+  svg+='<defs><pattern id="maintenance" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke="#ed9230" stroke-width="3"/></pattern></defs><rect x="286" y="28" width="35" height="36" fill="url(#maintenance)" fill-opacity=".38" stroke="#d47a17"/><text x="80" y="157" fill="#925019">车床维护 14:00–15:00 · '+(mode?'无任务冲突':'与订单 05 冲突')+'</text>';
+  box.querySelector('.choices').insertAdjacentHTML('beforeend','<small class="load">6 单 · 车床负荷 '+Math.round(tasks.reduce((sum,[row,x,len])=>sum+(row?0:len),0)/350*100)+'%</small>');
+  box.querySelector('.apphead strong').textContent='车间排程 · 08–18 时';
  }
  box.querySelector('svg').innerHTML='<g font-size="11" fill="#40587d">'+svg+'</g>';
 }
@@ -4470,23 +4688,40 @@ function model(X,Y,size,ai,phase){
   (blue?['#95baff','#635bff','#3430cf']:['#faffff','#e5eeff','#a8c4ff']).forEach((col,i)=>g.addColorStop(i/2,col));
   path(top,g,'#ffffffee');
  }
+ if(!ai){
+  // Three storage tiers with a glass lid and visible status lights.
+  for(let j=0;j<3;j++){
+   const receive=!motion.matches&&stage===0?Math.pow(Math.max(0,Math.cos(t*2.95-j*2)),6):0;
+   const z=-28+j*(33+lift*9)+receive*4+Math.sin(t*1.6)*2;
+   plate(70,z-4,20,true);plate(72,z,6,false);
+   for(let x=-48;x<=50;x+=9){
+    const [px,py]=project(x,70,z-14);
+    c.fillStyle=x<25?'#a9cfff':'#71fff9';c.beginPath();c.arc(px,py,1.75,0,7);c.fill();
+   }
+   for(let y=-45;y<50;y+=6){
+    const [px,py]=project(70,y,z-14);c.fillStyle='#2434a5';c.fillRect(px-1,py-4,2,8);
+   }
+   if(j===2){
+    for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){
+     const center=!u&&!v;
+     path([[-14,-14],[14,-14],[14,14],[-14,14]].map(([a,b])=>project(u*33+a,v*33+b,z+1)),center?'#514af8':'#9abaff','#ffffff');
+    }
+   }
+  }
+  c.restore();return;
+ }
  plate(77,-30,12,false);
  plate(71,-15+lift*14,9,true);
  plate(70,3+lift*30,11,false);
  const z=26+Math.sin(t*1.6)*3+lift*58;
  plate(ai?53:65,z,ai?19:10,ai);
- if(ai){
+ {
   for(let i=-4;i<=4;i++)for(const sign of [-1,1])for(const axis of [0,1]){
    const p=[sign*54,i*9],b=[sign*67,i*9];
    if(axis){p.reverse();b.reverse()}
    c.beginPath();c.moveTo(...project(...p,12));c.lineTo(...project(...b,12));c.strokeStyle='#6965ee';c.lineWidth=2;c.stroke();
   }
   c.save();c.transform(co,.44*si,-si,.44*co,0,-z);c.fillStyle='white';c.font='bold 55px Arial';c.textAlign='center';c.fillText('AI',0,18);c.restore();
- }else{
-  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
-   const x=i*33,y=j*33;
-   path([[-14,-14],[14,-14],[14,14],[-14,14]].map(([u,v])=>project(x+u,y+v,z+1)),i===0&&j===0?'#5040f6':'#8faefa99','#fafcff');
-  }
  }
  c.restore();
 }
@@ -4496,12 +4731,16 @@ function ribbon(x,y,u,v,id){
  ['#7088ff00','#7088ff66','#7462ef88','#7462ef00'].forEach((col,j)=>grad.addColorStop([0,.26,.72,1][j],col));
  c.beginPath();c.moveTo(x,y);c.bezierCurveTo((x+u)/2,y,(x+u)/2,v,u,v);
  c.lineWidth=focus===id&&id>=0?15:9;c.strokeStyle=grad;c.stroke();
- c.setLineDash([9,25]);c.lineDashOffset=-t*38;c.lineWidth=2;c.strokeStyle='#ffffffdc';c.stroke();c.restore();
+  c.lineWidth=1;c.strokeStyle='#fff9';c.stroke();
+ const f=(t*.47+id*.21+1)%1,g=1-f;
+ c.translate(x+(u-x)*(1.5*g*g*f+1.5*g*f*f+f*f*f),y+(v-y)*(3*g*f*f+f*f*f));
+ c.globalAlpha*=Math.sin(f*Math.PI);c.rotate(Math.PI/4);
+ c.fillStyle='#715bfb';c.shadowColor='#7062ff';c.shadowBlur=7;c.fillRect(-4,-4,8,8);c.strokeStyle='white';c.strokeRect(-4,-4,8,8);c.restore();
 }
 function draw(){
  if(!w)return;
  c.clearRect(0,0,w,h);
- c.save();c.strokeStyle='#7f93cd18';c.lineWidth=.7;
+ c.save();const grid=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.59);grid.addColorStop(0,'#7f93cd15');grid.addColorStop(1,'#7f93cd00');c.strokeStyle=grid;c.lineWidth=.7;
  for(let x=-h*3;x<w+h*3;x+=60)for(const s of [-1,1]){
   c.beginPath();c.moveTo(x,0);c.lineTo(x+s*h*2.4,h);c.stroke()
  }
@@ -4515,17 +4754,33 @@ function draw(){
    const a=t*.52+r;
    c.beginPath();c.arc(r*Math.cos(a),r*Math.sin(a),4,0,Math.PI*2);c.fillStyle='#7473ee';c.fill();
   }
-  c.restore();model(w*.5,h*.46,k,false,0);
+  c.restore();
  }else if(stage===1){
-  const x=w*(small?.22:.21),y=h*(small?.27:.47);
-  ribbon(x,y,w*.52,h*.5,-1);model(x,y,small?.46:Math.min(1,w/820),true,1);
- }else{
-  for(let j=0;j<3;j++)ribbon(w*(.19+.31*j),h*.34,w*.5,h*.49,j);
-  for(let j=0;j<2;j++){
-   const x=w*(.26+.48*j);
-   ribbon(w*.5,h*.49,x,h*.65,-1);model(x,h*.685,small?.52:.65,j,j);
+  const y=h*(small?.22:.415);
+  const picked=motion.matches?focus:focus<0?Math.floor((t-start)/2)%3:focus;
+  if(sp.dataset.pick!==String(picked)){
+   sp.dataset.pick=picked;
+   deck.dataset.pick=picked;
   }
+  ribbon(w*(small?.18:.11),y,w*(small?.68:.32),y,focus);
+  ribbon(w*(small?.68:.32),y,w*(small?.84:.55),h*(small?.57:.46),focus);
+ }else{
+  const card=sp.querySelector('.case');
+  const mid=card.offsetTop+card.offsetHeight/2;
+  ribbon(w*.23,mid,w*.38,mid,-1);
+  ribbon(w*.55,mid,w*.5,h*.52,-1);
+  for(const x of [.30,.70])ribbon(w*.5,h*.51,w*x,h*.70,-1);
  }
+ const k=Math.min(1,w/820);
+ const destinations=[
+  [.5,.455,Math.min(1.16,w/720),.67,.46,0],
+  small?[.18,.22,.36,.68,.22,.44]:[.11,.415,.55*k,.32,.415,.73*k],
+  [.30,.685,small?.5:.68,.70,.685,small?.51:.71]
+ ][stage];
+ const p=motion.matches||!origin?1:Math.min(1,(t-start)/.84);
+ const f=p*p*(3-2*p);
+ pose=destinations.map((v,j)=>p===1?v:origin[j]+(v-origin[j])*f);
+ for(const j of [0,3])if(pose[j+2]>.01)model(w*pose[j],h*pose[j+1],pose[j+2],j===3,j);
 }
 function resize(){
  w=sp.clientWidth;h=sp.clientHeight;
@@ -4542,7 +4797,8 @@ function tick(now){
  frame=requestAnimationFrame(tick);
 }
 sp.addEventListener('pointermove',e=>{const b=sp.getBoundingClientRect();target=((e.clientX-b.left)/b.width-.5)*.85});
-sp.onpointerleave=()=>target=0;
+sp.onpointerenter=hold;
+sp.onpointerleave=()=>{target=0;release()};
 sp.addEventListener('click',pause,true);
 sp.addEventListener('focusin',pause);
 new ResizeObserver(resize).observe(sp);
