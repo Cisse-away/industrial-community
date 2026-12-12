@@ -4449,6 +4449,36 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #sp.sp-small .review-node{left:26%;top:78%}
 #sp.sp-small .library-link{left:50%;width:48%;top:65%;height:27%}
 #sp.sp-small .ai-note{bottom:2%;font-size:10px}
+/* Example cards unfold radially from each illustration. */
+#sp .resource-spot{position:absolute;inset:0;pointer-events:none;--x:17%;--y:24%;--side:2%;--card-width:min(32%,310px);--origin-x:50%;--origin-y:50%}
+#sp .resource-spot:is([data-spot="1"],[data-spot="3"]){--x:83%;--side:auto}
+#sp .resource-spot:is([data-spot="2"],[data-spot="3"]){--y:71%}
+#sp .resource-spot .tile{left:var(--x);top:var(--y);translate:-50% -50%}
+#sp .hub-trigger{position:absolute;left:35%;width:30%;top:21%;height:65%;border-radius:24px}
+#sp .resource-sample{position:absolute;left:var(--side);right:2%;top:3%;width:var(--card-width);max-height:94%;padding:13px 15px 10px;background:linear-gradient(130deg,#fff 45%,#f0f3ff);border:1px solid #b8c7f2;box-shadow:0 4px 0 #dce4fa,0 15px 36px #253b7d24;border-radius:15px;clip-path:circle(0 at var(--origin-x) var(--origin-y));transition:clip-path .28s ease,opacity .22s;opacity:0;pointer-events:none;text-align:left;cursor:pointer}
+#sp .resource-spot:is([data-spot="2"],[data-spot="3"]) .resource-sample{top:auto;bottom:9%}
+#sp [data-spot="4"] .resource-sample{left:50%;right:auto;top:46%;translate:-50% -50%;width:min(36%,330px)}
+#sp .resource-spot.expanded{z-index:6}
+#sp .resource-spot.expanded .resource-sample{clip-path:circle(145% at var(--origin-x) var(--origin-y));opacity:1;pointer-events:auto;transition:clip-path .48s cubic-bezier(.21,.7,.2,1),opacity .16s}
+#sp .sample-heading{display:flex;gap:9px;align-items:center;margin-bottom:9px;padding:0 14px 9px 0;border-bottom:1px solid #e0e6f5}
+#sp .sample-heading svg{width:41px;height:39px;flex:none;margin:0;filter:none}
+#sp .sample-heading small{color:#5659b5;font-size:11px}
+#sp .sample-heading strong{display:block;font-size:14px;line-height:1.5;letter-spacing:0}
+#sp .sample-line{display:grid;grid-template-columns:4em 1fr;gap:9px;font-size:12px;line-height:1.65;margin:6px 0;color:#485977}
+#sp .sample-line span{text-wrap:balance}
+#sp .sample-line b{font-weight:600;color:#26385a}
+#sp .sample-directory{font-size:12px;color:#483dd1;padding:3px 0;display:block;margin-left:auto}
+#sp .sample-close{position:absolute;top:5px;right:5px;width:27px;height:27px;color:#63769c;font:19px/1 Arial;border-radius:50%}
+#sp .sample-close:hover{background:#e3e9ff}
+#sp.sp-small .resource-spot{--card-width:min(94%,320px);--origin-x:17%}
+#sp.sp-small .resource-spot:is([data-spot="1"],[data-spot="3"]){--origin-x:83%}
+#sp.sp-small [data-spot="4"] .resource-sample{width:min(94%,320px);--origin-x:50%}
+#sp.sp-small .resource-sample .sample-heading strong{font-size:14px}
+#sp.sp-small .resource-sample .sample-heading svg{width:41px;height:39px}
+#sp.sp-small .sample-close{width:34px;height:34px}
+#sp.sp-small .sample-directory{padding:6px 0}
+@media(prefers-reduced-motion:reduce){#sp .resource-sample{transition:none!important}}
+
 
 
 
@@ -4620,18 +4650,77 @@ const tabs=titles.map((title,i)=>{
 });
 root.addEventListener('focusin',e=>{if(e.target.closest('dialog'))pause()});
 function label(x,y,a,b){return '<div class="label" style="left:'+x+'%;top:'+y+'%"><strong>'+a+'</strong><small>'+b+'</small></div>'}
+const resources=[
+ ['开源项目','开发者贡献源码','projects','设备监测应用框架','项目包含','设备列表、指标卡和趋势图源码。','复用方式','替换数据源，搭建泵组监测界面。'],
+ ['工业数据','企业共享样本','data','泵组温振采样数据','样本字段','时间戳、转速、轴承温度和振动速度。','复用方式','回放脱敏的启停样本，检查告警规则是否误报。'],
+ ['工业组件','团队开放组件','components','OPC UA 信号采集组件','接口配置','节点地址、采样周期及字段映射。','复用方式','把温度与振动信号映射到工作台，接入前验证单位。'],
+ ['工程知识','工程师分享算例','knowledge','启停误报校核算例','算例包含','启停工况、参考曲线和复现步骤。','复用方式','对同一段样本应用两套阈值，对比误报次数。'],
+ ['开源资源库','','projects','设备监测资源组合','关联资源','监测框架、温振样本、采集组件与算例。','复用前','先核对来源、许可与版本，再组合应用。']
+];
+function resourceOverview(){
+ return resources.map(([name,by,key,title,first,content,second,use],j)=>{
+  const center=j===4;
+  const icon=center?'<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#6471e8" d="M2 20l18 9 18-9v6l-18 9-18-9Z"/><path fill="#9bafff" d="M2 13l18 9 18-9v6l-18 9-18-9Z"/><path fill="#5360dc" d="M2 12l18-9 18 9-18 9Z"/></svg>':resourceIcon(j).replaceAll('ice'+j,'example-ice'+j);
+  const trigger=center?'':resourceIcon(j)+'<strong>'+name+'</strong><small>'+by+'</small>';
+  return `<div class="resource-spot" data-spot="${j}">
+   <button class="resource-trigger ${center?'hub-trigger':'tile'}" aria-label="${name}，查看示例" aria-expanded="false" aria-controls="sample-${j}">${trigger}</button>
+   <div class="resource-sample" id="sample-${j}" inert>
+    <div class="sample-heading">${icon}<div><small>${name} · 示例</small><strong>${title}</strong></div></div>
+    <div class="sample-line"><b>${first}</b><span>${content}</span></div>
+    <div class="sample-line"><b>${second}</b><span>${use}</span></div>
+    <button class="sample-directory" data-destination="resources" data-directory="${key}">${center?'浏览资源目录':'查看'+name} ↗</button>
+    <button class="sample-close" aria-label="关闭示例">×</button>
+   </div>
+  </div>`;
+ }).join('')+label(50,74,'开源资源库','来源 · 许可 · 版本')+'<div class="note">'+(small?'点按图示查看资源示例':'悬停图示查看示例 · 点击卡片浏览资源目录')+'</div>';
+}
+function bindResources(layer){
+ const spots=[...layer.querySelectorAll('.resource-spot')];
+ let open=-1,returning=false;
+ function select(index){
+  if(index===open)return;
+  open=index;focus=index===4?-1:index;
+  if(index>=0){
+   const spot=spots[index],sheet=spot.lastElementChild;
+   const target=spot.querySelector('.resource-art')||canvas;
+   const a=target.getBoundingClientRect(),b=sheet.getBoundingClientRect();
+   sheet.style.setProperty('--origin-x',100*(a.left+a.width/2-b.left)/b.width+'%');
+   sheet.style.setProperty('--origin-y',100*(a.top+a.height*(index===4 ? .455 : .5)-b.top)/b.height+'%');
+  }
+  spots.forEach((spot,j)=>{
+   const active=index===j;
+   spot.classList.toggle('expanded',active);
+   spot.firstElementChild.setAttribute('aria-expanded',String(active));
+   spot.lastElementChild.inert=!active;
+  });
+  draw();
+ }
+ spots.forEach((spot,j)=>{
+  const trigger=spot.firstElementChild;
+  trigger.onpointerenter=e=>{if(e.pointerType==='mouse'&&!returning)select(j)};
+  trigger.onfocus=()=>{if(!returning&&trigger.matches(':focus-visible'))select(j)};
+  trigger.onclick=()=>select(j);
+  spot.onpointerleave=e=>{if(open===j&&e.pointerType==='mouse'&&!spot.contains(document.activeElement))select(-1)};
+  spot.onfocusout=e=>{if(open===j&&!spot.contains(e.relatedTarget))select(-1)};
+  function close(){
+   returning=true;trigger.focus({preventScroll:true});requestAnimationFrame(()=>{returning=false});
+   select(-1);
+  }
+  spot.lastElementChild.onclick=e=>{
+   if(!e.target.closest('button'))spot.querySelector('.sample-directory').click();
+  };
+  spot.querySelector('.sample-close').onclick=()=>{close();trigger.blur()};
+  spot.onkeydown=e=>{if(e.key==='Escape')close()};
+ });
+ layer.dismiss=()=>select(-1);
+}
 function show(i){
  clearTimeout(hoverTimer);const swap=stage===i&&i===1;origin=pose;stage=i;sp.dataset.scene=i;start=t;focus=-1;target=0;
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  const d=scenarios[scene],layer=document.createElement('div');layer.className='layer';if(swap)layer.style.animation='none';
  let html='';
  if(!i){
-  const kinds=['开源项目','工业数据','工业组件','工程知识'];
-  kinds.forEach((name,j)=>{
-   const x=j%2?83:17,y=j<2?24:71;
-   html+='<button class="tile" data-destination="resources" style="left:'+x+'%;top:'+y+'%;translate:-50% -50%">'+resourceIcon(j)+'<strong>'+name+'</strong><small>'+['开发者贡献源码','企业共享样本','团队开放组件','工程师分享算例'][j]+'</small></button>';
-  });
-  html+=label(50,74,'开源资源库','来源 · 许可 · 版本')+'<div class="note">汇聚不同领域的贡献，让工程成果可以被检索与复用</div>';
+  html=resourceOverview();
  }else{
   html='';
   if(i===1){
@@ -4643,11 +4732,7 @@ function show(i){
   }
  }
  layer.innerHTML=html;sp.lastChild.replaceWith(layer);
- layer.querySelectorAll('.tile').forEach((b,j)=>{
-  b.dataset.directory=['projects','data','components','knowledge'][j];
-  b.onpointerenter=b.onfocus=()=>{focus=j;draw()};
-  b.onpointerleave=b.onblur=()=>{focus=-1;draw()};
- });
+ if(!i)bindResources(layer);
  reveal(i);
  if(i===1){
   layer.querySelectorAll('.matches button').forEach((b,j)=>{
@@ -4861,6 +4946,12 @@ function tick(now){
 sp.addEventListener('pointermove',e=>{const b=sp.getBoundingClientRect();target=((e.clientX-b.left)/b.width-.5)*.85});
 sp.onpointerenter=hold;
 sp.onpointerleave=()=>{target=0;release()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!document.querySelector('dialog[open]'))sp.lastChild.dismiss?.();
+});
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('.resource-spot'))sp.lastChild.dismiss?.();
+});
 sp.addEventListener('click',pause,true);
 sp.addEventListener('focusin',pause);
 new ResizeObserver(resize).observe(sp);
