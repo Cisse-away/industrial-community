@@ -1855,7 +1855,7 @@ all('[data-stage]').forEach(b=>b.onclick=()=>{stop();stage=Number(b.dataset.stag
 @media(max-width:720px){#assembly-refined.homepage-edition.compact-home.editorial-home.spatial-home .match-ai strong{font-size:17px}#assembly-refined .governance-foundation{gap:7px;font-size:8px}}
 </style>
 <script>
-(()=>{const root=document.getElementById('assembly-refined');const strip=document.createElement('div');strip.className='governance-foundation';strip.setAttribute('aria-label','贯穿流程的开源治理');const title=document.createElement('strong');title.textContent='开源治理贯穿全程';strip.appendChild(title);['注明来源','遵守许可','共同评审'].forEach(text=>{const s=document.createElement('span');s.textContent=text;strip.appendChild(s)});root.querySelector('footer p').before(strip)})();
+(()=>{const root=document.getElementById('assembly-refined');const strip=document.createElement('div');strip.className='governance-foundation';strip.setAttribute('role','contentinfo');strip.setAttribute('aria-label','社区治理原则');const title=document.createElement('strong');title.textContent='开源治理';strip.appendChild(title);['注明来源','遵守许可','共同评审'].forEach(text=>{const s=document.createElement('span');s.textContent=text;strip.appendChild(s)});root.querySelector('footer p').before(strip)})();
 </script>
 <style>
  #assembly-refined .resource-collection{position:absolute;inset:5px 4px 43px;display:grid;grid-template-columns:1fr 1fr;gap:11px 16px}
@@ -3197,8 +3197,6 @@ nodes.forEach((node,i)=>node.addEventListener('click',()=>{root.querySelector('[
 <style>
 #assembly-refined#assembly-refined.cobalt-home .home-nav{gap:8px 14px}
 #assembly-refined#assembly-refined.cobalt-home .home-nav .account-register{padding:9px 16px;background:#1438ff;color:#fff;border-radius:5px}
-#assembly-refined#assembly-refined.cobalt-home>.governance-foundation{justify-content:flex-start;gap:8px 16px}
-#assembly-refined#assembly-refined.cobalt-home .bottom-join{margin-left:auto;min-height:42px;padding:10px 24px;border:0;border-radius:5px;background:#1438ff;color:#fff;font-size:13px;font-family:inherit}
 #community-account{width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:28px;border:1px solid #dce1ea;border-radius:14px;background:#faf9f6;color:#242936;font-family:Arial,'Microsoft YaHei',sans-serif;box-shadow:0 24px 70px #14214230}
 #community-account::backdrop{background:#1c263d55}
 #community-account h2{margin:0 0 20px;font-size:24px}
@@ -3207,7 +3205,7 @@ nodes.forEach((node,i)=>node.addEventListener('click',()=>{root.querySelector('[
 #community-account input{display:block;box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd4e3;border-radius:5px;background:#fff;color:#242936;font:14px Arial}
 #community-account .account-submit{margin-top:20px;width:100%;padding:12px;background:#1438ff;color:#fff;border:0;border-radius:5px;font-size:14px}
 #community-account .account-message{font-size:12px;line-height:1.7;color:#69778d;margin:12px 0 0}
-@media(max-width:600px){#assembly-refined#assembly-refined.cobalt-home .home-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}#assembly-refined#assembly-refined.cobalt-home .bottom-join{margin-left:0;width:100%;margin-top:8px}#assembly-refined#assembly-refined.cobalt-home>.governance-foundation{padding-top:16px}}
+@media(max-width:600px){#assembly-refined#assembly-refined.cobalt-home .home-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}#assembly-refined#assembly-refined.cobalt-home>.governance-foundation{padding-top:16px}}
 </style>
 <dialog id="community-account" aria-labelledby="community-account-title">
  <button type="button" class="account-close" aria-label="关闭">×</button>
@@ -3220,7 +3218,7 @@ nodes.forEach((node,i)=>node.addEventListener('click',()=>{root.querySelector('[
  </form>
 </dialog>
 <script>
-(()=>{const root=document.getElementById('assembly-refined');const bottom=root.querySelector('.governance-foundation');const join=document.createElement('button');join.type='button';join.className='bottom-join';join.textContent='加入社区 ↗';join.addEventListener('click',()=>root.querySelector('.home-actions [data-community]').click());bottom.append(join);const dialog=document.getElementById('community-account');root.querySelectorAll('[data-account]').forEach(button=>button.addEventListener('click',()=>{const register=button.dataset.account==='register';dialog.querySelector('form').reset();dialog.querySelector('h2').textContent=register?'注册社区账号':'登录社区';dialog.querySelector('.account-submit').textContent=register?'注册':'登录';dialog.querySelector('input[type=password]').autocomplete=register?'new-password':'current-password';dialog.querySelector('.account-message').textContent='账号服务尚未接入，当前为界面预览。';dialog.showModal()}));dialog.querySelector('.account-close').addEventListener('click',()=>dialog.close());dialog.querySelector('form').addEventListener('submit',e=>{e.preventDefault();dialog.querySelector('.account-message').textContent='账号服务尚未接入，未提交或保存任何账号信息。';dialog.querySelector('form').reset()});dialog.addEventListener('close',()=>dialog.querySelector('form').reset());})();
+(()=>{const root=document.getElementById('assembly-refined');const dialog=document.getElementById('community-account');root.querySelectorAll('[data-account]').forEach(button=>button.addEventListener('click',()=>{const register=button.dataset.account==='register';dialog.querySelector('form').reset();dialog.querySelector('h2').textContent=register?'注册社区账号':'登录社区';dialog.querySelector('.account-submit').textContent=register?'注册':'登录';dialog.querySelector('input[type=password]').autocomplete=register?'new-password':'current-password';dialog.querySelector('.account-message').textContent='账号服务尚未接入，当前为界面预览。';dialog.showModal()}));dialog.querySelector('.account-close').addEventListener('click',()=>dialog.close());dialog.querySelector('form').addEventListener('submit',e=>{e.preventDefault();dialog.querySelector('.account-message').textContent='账号服务尚未接入，未提交或保存任何账号信息。';dialog.querySelector('form').reset()});dialog.addEventListener('close',()=>dialog.querySelector('form').reset());})();
 </script>
 
 <style>
@@ -3311,7 +3309,7 @@ const communityCatalog = {
 (()=>{
 const root=document.getElementById('assembly-refined'),journey=root.querySelector('.journey'),dialog=document.getElementById('community-directory');
 const groups=communityCatalog;
-const pages={practice:{title:'工程实践',intro:'从工程需求出发，看看开源资源如何组合成应用。',items:[['结构仿真','在相同载荷下加密支架孔边网格，对比应力结果。'],['设备监测','回放泵组启停样本，排查振动告警误报。'],['生产排程','对照设备维护日历，检查排程方案中的任务冲突。']],note:'场景说明与首页演示，尚非已发布的真实项目案例。',action:'查看实践与贡献',run:()=>{root.querySelectorAll('.sp-tab')[2].click();root.querySelector('#sp').scrollIntoView({block:'center'})}},contribute:{title:'参与社区共建',intro:'选一种熟悉的方式参与，和同行一起改进工业软件。',items:[['贡献项目与组件','分享源码、接口说明、测试和修复记录，形成可复用的软件能力。'],['共享工业数据','整理设备信号、材料参数和验证数据，并补充字段与使用说明。'],['分享工程知识','记录技术文档、配置过程和可复现的工程算例。'],['贡献实践与改进','提交复现步骤、修复补丁或对照算例，供社区评审。']],note:'暂不支持在线提交。公开分享前请确认授权并对数据脱敏。',action:'查看贡献示例',run:()=>{root.querySelectorAll('.sp-tab')[2].click();root.querySelector('#sp').scrollIntoView({block:'center'})}},feedback:{title:'贡献实践与改进',intro:'让应用成果回到开源资源库，让下一位参与者从更好的起点开始。',items:[['改进代码与接口','整理问题复现步骤、修改内容和测试结果，贡献给相关项目。'],['补充数据与算例','整理可共享的数据、字段说明和验证条件。'],['分享实践与文档','记录环境配置、应用过程、经验与已知限制。']],note:'实践回流路径预览，暂未接入提交服务。'},join:{title:'加入开源工业软件社区',intro:'连接开发者与工程师，发现可复用的成果，也让你的经验帮助更多人。',items:[['发现与学习','浏览项目、组件、数据和工程知识，找到适合自己的起点。'],['协作与贡献','从文档、数据、测试或代码开始，逐步参与社区共建。']],note:'注册目前为界面预览，账号服务尚未接入。',action:'前往注册',run:()=>root.querySelector('[data-account="register"]').click()},news:{title:'社区动态',intro:'关注社区交流、项目进展与技术分享。',items:[['社区交流','技术分享、实践工作坊和共建讨论。'],['项目与技术进展','版本更新、贡献记录与工程经验分享。']],note:'栏目预览，尚无已发布的动态内容。'},partners:{title:'生态伙伴',intro:'连接开发者、产业用户与教育科研力量。',items:[['开源项目与技术社区','围绕工具、组件和协作规范开展共建。'],['产业企业与高校科研','连接工程场景、研究成果和应用验证。']],note:'栏目预览，实际伙伴信息待接入。'}};
+const pages={practice:{title:'工程实践',intro:'从工程需求出发，看看开源资源如何组合成应用。',items:[['结构仿真','在相同载荷下加密支架孔边网格，对比应力结果。'],['设备监测','回放泵组启停样本，排查振动告警误报。'],['生产排程','对照设备维护日历，检查排程方案中的任务冲突。']],note:'场景说明与首页演示，尚非已发布的真实项目案例。',action:'查看实践与贡献',run:()=>{root.querySelectorAll('.sp-tab')[2].click();root.querySelector('#sp').scrollIntoView({block:'center'})}},contribute:{title:'参与社区共建',intro:'选一种熟悉的方式参与，和同行一起改进工业软件。',items:[['贡献项目与组件','分享源码、接口说明、测试和修复记录，形成可复用的软件能力。'],['共享工业数据','整理设备信号、材料参数和验证数据，并补充字段与使用说明。'],['分享工程知识','记录技术文档、配置过程和可复现的工程算例。'],['贡献实践与改进','提交复现步骤、修复补丁或对照算例，供社区评审。']],note:'暂不支持在线提交。公开分享前请确认授权并对数据脱敏。',action:'查看贡献示例',run:()=>{root.querySelectorAll('.sp-tab')[2].click();root.querySelector('#sp').scrollIntoView({block:'center'})}},feedback:{title:'贡献实践与改进',intro:'让应用成果回到开源资源库，让下一位参与者从更好的起点开始。',items:[['改进代码与接口','整理问题复现步骤、修改内容和测试结果，贡献给相关项目。'],['补充数据与算例','整理可共享的数据、字段说明和验证条件。'],['分享实践与文档','记录环境配置、应用过程、经验与已知限制。']],note:'实践回流路径预览，暂未接入提交服务。'},news:{title:'社区动态',intro:'关注社区交流、项目进展与技术分享。',items:[['社区交流','技术分享、实践工作坊和共建讨论。'],['项目与技术进展','版本更新、贡献记录与工程经验分享。']],note:'栏目预览，尚无已发布的动态内容。'},partners:{title:'生态伙伴',intro:'连接开发者、产业用户与教育科研力量。',items:[['开源项目与技术社区','围绕工具、组件和协作规范开展共建。'],['产业企业与高校科研','连接工程场景、研究成果和应用验证。']],note:'栏目预览，实际伙伴信息待接入。'}};
 function list(items){const container=dialog.querySelector('.directory-list');container.replaceChildren();items.forEach(([title,copy])=>{const article=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=title;p.textContent=copy;article.append(h,p);container.append(article)})}
 function show(kind,category='projects'){
 const nav=dialog.querySelector('.directory-tabs'),action=dialog.querySelector('.directory-action');nav.replaceChildren();action.hidden=true;action.onclick=null;
@@ -3322,7 +3320,7 @@ Object.entries(groups).forEach(([key,g])=>{const b=document.createElement('butto
 }else{const page=pages[kind];dialog.querySelector('h2').textContent=page.title;dialog.querySelector('.directory-intro').textContent=page.intro;dialog.querySelector('.directory-note').textContent=page.note;list(page.items);if(page.action){action.hidden=false;action.textContent=page.action;action.onclick=()=>{dialog.close();page.run()}}}
 if(!dialog.open)dialog.showModal();}
 dialog.querySelector('.directory-close').onclick=()=>dialog.close();
-root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let kind=null;if(b.matches('.bottom-join'))kind='join';else if(b.dataset.destination)kind=b.dataset.destination;else if(b.hasAttribute('data-community'))kind=b.dataset.navContent||'contribute';else if(b.dataset.jump==='0')kind='resources';else if(b.dataset.jump==='3')kind='practice';if(kind&&(['resources',...Object.keys(pages)].includes(kind))){e.preventDefault();e.stopImmediatePropagation();show(kind,b.dataset.directory)}},true);
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let kind=null;if(b.dataset.destination)kind=b.dataset.destination;else if(b.hasAttribute('data-community'))kind=b.dataset.navContent||'contribute';else if(b.dataset.jump==='0')kind='resources';else if(b.dataset.jump==='3')kind='practice';if(kind&&(['resources',...Object.keys(pages)].includes(kind))){e.preventDefault();e.stopImmediatePropagation();show(kind,b.dataset.directory)}},true);
 // search:start
 // Search only the embedded example catalog. No queries leave the page.
 const form=root.querySelector('.header-search');
@@ -4169,7 +4167,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  & .hero>p{color:#43506a}
  & .home-actions button{font-size:13px}
  & .home-nav button:not(.account-register):hover,& .home-actions .contribute:hover{color:var(--accent)}
- & .home-nav .account-register,& .bottom-join{background:var(--accent)}
+ & .home-nav .account-register{background:var(--accent)}
  & .governance-foundation :is(strong,span){font-size:12px;color:#52617b}
  & .governance-foundation strong{font-weight:600;color:#344159}
  & .scene-heading .sp-heading{font-size:16px;gap:10px}
@@ -4312,8 +4310,8 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  & .wordmark{color:#5c6680;letter-spacing:.17em}
  & .home-nav>button:not(.account-register){font-weight:500;color:#25304a}
  & .home-nav>button:not(.account-register):hover{color:var(--accent)}
- & .home-nav .account-register,& .bottom-join,& .hero .home-actions button:first-child{transition:box-shadow .3s,transform .3s;border-radius:8px}
- & :is(.account-register,.bottom-join,.hero .home-actions button:first-child):hover{transform:translateY(-2px);box-shadow:0 6px 15px #24376a22}
+ & .home-nav .account-register,& .hero .home-actions button:first-child{transition:box-shadow .3s,transform .3s;border-radius:8px}
+ & :is(.account-register,.hero .home-actions button:first-child):hover{transform:translateY(-2px);box-shadow:0 6px 15px #24376a22}
  & .header-search{border-color:var(--line);background:#fff9;border-radius:8px}
  & .header-search button{color:var(--accent)}
  & .hero .eyebrow{color:#495579;letter-spacing:.16em;gap:10px}
@@ -4340,7 +4338,17 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  & .middle-content footer nav .sp-tab em{color:#59647c;line-height:1.55}
  & .middle-content footer nav .sp-tab[aria-pressed=true]::before{transform:scaleX(1)}
  & .middle-content footer nav .sp-tab[aria-pressed=true] :is(span,small){color:var(--accent)}
- & .governance-foundation strong{display:flex;align-items:center;gap:8px}
+ & >.governance-foundation{
+  --space:clamp(14px,1.3vw,24px);
+  justify-content:center;align-items:center;gap:var(--space);
+  color:var(--sub);white-space:nowrap;line-height:1.8;
+  &::before,&::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#42558842)}
+  &::after{transform:scaleX(-1)}
+  & strong{display:flex;align-items:center;gap:7px;margin:0;color:#293653;letter-spacing:.06em}
+  & strong::after{content:'';width:1px;height:1em;margin-left:calc(var(--space) - 7px);background:#42558842}
+  & span{display:inline-flex;align-items:center;letter-spacing:.04em}
+  & span+span::before{content:'';width:3px;height:3px;border-radius:50%;margin-right:var(--space);background:#8491b5}
+ }
  & .governance-foundation strong::before{content:'';width:16px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22' fill='none' stroke='%233646d6' stroke-width='1.6'%3E%3Cpath d='M10 2l8 3v5q0 6-8 10-8-4-8-10V5zM6 10l3 3 5-6'/%3E%3C/svg%3E") center/contain no-repeat}
 }
 @media(min-width:1100px){
@@ -4380,7 +4388,13 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   & .middle-content footer nav .sp-tab{padding:10px 0;align-items:center;gap:4px}
   & .middle-content footer nav .sp-tab span{font-size:12px}
   & .middle-content footer nav .sp-tab small{font-size:11px}
-  & .governance-foundation strong:before{display:none}
+  & >.governance-foundation{
+   --space:clamp(7px,2.4vw,12px);
+   margin-top:12px;border-top:1px solid var(--line);padding-block:14px 4px;
+   &::before,&::after{display:none}
+   & strong{gap:5px}
+   & strong::before{width:14px;height:16px}
+  }
  }
 }
 @media(prefers-reduced-motion:reduce){#assembly-refined#assembly-refined.cobalt-home *:is(button,button:before){transition:none!important}}
