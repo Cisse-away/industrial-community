@@ -1637,370 +1637,7 @@ html:root > body {
 </style>
 </head>
 <body>
-<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__</script>
-<script>(() => {
-  const root = document.documentElement;
-  const mediaQuery = globalThis.matchMedia("(prefers-color-scheme: dark)");
-  const apply = Reflect.apply;
-  const isArray = Array.isArray;
-  const hasOwn = Object.hasOwn;
-  const parentWindow = globalThis.parent;
-  const stringify = JSON.stringify;
-  const parse = JSON.parse;
-  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
-  const initialStateElement = document.getElementById(
-    "codex-visualization-widget-state",
-  );
-  const initialGlobals = parse(initialStateElement?.textContent ?? "{}");
-  initialStateElement?.remove();
-  /** @type {Record<string, unknown> | null} */
-  let state = initialGlobals.widgetState ?? null;
-  const statePersistence = initialGlobals.statePersistence ?? "none";
-  let nextStateRequestId = 0;
-  /** @type {Map<number, { resolve: () => void; reject: (error: Error) => void; timeout: ReturnType<typeof globalThis.setTimeout>; serializedState: string }>} */
-  const pendingStateWrites = new Map();
-  const persistenceError = () =>
-    Object.assign(
-      new Error("The host could not persist the widget state update"),
-      {
-        code: -32000,
-        data: { code: "widget_state_persistence_failed", retryable: false },
-      },
-    );
-  /**
-   * @param {object} prototype
-   * @param {string} property
-   */
-  const getPrototypeGetter = (prototype, property) => {
-    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
-    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
-    if (getter == null) {
-      throw new Error(`Missing ${property} getter`);
-    }
-    return getter;
-  };
-  const getMessageData = getPrototypeGetter(MessageEvent.prototype, "data");
-  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, "ports");
-  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, "source");
-  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
-  const addHostMessageListener = MessagePort.prototype.addEventListener;
-  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
-  const postHostMessage = MessagePort.prototype.postMessage;
-  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
-  const startHostPort = MessagePort.prototype.start;
-  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
-  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
-  /** @type {MessagePort | null} */
-  let hostPort = null;
-  const postToHost = (type, payload) => {
-    if (hostPort != null) {
-      apply(postHostMessage, hostPort, [{ type, ...payload }]);
-    }
-  };
-  const openExternal = ({ href }) => {
-    if (globalThis.navigator.userActivation?.isActive === true) {
-      postToHost("open-external", { href });
-    }
-  };
-  const sendFollowUpMessage = ({ context, prompt, title }) => {
-    if (globalThis.navigator.userActivation?.isActive === true) {
-      postToHost("follow-up", { context, prompt, title });
-    }
-    return Promise.resolve();
-  };
-  /**
-   * @param {Record<string, unknown> | ((previous: Record<string, unknown> | null) => Record<string, unknown>)} next
-   * @returns {Promise<void>}
-   */
-  const setWidgetState = async (next) => {
-    const nextState = typeof next === "function" ? next(state) : next;
-    if (
-      nextState == null ||
-      typeof nextState !== "object" ||
-      isArray(nextState)
-    ) {
-      throw new TypeError("Widget state must be a JSON object");
-    }
-    const inputState = stringify(
-      nextState,
-      (_key, /** @type {unknown} */ value) => {
-        if (
-          typeof value === "undefined" ||
-          typeof value === "function" ||
-          typeof value === "symbol" ||
-          (typeof value === "number" && !Number.isFinite(value))
-        ) {
-          throw new TypeError("Widget state must be a JSON object");
-        }
-        return value;
-      },
-    );
-    const parsedState = parse(inputState);
-    if (
-      parsedState == null ||
-      typeof parsedState !== "object" ||
-      isArray(parsedState)
-    ) {
-      throw new TypeError("Widget state must be a JSON object");
-    }
-    const storedState = {
-      modelContent: null,
-      privateContent: null,
-      ...parsedState,
-    };
-    const serializedState = stringify(storedState);
-    if (encode(serializedState).length > 16 * 1024) {
-      throw new TypeError(
-        "Widget state must be a JSON object of at most 16 KiB",
-      );
-    }
-    if (
-      hasOwn(storedState, "imageIds") &&
-      (!isArray(storedState.imageIds) ||
-        storedState.imageIds.some(
-          (/** @type {unknown} */ id) => typeof id !== "string",
-        ))
-    ) {
-      throw new TypeError("Widget state imageIds must be an array of strings");
-    }
-    if (storedState.imageIds?.length > 0) {
-      throw Object.assign(
-        new TypeError("Visualization state does not support image attachments"),
-        { code: -32602, data: { code: "images_unsupported" } },
-      );
-    }
-    state = storedState;
-    globalThis.openai.widgetState = state;
-    globalThis.dispatchEvent(
-      new CustomEvent("openai:set_globals", {
-        detail: { globals: { widgetState: state } },
-      }),
-    );
-    if (statePersistence === "none") {
-      throw persistenceError();
-    }
-    const id = ++nextStateRequestId;
-    return new Promise((resolve, reject) => {
-      const timeout = globalThis.setTimeout(() => {
-        pendingStateWrites.delete(id);
-        reject(persistenceError());
-      }, 30_000);
-      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
-      postToHost("widget-state-write", { id, state: serializedState });
-    });
-  };
-  const bindingElement = document.getElementById("codex-visualization-bindings");
-  const mockElement = document.getElementById("codex-connector-mocks");
-  const fileElement = document.getElementById("codex-preview-files");
-  const connectorGlobals = {};
-  if (bindingElement != null || mockElement != null || fileElement != null) {
-    const bindings = parse(bindingElement?.textContent ?? "{}");
-    bindingElement?.remove();
-    const values = new Map();
-    for (const [name, binding] of Object.entries(bindings)) {
-      if (binding.type === "json") values.set(name, structuredClone(binding.value));
-    }
-    const pending = [bindings];
-    while (pending.length) {
-      const object = pending.pop();
-      Object.freeze(object);
-      for (const child of Object.values(object)) {
-        if (child !== null && typeof child === "object") pending.push(child);
-      }
-    }
-    const updates = [];
-    if (mockElement != null) {
-      const mocks = Object.entries(parse(mockElement.textContent));
-      mockElement.remove();
-      for (const [name, value] of mocks) {
-        values.set(name, value);
-        updates.push({ name, revision: 1, state: "ready", value: { type: "json", value } });
-      }
-    }
-    if (fileElement != null) {
-      const files = parse(fileElement.textContent);
-      fileElement.remove();
-      const blobs = new Map();
-      const urls = [];
-      for (const [name, binding] of Object.entries(bindings)) {
-        if (binding.type !== "file" || !hasOwn(files, binding.path)) continue;
-        const file = files[binding.path];
-        let blob = blobs.get(binding.path);
-        if (blob == null) {
-          const bytes = Uint8Array.fromBase64?.(file.base64) ??
-            Uint8Array.from(atob(file.base64), (char) => char.charCodeAt(0));
-          blob = new Blob([bytes], { type: file.mimeType });
-          blobs.set(binding.path, blob);
-        }
-        const url = URL.createObjectURL(blob);
-        urls.push(url);
-        values.set(name, { name: file.name, blob, url });
-        updates.push({ name, revision: 1, state: "ready", value: { type: "file", ...file } });
-      }
-      globalThis.addEventListener("pagehide", (event) => {
-        // A persisted pagehide can restore this same document and its subscriptions.
-        if (event.persisted) return;
-        for (const url of urls) URL.revokeObjectURL(url);
-        urls.length = 0;
-      });
-    }
-    if (mockElement != null || fileElement != null) connectorGlobals.visualizationData = { updates };
-    connectorGlobals.visualization = {
-      get bindings() {
-        return bindings;
-      },
-      /** @param {string} name @param {(value: unknown) => void} callback */
-      onData(name, callback) {
-        if (typeof callback !== "function") {
-          throw new TypeError("onData requires a callback");
-        }
-        try {
-          callback(values.get(name));
-        } catch (error) {
-          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
-          console.error("Live visualization data callback failed", error);
-        }
-        // A static preview delivers the current value once per subscription.
-        return () => {};
-      },
-    };
-  }
-  const syncTheme = () => {
-    const theme = mediaQuery.matches ? "dark" : "light";
-    root.dataset.theme = theme;
-    globalThis.openai = {
-      ...globalThis.openai,
-      ...connectorGlobals,
-      openExternal,
-      sendFollowUpMessage,
-      setWidgetState,
-      theme,
-      visualizationStyleVariables: {},
-      visualizationTheme: theme,
-      widgetState: state,
-      statePersistence,
-      stateModelContext: "none",
-    };
-    globalThis.dispatchEvent(
-      new CustomEvent("openai:set_globals", {
-        detail: { globals: globalThis.openai },
-      }),
-    );
-  };
-  const sendHeight = () => {
-    postToHost("height", {
-      height: Math.ceil(
-        Math.max(
-          document.body.scrollHeight,
-          document.body.getBoundingClientRect().height,
-        ),
-      ),
-    });
-  };
 
-  globalThis.addEventListener(
-    "message",
-    (event) => {
-      const data = apply(getMessageData, event, []);
-      const ports = apply(getMessagePorts, event, []);
-      const source = apply(getMessageSource, event, []);
-      if (
-        hostPort != null ||
-        source !== parentWindow ||
-        typeof data !== "object" ||
-        data?.type !== "codex-visualization-initialize" ||
-        !isArray(ports) ||
-        ports.length !== 1
-      ) {
-        return;
-      }
-      apply(stopMessagePropagation, event, []);
-      const nextHostPort = ports[0];
-      try {
-        apply(addHostMessageListener, nextHostPort, [
-          "message",
-          (event) => {
-            const data = apply(getMessageData, event, []);
-            if (typeof data === "object" && data?.type === "measure") {
-              sendHeight();
-            } else if (
-              typeof data === "object" &&
-              data?.type === "widget-state-result"
-            ) {
-              /** @type {unknown} */
-              const id = data.id;
-              if (typeof id !== "number") {
-                return;
-              }
-              const pending = pendingStateWrites.get(id);
-              if (pending != null) {
-                pendingStateWrites.delete(id);
-                globalThis.clearTimeout(pending.timeout);
-                if (data.ok === true) {
-                  pending.resolve();
-                } else {
-                  pending.reject(persistenceError());
-                }
-              }
-            }
-          },
-        ]);
-        apply(startHostPort, nextHostPort, []);
-      } catch {
-        return;
-      }
-      hostPort = nextHostPort;
-      for (const [id, { serializedState }] of pendingStateWrites) {
-        postToHost("widget-state-write", { id, state: serializedState });
-      }
-      sendHeight();
-    },
-    { capture: true },
-  );
-  document.currentScript?.remove();
-  mediaQuery.addEventListener("change", syncTheme);
-  globalThis.addEventListener("click", (event) => {
-    if (event.defaultPrevented) {
-      return;
-    }
-    let element = null;
-    if (event.target instanceof globalThis.Element) {
-      element = event.target;
-    } else if (event.target instanceof globalThis.Node) {
-      element = event.target.parentElement;
-    }
-    const link = element?.closest("a[href]");
-    const href = link?.getAttribute("href");
-    if (href == null) {
-      return;
-    }
-    if (href.startsWith("#")) {
-      let id;
-      try {
-        id = decodeURIComponent(href.slice(1));
-      } catch {
-        return;
-      }
-      const target = id.length === 0 ? root : document.getElementById(id);
-      if (
-        target == null ||
-        globalThis.navigator.userActivation?.isActive !== true
-      ) {
-        return;
-      }
-      event.preventDefault();
-      postToHost("scroll-to", {
-        top: target.getBoundingClientRect().top + globalThis.scrollY,
-      });
-      return;
-    }
-    event.preventDefault();
-    openExternal({ href });
-  });
-  new ResizeObserver(sendHeight).observe(document.body);
-  syncTheme();
-})();
-</script>
 <div id="assembly-refined" class="illustrated-edition homepage-edition compact-home editorial-home spatial-home cobalt-home">
  <style>
  #assembly-refined.homepage-edition.compact-home.editorial-home{background:#eeede7;color:#191d19;--blue:#607c89;--line:#c9cbc3;--muted:#7e867e;padding:18px 30px;grid-template-columns:minmax(275px,35%) minmax(0,1fr);grid-template-rows:auto auto minmax(280px,auto) auto;column-gap:32px}
@@ -4660,6 +4297,155 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 
 
 
+
+/* Visual layer shared by the live spatial journey and the site masthead. */
+#assembly-refined#assembly-refined.cobalt-home{
+ --accent:#3446ed;
+ --ink:#121726;
+ --sub:#4d5971;
+ --line:#23345726;
+ & >header{border-color:var(--line)}
+ & .brand{letter-spacing:.005em}
+ & .wordmark{color:#5c6680;letter-spacing:.17em}
+ & .home-nav>button:not(.account-register){font-weight:500;color:#25304a}
+ & .home-nav>button:not(.account-register):hover{color:var(--accent)}
+ & .home-nav .account-register,& .bottom-join,& .hero .home-actions button:first-child{transition:box-shadow .3s,transform .3s;border-radius:8px}
+ & :is(.account-register,.bottom-join,.hero .home-actions button:first-child):hover{transform:translateY(-2px);box-shadow:0 6px 15px #24376a22}
+ & .header-search{border-color:var(--line);background:#fff9;border-radius:8px}
+ & .header-search button{color:var(--accent)}
+ & .hero .eyebrow{color:#495579;letter-spacing:.16em;gap:10px}
+ & .hero .eyebrow:before{transform:skewX(-19deg);width:21px;height:10px;margin:0;background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 6px)}
+ & .hero h1{color:var(--ink);letter-spacing:.01em;line-height:1.2}
+ & .hero h1 b{color:var(--accent);background:linear-gradient(108deg,#1948fc,#5643df);background-clip:text;-webkit-text-fill-color:transparent}
+ & .hero p{color:var(--sub)}
+ & .home-actions button:first-child{background:var(--ink);padding:0 20px;min-height:48px;font-weight:600}
+ & .hero .home-actions .contribute{font-size:13px;color:#202d49;border-bottom-color:#9ca4b6;padding:8px 0}
+ & .scene-heading .sp-heading{font-size:15px;gap:14px;color:#25304b}
+ & .sp-heading small{font:600 12px/1.5 Consolas,monospace;letter-spacing:.075em;padding-right:14px;border-right:1px solid #223c702e}
+ & .sp-heading button{border:1px solid #34497938;width:32px;height:32px;padding:7px;border-radius:50%;display:grid;place-items:center;color:#354262}
+ & .sp-heading button:hover{background:#fff;color:var(--accent);border-color:var(--accent)}
+ & .sp-heading button svg{width:16px;height:16px}
+ & .middle-content>footer nav{gap:16px}
+ & .middle-content footer nav .sp-tab{
+  position:relative;justify-content:flex-start;align-items:baseline;gap:14px;
+  padding:14px 4px 3px;border:0;border-top:1px solid #cbd0db;border-radius:0;
+  background:none;color:#38405a;transition:color .25s
+ }
+ & .middle-content footer nav .sp-tab::before{content:'';position:absolute;inset:-1px 0 auto;background:var(--accent);height:2px;transform:scaleX(0);transform-origin:left;transition:transform .42s cubic-bezier(.2,.7,.25,1)}
+ & .middle-content footer nav .sp-tab small{font:500 13px/1.4 Consolas,monospace;letter-spacing:.04em;color:#667189}
+ & .middle-content footer nav .sp-tab span{font-size:15px}
+ & .middle-content footer nav .sp-tab em{color:#59647c;line-height:1.55}
+ & .middle-content footer nav .sp-tab[aria-pressed=true]::before{transform:scaleX(1)}
+ & .middle-content footer nav .sp-tab[aria-pressed=true] :is(span,small){color:var(--accent)}
+ & .governance-foundation strong{display:flex;align-items:center;gap:8px}
+ & .governance-foundation strong::before{content:'';width:16px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22' fill='none' stroke='%233646d6' stroke-width='1.6'%3E%3Cpath d='M10 2l8 3v5q0 6-8 10-8-4-8-10V5zM6 10l3 3 5-6'/%3E%3C/svg%3E") center/contain no-repeat}
+}
+@media(min-width:1100px){
+ #assembly-refined#assembly-refined.cobalt-home.viewport-fit{
+  padding-inline:clamp(32px,3.2vw,72px);
+  & .middle-content{grid-template-columns:minmax(260px,30%) minmax(0,1fr)}
+  & .middle-content>.hero h1{font-size:49px;letter-spacing:.01em;line-height:1.21;margin:23px 0 19px}
+  & .middle-content>.hero .home-actions{gap:24px;margin-top:28px}
+  & .middle-content>.scene-heading{padding:5px 0 4px}
+  & .middle-content>footer{padding-top:10px}
+ }
+}
+#sp{
+ background:radial-gradient(ellipse at 51% 48%,#dce5ffbc,transparent 68%);
+ border-color:transparent;border-radius:0;color:#1b294a;
+}
+#sp:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:linear-gradient(25deg,transparent 49.5%,#758ac01c 50%,transparent 50.65%),linear-gradient(-25deg,transparent 49.5%,#758ac01c 50%,transparent 50.65%);
+ background-size:104px 49px;mask-image:radial-gradient(ellipse 58% 51%,black 25%,transparent);
+}
+#sp:not(.sp-small) .tile strong{font-size:16px;letter-spacing:.04em}
+#sp:not(.sp-small)[data-scene="0"] .label strong{font-size:19px;letter-spacing:.04em}
+#sp .label small,#sp .tile small{color:#52617e;margin-top:2px}
+#sp .note{bottom:2%;color:#586581}
+#sp .resource-art{filter:drop-shadow(0 9px 7px #2e498c28)}
+#sp .matches button{border-radius:6px}
+#sp .demand b{background:#e8eafb;color:#3346c8}
+#sp .deck .app{box-shadow:0 14px 30px #1e33511a,0 3px 5px #18225614;border-color:#b6c2de}
+#sp .deck .sheet-title[aria-pressed=true]{background:linear-gradient(112deg,#3e59ff,#4036cd);border-color:#374de5}
+@media(max-width:720px){
+ #assembly-refined#assembly-refined.cobalt-home{
+  & .scene-heading{padding-block:8px;border-color:var(--line)}
+  & .scene-heading .sp-heading{font-size:13px;gap:9px}
+  & .sp-heading small{padding-right:8px;font-size:10px}
+  & .middle-content footer nav{gap:7px}
+  & .middle-content footer nav .sp-tab{padding:10px 0;align-items:center;gap:4px}
+  & .middle-content footer nav .sp-tab span{font-size:12px}
+  & .middle-content footer nav .sp-tab small{font-size:11px}
+  & .governance-foundation strong:before{display:none}
+ }
+}
+@media(prefers-reduced-motion:reduce){#assembly-refined#assembly-refined.cobalt-home *:is(button,button:before){transition:none!important}}
+/* Contribution paths use one light surface and a saturated active path. */
+#sp .ways button{
+ color:#263559;background:#ffffffeb;box-shadow:0 4px 14px #3148840c;
+ border:1px solid #dce2f0;border-radius:10px;gap:11px;padding:0 14px;
+ transition:color .24s,background-color .24s,box-shadow .28s,transform .3s
+}
+#sp .ways svg{width:25px;color:#4b60ac}
+#sp .ways button[aria-pressed=true]{
+ background:linear-gradient(115deg,#254df4,#493ce0);color:#fff;
+ border-color:transparent;box-shadow:0 7px 17px #343ece35;transform:translateY(-2px)
+}
+#sp .ways button[aria-pressed=true] :is(svg,small){color:#fff}
+#sp .review-node{
+ left:68.5%;border:1px solid #fff;border-radius:50%;background:linear-gradient(145deg,#fff,#edf1ff);
+ box-shadow:0 0 0 1px #bbc9ed,0 0 0 6px #e7edff8c,0 10px 25px #26389e1a;
+ width:84px;height:84px;color:#30427d;padding:7px 0 0
+}
+#sp .review-node svg{display:block;width:23px;margin:0 auto;color:var(--accent)}
+#sp .review-node small{font-size:11px;line-height:1.5}
+#sp .example b{background:#e7eafa;color:#3546ce;font-weight:600}
+#sp:not(.sp-small) .ai-note{bottom:3.6%}
+#sp .library-link strong{color:#263fc7}
+#sp .sample-heading svg{width:46px;height:40px}
+#sp .resource-sample{border:1px solid #c9d4ed;box-shadow:0 16px 46px #18316d20,0 2px 5px #14306a0d;background:linear-gradient(128deg,white 40%,#f3f6ff)}
+#sp.sp-small .review-node{left:26%;width:78px;height:78px}
+#sp.sp-small .ways button{padding:0 6px;gap:7px}
+@media(max-width:850px){
+ #sp .ways button{padding:0 9px;gap:6px}
+ #sp .ways svg{width:22px}
+}
+/* Stagger labels and paths behind the moving hardware. */
+#sp .layer{animation:stage-enter .38s .17s cubic-bezier(.16,.66,.27,1) backwards}
+@keyframes stage-enter{from{opacity:0;transform:translateY(6px)}}
+#sp .ways button:not([aria-pressed=true]){background:#fff}
+#sp .resource-spot .tile{transition:transform .26s ease-out}
+#sp .sample-heading strong{color:#1b2c4a}
+#sp .apphead{color:#1e3055}
+#sp .deck .sheet-title:not([aria-pressed=true]){color:#33456b;background:linear-gradient(#f9fbff,#dfe7fb)}
+#sp .deck .sheet-title[aria-pressed=true]{box-shadow:0 4px 12px #2437be1c}
+#sp .matches button{padding-block:3px}
+#sp:not(.sp-small) .matches small{color:#40517a;font-weight:600}
+#sp:not(.sp-small) .matches{top:67%}
+#sp .demand b{color:#263eb6;font-weight:600}
+#sp .demand{letter-spacing:.015em}
+#sp .label strong{color:#1c2c4a}
+#sp.sp-small .example{background:#fff}
+#sp.sp-small .review-node{box-shadow:0 0 0 1px #c0cdef,0 6px 16px #18357213}
+#sp.sp-small .library-link{height:28%}
+#sp.sp-small .note,#sp.sp-small .ai-note{bottom:3%}
+#sp.sp-small .matches button{background:#f7f8fe}
+#sp.sp-small .matches button:is(:hover,:focus-visible){background:#e2e6ff}
+#sp.sp-small .ways{gap:10px 14px}
+#sp.sp-small .ways button{border-radius:8px}
+#sp.sp-small .tile small{display:none}
+
+@media(prefers-reduced-motion:reduce){#sp .layer{animation:none}}
+@media(min-width:601px) and (max-width:720px){
+ #assembly-refined#assembly-refined.cobalt-home .hero h1{font-size:clamp(33px,5.65vw,40px)}
+}
+@media(max-width:360px){
+ #assembly-refined#assembly-refined.cobalt-home .hero .home-actions .contribute{font-size:12px}
+}
+@media(forced-colors:active){
+ #assembly-refined#assembly-refined.cobalt-home .hero h1 b{-webkit-text-fill-color:currentColor}
+}
 </style>
 <script>(()=>{
 const root=document.getElementById('assembly-refined'),q=s=>root.querySelector(s);
@@ -4695,6 +4481,7 @@ const heading=document.createElement('div');
 heading.className='sp-heading';
 q('.scene-heading').append(heading);
 const titles=['开源资源共建','AI 辅助构建','工程实践与贡献'];
+const headlines=['共建开放的工业软件资源','从工程需求到应用原型','让实践成果回到社区'];
 const desc=['共享项目、数据、组件和知识','按需求匹配资源，组合成应用','提交改进，评审后入库'];
 const scenarios=[
  ['结构仿真','分析支架在不同载荷下的应力和位移'],
@@ -4718,12 +4505,12 @@ function contributionExamples(){
 }
 function contributionMarkup(name){
  const cards=paths.map(([title,kind,icon],i)=>`<button type="button" aria-pressed="false">
- <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="7" width="36" height="34" rx="9" fill="#b1c2fc"/><rect x="4" y="3" width="36" height="34" rx="9" fill="#e3eaff" stroke="white"/><path transform="translate(6 4)" d="${icon}" fill="none" stroke="#5149cb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+ <svg viewBox="0 0 32 32" aria-hidden="true"><path d="${icon}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
  <strong>${title}</strong><small>${kind}</small></button>`).join('');
  return `<button class="back-app" aria-label="返回${name}应用"><span>查看应用 ↗</span></button>
  <div class="practice-caption"><strong>${name}应用</strong><small>${roles[scene]} · 工程实践</small></div>
  <div class="ways" role="group" aria-label="选择贡献方式">${cards}</div>
- <div class="review-node">社区协作<small>复现 · 评审</small></div>
+ <div class="review-node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 18a11 11 0 0 1 18-10l2 2m-1-6 1 6h-6M26 14a11 11 0 0 1-18 10l-2-2m1 6-1-6h6M12 16l3 3 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>社区协作<small>复现 · 评审</small></div>
  <button class="library-link" data-destination="resources"><strong>开源资源库 ↗</strong><small>收录通过评审的成果</small></button>
  <div class="example"><b></b><span aria-live="polite"></span></div>
  <div class="ai-note">经授权的入库案例可用于评测和改进 AI 资源匹配</div>`;
@@ -4811,14 +4598,49 @@ function reveal(i){
  if(i&&!box.childElementCount)work();
 }
 function resourceIcon(i){
- const cube=(x,y)=>'<g transform="translate('+x+' '+y+')"><path fill="#5675e6" d="M0 0l17 8v19L0 19Z"/><path fill="url(#ice'+i+')" d="M17 8l17-8v19l-17 8Z"/><path fill="#e6f6ff" d="M0 0l17-8 17 8-17 8Z"/></g>';
+ const id='ice'+i;
+ const steel='url(#'+id+'s)',ink='url(#'+id+'b)',frost='url(#'+id+'f)';
+ function gradient(suffix,colors,y){
+  return '<linearGradient id="'+id+suffix+'" x2="1" y2="'+y+'">'+colors.map((color,j)=>'<stop offset="'+j/(colors.length-1)+'" stop-color="'+color+'"/>').join('')+'</linearGradient>';
+ }
+ const defs=gradient('s',['#667fae','#cddbf4','#f9fcff','#98abd5','#f4f9ff','#91a9da','#5c73a4'],0)
+  +gradient('b',['#112175','#4c7bff','#253cde','#171f81'],.55)
+  +gradient('f',['#fdfefe','#d6e4ff','#fff','#c3d3f4'],.35);
+ function block(x,y,accent){
+  return `<g transform="translate(${x},${y})" stroke="#ffffff9c" stroke-linejoin="round" stroke-width=".7">
+   <path d="M0 0l18 9v21L0 21Z" fill="${accent?'#354de5':'#b7c9ec'}"/>
+   <path d="M18 9l18-9v21l-18 9Z" fill="${accent?ink:'#708ac4'}"/>
+   <path d="M0 0l18-9 18 9-18 9Z" fill="${accent?'#688fff':frost}"/>
+   <path d="M8 0l10-5 10 5-10 5Z" stroke="${accent?'#c2e2ff':'#b1c5ec'}" fill="none"/></g>`;
+ }
  const content=[
-  '<path fill="#536edc" d="M15 19L73 6l8 5v48L22 75l-7-5Z"/><path d="M22 24L81 11v49L22 75Z" fill="url(#ice0)"/><path d="M27 32L76 21v34L27 68Z" fill="#354cb9"/><path d="M43 40l-8 8 8 4m16-16 8 4-8 9M54 33l-6 21" fill="none" stroke="white" stroke-width="3"/>',
-  [48,32,16].map(y=>'<g transform="translate(0 '+y+')"><path fill="url(#ice1)" d="M19 0v13a31 11 0 0 0 62 0V0Z"/><ellipse cx="50" rx="31" ry="11" fill="#e6efff"/><ellipse cx="50" rx="23" ry="7" fill="#a4bfff"/><circle cx="67" cy="15" r="2" fill="white"/></g>').join(''),
-  cube(33,18)+cube(13,30)+cube(53,30)+cube(33,42)+'<g transform="translate(48 23) scale(1 .82)"><circle r="19" stroke="#4659d3" stroke-width="8" stroke-dasharray="8 5" fill="#899cff"/><circle r="15" stroke="#4354cb" stroke-width="5" fill="url(#ice2)"/><circle r="7" fill="#4354cb"/></g>',
-  '<path d="M8 33L49 10l44 22v23L51 78 8 56Z" fill="#586bdd"/><path d="M8 32L50 9l43 22v18L51 71 8 51Z" fill="url(#ice3)"/><path d="M8 30L50 7l43 22L51 53Z" fill="#eaf3ff"/><path d="M25 29l24-13 7 4-24 13zm14 8 24-13m-16 17 24-13" stroke="#647de5" stroke-width="3" fill="none"/>'
+  `<g transform="translate(18 26) skewY(-16)">
+   <rect x="-6" y="-6" width="65" height="51" rx="5" fill="${ink}"/>
+   <rect x="-2" y="-3" width="65" height="51" rx="5" fill="${steel}" stroke="white"/>
+   <rect width="66" height="51" rx="5" fill="${frost}" stroke="white"/>
+   <rect x="4" y="11" width="58" height="36" rx="3" fill="${ink}"/>
+   <path d="M25 21l-8 8 8 8m16-16 8 8-8 8m-5-20-6 24" fill="none" stroke="#fff" stroke-width="3"/>
+   <path stroke="#485aa5" stroke-linecap="round" stroke-width="3" stroke-dasharray=".1 5" d="M7 6h11"/>
+   <path d="M48 6h11" stroke="#829acb" stroke-width="1.5"/></g>`,
+  [52,33,14].map(y=>`<g transform="translate(50 ${y})">
+   <path fill="${ink}" d="M-29 0v14a29 10 0 0 0 58 0V0Z"/>
+   <path fill="${steel}" d="M-32 0v10a32 11 0 0 0 64 0V0Z"/>
+   <ellipse rx="32" ry="11" fill="${frost}" stroke="#fff"/>
+   <ellipse rx="24" ry="7.5" fill="none" stroke="#829ddf"/>
+   <ellipse rx="12" ry="4" fill="${ink}" stroke="white"/>
+   <path d="M11 15l11-2" stroke="#354e92" stroke-width="2"/>
+   <circle cx="-17" cy="14" r="1.8" fill="#3453ed"/></g>`).join(''),
+  block(32,24,true)+block(12,35,false)+block(52,35,false)+block(32,46,true)+block(32,11,false),
+  `<g transform="matrix(.75 .36 -.64 .36 45 6)" stroke-linejoin="round">
+   <rect x="19" y="21" width="70" height="68" rx="5" fill="${ink}" stroke="white"/>
+   <rect x="16" y="17" width="70" height="68" rx="5" fill="${ink}"/>
+   ${[13,9,5,1].map(n=>'<rect x="'+n+'" y="'+n+'" width="70" height="68" rx="4" fill="'+frost+'" stroke="#91a6d2"/>').join('')}
+   <path d="M6 2h7v66H6z" fill="${ink}"/>
+   <path d="M22 16h37" stroke="#233584" stroke-width="7"/>
+   <path d="M22 28h37m-37 8h37m-37 8h28" stroke="#9eafd6" stroke-width="3"/>
+   <path d="M44 57h12v18l-6-4-6 4z" fill="#3045ec"/></g>`
  ];
- return '<svg class="resource-art" aria-hidden="true" viewBox="0 0 100 84"><defs><linearGradient id="ice'+i+'"><stop stop-color="#adcaff"/><stop offset=".38" stop-color="#f7fcff"/><stop offset=".72" stop-color="#93adfa"/><stop offset="1" stop-color="#5273d7"/></linearGradient></defs><g stroke="#f8fbff" stroke-width=".8" stroke-linejoin="round">'+content[i]+'</g></svg>';
+ return '<svg class="resource-art" aria-hidden="true" viewBox="0 0 100 84"><defs>'+defs+'</defs>'+content[i]+'</svg>';
 }
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 motion.addEventListener('change',()=>{if(motion.matches)pause();draw()});
@@ -4829,8 +4651,9 @@ function control(){
  clearTimeout(timer);
  if(!heading.childElementCount)heading.innerHTML='<small></small><span aria-live="polite"></span><button type="button"></button>';
  heading.firstChild.textContent='0'+(stage+1)+' / 03';
- if(heading.children[1].textContent!==titles[stage])heading.children[1].textContent=titles[stage];
- heading.lastChild.textContent=paused?'▷ 播放':'Ⅱ 暂停';
+ if(heading.children[1].textContent!==headlines[stage])heading.children[1].textContent=headlines[stage];
+ heading.lastChild.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="'+(paused?'M7 4L20 12L7 20Z':'M6 5h4v14H6ZM14 5h4v14h-4Z')+'"/></svg>';
+ heading.lastChild.title=paused?'播放轮播':'暂停轮播';
  heading.lastChild.setAttribute('aria-label',paused?'播放轮播':'暂停轮播');
  heading.lastChild.onclick=()=>{paused=!paused;hovering=false;control()};
  if(!paused&&!hovering)timer=setTimeout(()=>{if(stage===2)scene=(scene+1)%3;show((stage+1)%3)},[6800,11000,8500][stage]);
@@ -4922,7 +4745,7 @@ function bindResources(layer){
  layer.dismiss=()=>select(-1);
 }
 function show(i){
- clearTimeout(hoverTimer);const swap=stage===i&&i===1;origin=pose;stage=i;sp.dataset.scene=i;start=t;focus=-1;target=0;
+ clearTimeout(hoverTimer);const swap=stage===i&&i===1;origin=pose;stage=i;sp.dataset.scene=i;if(!swap)start=t;focus=-1;target=0;
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  const d=scenarios[scene],layer=document.createElement('div');layer.className='layer';if(swap)layer.style.animation='none';
  let html='';
@@ -5003,107 +4826,152 @@ function work(){
  box.querySelector('svg').innerHTML='<g font-size="11" fill="#40587d">'+svg+'</g>';
 }
 
-// Project rounded, extruded plates from model space into the scene.
+// Orthographic projection. A single silhouette per edge prevents subpixel cracks.
+function ramp(x,y,u,v,stops){
+ const g=c.createLinearGradient(x,y,u,v);
+ stops.forEach((s,i)=>Array.isArray(s)?g.addColorStop(Math.min(1,Math.max(0,s[0])),s[1]):g.addColorStop(i/(stops.length-1),s));
+ return g;
+}
 function model(X,Y,size,ai,phase){
  c.save();c.translate(X,Y);c.scale(size,size);
- const a=.73+Math.sin(t*.48+phase)*.14+angle,co=Math.cos(a),si=Math.sin(a);
- const lift=motion.matches?0:Math.max(0,1-(t-start)/.85)**3;
- const project=(x,y,z)=>[(co*x-si*y),.44*(si*x+co*y)-z];
- const shadow=c.createRadialGradient(0,0,0,0,0,140);
- shadow.addColorStop(0,'#3948bf55');shadow.addColorStop(1,'#4454db00');
- c.save();c.translate(0,68);c.scale(1,.36);c.fillStyle=shadow;c.fillRect(-140,-140,280,280);c.restore();
- function path(points,fill,stroke){
-  c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.closePath();
+ const a=.72+.08*Math.sin(t*.56+phase)+angle*.58,co=Math.cos(a),si=Math.sin(a);
+ const rise=motion.matches?0:Math.max(0,1-(t-start)/.9)**3;
+ const project=(x,y,z)=>[co*x-si*y,.455*(si*x+co*y)-z];
+ const xy=(z)=>c.transform(co,.455*si,-si,.455*co,0,-z);
+ function shade(scale,y,strength){
+  c.save();c.translate(4,y);c.scale(scale,.4*scale);
+  const g=c.createRadialGradient(0,0,5,0,0,137);
+  g.addColorStop(0,'#182357');g.addColorStop(.48,'#1a2b723d');g.addColorStop(1,'#3545d000');
+  c.globalAlpha*=strength;c.fillStyle=g;c.fillRect(-138,-138,276,276);c.restore();
+ }
+ function polygon(points,fill,stroke,width=1){
+  c.beginPath();for(const p of points)c.lineTo(...p);c.closePath();
   if(fill){c.fillStyle=fill;c.fill()}
-  if(stroke){c.strokeStyle=stroke;c.lineWidth=1.3;c.stroke()}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
  }
- function plate(r,z,thick,blue){
-  const top=[],bottom=[];
-  for(let i=0;i<4;i++)for(let j=0;j<=6;j++){
-   const f=(i+j/6)*Math.PI/2;
-   const x=(i===0||i===3?1:-1)*r*.82+r*.18*Math.cos(f),y=(i<2?1:-1)*r*.82+r*.18*Math.sin(f);
-   top.push(project(x,y,z));bottom.push(project(x,y,z-thick));
+ const silver=['#6578ac','#c9d6f1','#f3f8ff','#bccbe5','#7e90b9','#f8fcff','#97aada','#8398cb','#cad7f6','#7285ac'];
+ const blue=['#141c80','#395adb','#7c9bff','#3046d9','#1b248c','#6d93ff','#142584','#253bc6','#1a247e','#728dfb'];
+ const glass=['#b1cbff','#eefaff','#ffffff','#dbe8ff','#899fee','#faffff','#bacfff','#e4eeff','#89a6f8','#d8ebff'];
+ function plate(r,z,depth,skin,face,corner=13){
+  const edge=[];
+  for(let i=0;i<4;i++)for(let j=0;j<=8;j++){
+   const f=(i+j/8)*Math.PI/2;
+   edge.push(project((i===0||i===3?1:-1)*(r-corner)+corner*Math.cos(f),(i<2?1:-1)*(r-corner)+corner*Math.sin(f),z));
   }
-  for(let i=0;i<top.length;i++){
-   const j=(i+1)%top.length;if(top[i][0]<top[j][0])continue;
-   const v=Math.round(58+19*Math.sin(a+Math.floor(i/7)*Math.PI/2+i*.04));
-   path([top[i],top[j],bottom[j],bottom[i]],'hsl('+(blue?243:222)+' 76% '+(blue?v:v*.42+53)+'%)');
+  const xs=edge.map(p=>p[0]),left=Math.min(...xs),right=Math.max(...xs);
+  const front=[];for(let j=xs.indexOf(right);;j=(j+1)%edge.length){
+   front.push(edge[j]);if(xs[j]===left)break;
   }
-  const g=c.createLinearGradient(-r,-r*.42-z,r,r*.5-z);
-  (blue?['#95baff','#635bff','#3430cf']:['#faffff','#e5eeff','#a8c4ff']).forEach((col,i)=>g.addColorStop(i/2,col));
-  path(top,g,'#ffffffee');
+  const ridge=(co-si)*(r-corner);
+  const sheen=skin.map((color,i)=>[i<5?(i/5)*(ridge-left)/(right-left):((ridge-left)+(i-5)/4*(right-ridge))/(right-left),color]);
+  polygon([...front,...front.map(([x,y])=>[x,y+depth]).reverse()],ramp(left,0,right,0,sheen));
+  polygon(edge,ramp(-r,-r*.52-z,r,r*.44-z,face),'#ffffffde',1.25);
+  c.beginPath();front.forEach(([x,y])=>c.lineTo(x,y+depth-.45));c.strokeStyle='#172b681f';c.lineWidth=.9;c.stroke();
  }
+ const white=['#fcfeff','#e1ebff','#ffffff','#d7e2f7'];
+ const cobalt=['#76a2ff','#3d55ff','#2821bf','#5573ff'];
+ const drift=Math.sin(t*1.4)*2;
+ shade(stage===2?1.02:1.18,68,.43);shade(.85,60,.68);
  if(!ai){
-  // Three storage tiers with a glass lid and visible status lights.
   for(let j=0;j<3;j++){
-   const receive=!motion.matches&&stage===0?Math.pow(Math.max(0,Math.cos(t*2.95-j*2)),6):0;
-   const z=-28+j*(33+lift*9)+receive*4+Math.sin(t*1.6)*2;
-   plate(70,z-4,20,true);plate(72,z,6,false);
-   for(let x=-48;x<=50;x+=9){
-    const [px,py]=project(x,70,z-14);
-    c.fillStyle=x<25?'#a9cfff':'#71fff9';c.beginPath();c.arc(px,py,1.75,0,7);c.fill();
+   const z=-29+j*(32+rise*9)+drift+Math.sin(t*1.8-j)*1.2;
+   plate(69,z-14,7,silver,white);
+   plate(68,z-3,13,blue,cobalt);
+   for(let i=0;i<14;i++){
+    const x=-46+i*6.5;
+    const [px,py]=project(x,68,z-10);
+    c.fillStyle=i>10?'#a3fbff':i===Math.floor(t*6)%11?'#ffffff':'#95c6ff';
+    c.beginPath();c.arc(px,py,1.34,0,7);c.fill();
+    c.strokeStyle='#0a1556';c.lineWidth=2.2;c.beginPath();
+    c.moveTo(...project(68,x,z-6));c.lineTo(...project(68,x,z-14));c.stroke();
    }
-   for(let y=-45;y<50;y+=6){
-    const [px,py]=project(70,y,z-14);c.fillStyle='#2434a5';c.fillRect(px-1,py-4,2,8);
-   }
+   plate(73,z+4,9,glass,white);
    if(j===2){
-    for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){
-     const center=!u&&!v;
-     path([[-14,-14],[14,-14],[14,14],[-14,14]].map(([a,b])=>project(u*33+a,v*33+b,z+1)),center?'#514af8':'#9abaff','#ffffff');
+    plate(65,z+5,1,silver,['#b2c8f1','#f9fbff','#d7e7ff','#ffffff'],10);
+    c.save();xy(z+5);
+    c.lineWidth=.8;c.strokeStyle='#6882c66b';
+    c.beginPath();c.roundRect(-59,-59,118,118,9);c.stroke();
+    for(const x of [-51,51])for(const y of [-51,51]){
+     c.fillStyle='#94a9d5';c.beginPath();c.arc(x,y,1.35,0,7);c.fill();
+    }
+    c.restore();
+    // The two open corners echo the community mark in the masthead.
+    for(let d=0;d<=5;d++){
+     c.save();xy(z+7+d);
+     for(const sign of [-1,1]){
+      c.save();c.scale(sign,sign);
+      c.fillStyle=d<5?(sign===1?'#11268c':'#0a1749'):sign===1?'#294dff':'#172853';
+      c.beginPath();c.moveTo(-35,19);c.lineTo(-35,-35);c.lineTo(19,-35);c.lineTo(19,-24);c.lineTo(-24,-24);c.lineTo(-24,19);c.closePath();c.fill();
+      if(d===5){c.strokeStyle='#ffffffbf';c.stroke()}
+      c.restore();
+     }
+     c.restore();
     }
    }
   }
-  c.restore();return;
- }
- plate(77,-30,12,false);
- plate(71,-15+lift*14,9,true);
- plate(70,3+lift*30,11,false);
- const z=26+Math.sin(t*1.6)*3+lift*58;
- plate(ai?53:65,z,ai?19:10,ai);
- {
-  for(let i=-4;i<=4;i++)for(const sign of [-1,1])for(const axis of [0,1]){
-   const p=[sign*54,i*9],b=[sign*67,i*9];
-   if(axis){p.reverse();b.reverse()}
-   c.beginPath();c.moveTo(...project(...p,12));c.lineTo(...project(...b,12));c.strokeStyle='#6965ee';c.lineWidth=2;c.stroke();
+ }else{
+  plate(78,-27,13,silver,white);plate(74,-12+rise*8,11,blue,cobalt);
+  plate(72,1+rise*19,10,glass,white);
+  const z=31+drift+rise*45;
+  for(let i=-5;i<=5;i++)for(const s of [-1,1])for(const axis of [0,1]){
+   const p=[s*51,i*8],b=[s*67,i*8];if(axis){p.reverse();b.reverse()}
+   c.beginPath();c.moveTo(...project(...p,z-12));c.lineTo(...project(...b,5+rise*19));c.strokeStyle='#6471ab';c.lineWidth=2.2;c.stroke();
   }
-  c.save();c.transform(co,.44*si,-si,.44*co,0,-z);c.fillStyle='white';c.font='bold 55px Arial';c.textAlign='center';c.fillText('AI',0,18);c.restore();
+  plate(53,z,17,blue,cobalt,9);
+  c.save();xy(z+1);c.strokeStyle='#bbd6ff9e';c.beginPath();c.roundRect(-46,-46,92,92,6);c.stroke();
+  c.fillStyle='#fff';c.font='bold 55px Arial';c.textAlign='center';c.fillText('AI',0,18);c.restore();
  }
  c.restore();
 }
+// A family of offset cubic curves forms a translucent twisting ribbon.
 function ribbon(x,y,u,v,id){
- c.save();c.globalAlpha=focus>=0&&id>=0&&focus!==id?.23:1;
- const grad=c.createLinearGradient(x,y,u,v);
- ['#7088ff00','#7088ff66','#7462ef88','#7462ef00'].forEach((col,j)=>grad.addColorStop([0,.26,.72,1][j],col));
- c.beginPath();c.moveTo(x,y);c.bezierCurveTo((x+u)/2,y,(x+u)/2,v,u,v);
- c.lineWidth=focus===id&&id>=0?15:9;c.strokeStyle=grad;c.stroke();
-  c.lineWidth=1;c.strokeStyle='#fff9';c.stroke();
- const f=motion.matches ? .52 : (t*.47+id*.21+1)%1,g=1-f;
- c.translate(x+(u-x)*(1.5*g*g*f+1.5*g*f*f+f*f*f),y+(v-y)*(3*g*f*f+f*f*f));
- c.globalAlpha*=Math.sin(f*Math.PI);
- if(motion.matches){
-  c.rotate(Math.atan2((v-y)*6*g*f,(u-x)*1.5*(g*g+f*f)));
-  c.beginPath();c.moveTo(-4,-5);c.lineTo(3,0);c.lineTo(-4,5);
-  c.strokeStyle='#5445db';c.lineWidth=2.4;c.stroke();c.restore();return;
+ c.save();
+ const active=focus===id&&id>=0,wide=!stage&&!small;
+ const dx=u-x,dy=v-y,len=Math.hypot(dx,dy)||1;
+ const nx=-dy/len,ny=dx/len;
+ const wind=Math.sin(t*1.28+id*1.5);
+ const span=wide?32:!stage?18:stage===1?12:active?14:9;
+ const strands=wide?19:9;
+ const bend=small&&!stage ? .76 : .46,exit=1-bend*.85;
+ c.globalAlpha*=focus>=0&&id>=0&&!active ? .24 : 1;
+ const g=ramp(x,y,u,v,['#376cff00','#6576fa80','#7350efb8','#386bff99','#7053ff00']);
+ for(let j=0;j<strands;j++){
+  const m=j/(strands-1)-.5,off=m*span;
+  c.beginPath();c.moveTo(x+nx*off*.25,y+ny*off*.25);
+  c.bezierCurveTo(x+dx*bend+nx*off*.8,y+ny*off*2.1,x+dx*exit-nx*off,v-ny*off*(1.35+wind),u+nx*off*.5,v+ny*off*.5);
+  c.strokeStyle=g;c.lineWidth=j===0||j===strands-1?1.1:.54;c.stroke();
  }
- c.rotate(Math.PI/4);
- c.fillStyle='#715bfb';c.shadowColor='#7062ff';c.shadowBlur=7;c.fillRect(-4,-4,8,8);c.strokeStyle='white';c.strokeRect(-4,-4,8,8);c.restore();
+ const f=motion.matches ? .52 : (t*.32+id*.19+1)%1,gap=1-f;
+ const p=3*gap*gap*f,q=3*gap*f*f;
+ c.translate(x+dx*(bend*p+exit*q+f*f*f),y+dy*(q+f*f*f));
+ c.globalAlpha*=Math.sin(f*Math.PI);
+ c.rotate(Math.atan2(6*dy*f*gap,3*dx*(bend*gap*gap+2*(exit-bend)*gap*f+(1-exit)*f*f)));
+ if(!motion.matches){
+  c.fillStyle=ramp(-26,0,1,0,['#4258ff00','#3854ee']);c.fillRect(-26,-.85,26,1.7);
+ }
+ c.beginPath();c.moveTo(-4,-3);c.lineTo(1,0);c.lineTo(-4,3);
+ c.strokeStyle='#384cec';c.lineWidth=1.8;c.stroke();c.restore();
 }
+
 function draw(){
  if(!w)return;
  c.clearRect(0,0,w,h);
- c.save();const grid=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.59);grid.addColorStop(0,'#7f93cd15');grid.addColorStop(1,'#7f93cd00');c.strokeStyle=grid;c.lineWidth=.7;
- for(let x=-h*3;x<w+h*3;x+=60)for(const s of [-1,1]){
-  c.beginPath();c.moveTo(x,0);c.lineTo(x+s*h*2.4,h);c.stroke()
- }
- c.restore();
+ // Let the hub clear the labels before revealing their connecting paths.
+ const p=motion.matches||!origin?1:Math.min(1,(t-start)/.64);
+ c.save();
+ c.globalAlpha=Math.min(1,Math.max(0,(p-.22)*1.8));
+
  if(!stage){
   const k=small?Math.min(.77,w/600):Math.min(1.22,w/720);
   for(let i=0;i<4;i++)ribbon(w*(i%2?.82:.18),h*(small?(i<2?.17:.76):(i<2?.23:.68)),w*.5,h*.47,i);
   c.save();c.translate(w*.5,h*.49);c.scale(k,k*.43);
-  for(let r of [154,165,196]){
-   c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.strokeStyle='#677bdf44';c.lineWidth=1.4;c.stroke();
-   const a=t*.52+r;
-   c.beginPath();c.arc(r*Math.cos(a),r*Math.sin(a),4,0,Math.PI*2);c.fillStyle='#7473ee';c.fill();
+  for(const r of [152,190]){
+   c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.strokeStyle='#6a84c944';c.lineWidth=1;c.stroke();
+  }
+  for(let i=0;i<120;i++){
+   const a=i*Math.PI/60,d=i%10?3:11;
+   c.beginPath();c.moveTo(190*Math.cos(a),190*Math.sin(a));c.lineTo((190+d)*Math.cos(a),(190+d)*Math.sin(a));
+   c.strokeStyle=i%10?'#8798c860':'#647abbb0';c.lineWidth=1;c.stroke();
   }
   c.restore();
  }else if(stage===1){
@@ -5114,7 +4982,7 @@ function draw(){
    deck.dataset.pick=picked;
   }
   ribbon(w*(small?.18:.11),y,w*(small?.68:.32),y,focus);
-  ribbon(w*(small?.68:.32),y,w*(small?.84:.55),h*(small?.57:.46),focus);
+  ribbon(w*(small?.68:.32),y,w*(small?.92:.5),h*(small?.57:.46),focus);
  }else{
   if(small){
    for(let j=0;j<4;j++){
@@ -5123,32 +4991,43 @@ function draw(){
    }
    const example=sp.querySelector('.example');
    const y=example.offsetTop+example.offsetHeight/2;
-   ribbon(w*(focus%2?.74:.26),h*(focus<2?.26:.375),w*.48,y,focus);
+   if(focus<2){
+    ribbon(w*(focus ? .74 : .26),h*.26,w*.5,h*.318,focus);
+    ribbon(w*.5,h*.318,w*.5,y,focus);
+   }else ribbon(w*(focus%2?.74:.26),h*.375,w*.5,y,focus);
    ribbon(w*.48,y,w*.26,h*.75,-1);
    ribbon(w*.26,h*.75,w*.74,h*.75,-1);
   }else{
    for(let j=0;j<4;j++){
     const y=h*(.173+.17*j);
     ribbon(w*.22,h*.43,w*.39,y,j);
-    ribbon(w*.55,y,w*.697,h*.43,j);
+    ribbon(w*.55,y,w*.685,h*.43,j);
    }
-   ribbon(w*.697,h*.43,w*.86,h*.43,-1);
+   ribbon(w*.685,h*.43,w*.86,h*.43,-1);
   }
  }
+ c.restore();
  const k=Math.min(1,w/820);
  const destinations=[
   [.5,.455,small?Math.min(.73,w/560):Math.min(1.16,w/720),.67,.46,0],
   small?[.18,.18,.36,.68,.18,.44]:[.11,.415,.55*k,.32,.415,.73*k],
-  small?[.74,.75,.52,.85,.42,0]:[.86,.425,.83*k,.84,.42,0]
+  small?[.74,.742,.48,.85,.42,0]:[.86,.425,.83*k,.84,.42,0]
  ][stage];
- const p=motion.matches||!origin?1:Math.min(1,(t-start)/.84);
- const f=p*p*(3-2*p);
+ const f=1-(1-p)**3;
  pose=destinations.map((v,j)=>p===1?v:origin[j]+(v-origin[j])*f);
- for(const j of [0,3])if(pose[j+2]>.01)model(w*pose[j],h*pose[j+1],pose[j+2],j===3,j);
+ for(const j of [0,3]){
+  if(pose[j+2]<=.01)continue;
+  c.save();
+  const travel=Math.sin(Math.PI*f);
+  const fly=origin&&Math.abs(origin[0]-destinations[0])>.54;
+  c.globalAlpha=fly?1-.93*travel:1;
+  model(w*pose[j],h*pose[j+1]-travel*18,pose[j+2]*(1-.22*travel),j===3,j);
+  c.restore();
+ }
 }
 function resize(){
  w=sp.clientWidth;h=sp.clientHeight;
- const ratio=Math.min(2,Math.max(1.5,devicePixelRatio||1));
+ const ratio=2;
  canvas.width=w*ratio;canvas.height=h*ratio;c.setTransform(ratio,0,0,ratio,0,0);
  const narrow=innerWidth<=720||w<620;
  sp.classList.toggle('sp-small',narrow);
@@ -5156,7 +5035,7 @@ function resize(){
 }
 function tick(now){
  if(!motion.matches&&!document.hidden&&now-prev>=32){
-  t+=Math.min(.05,(now-prev)/1000);prev=now;angle+=(target-angle)*.09;draw();
+  t+=Math.min(.1,(now-prev)/1000);prev=now;angle+=(target-angle)*.09;draw();
  }
  frame=requestAnimationFrame(tick);
 }
