@@ -3163,15 +3163,17 @@ nodes.forEach((node,i)=>node.addEventListener('click',()=>{root.querySelector('[
   function fit(){
     frame=0;
     const height=window.innerHeight;
-    const desktop=matchMedia('(min-width:1100px)').matches && height>=560;
+    const presenting=root.classList.contains('presenting');
+    const desktop=matchMedia('(min-width:1100px)').matches && height>=560 || presenting && innerWidth>=850 && height>=500 && innerWidth>=height;
     root.classList.toggle('viewport-fit',desktop);
     if(!desktop){root.style.removeProperty('--middle-scale');root.style.removeProperty('--middle-top');content.style.removeProperty('width');return;}
     // Measure a consistent baseline, then let wide displays use the full width.
-    content.style.width='1216px';
+    const baseline=presenting?920:1216;
+    content.style.width=baseline+'px';
     const naturalHeight=content.offsetHeight;
     if(!naturalHeight)return;
     const availableHeight=frameElement.clientHeight;
-    let scale=Math.min(frameElement.clientWidth/1216,Math.max(1,availableHeight-16)/naturalHeight);
+    let scale=Math.min(frameElement.clientWidth/baseline,Math.max(1,availableHeight-16)/naturalHeight);
     content.style.width=(frameElement.clientWidth/scale)+'px';
     // Recheck wrapping after widening; never stretch text or illustrations.
     if(content.offsetHeight*scale>availableHeight-16){
@@ -3182,6 +3184,7 @@ nodes.forEach((node,i)=>node.addEventListener('click',()=>{root.querySelector('[
     root.style.setProperty('--middle-top',Math.max(0,(availableHeight-content.offsetHeight*scale)/2)+'px');
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(fit);}
+  root.addEventListener('presentationchange',fit);
   window.addEventListener('resize',schedule);
   new ResizeObserver(schedule).observe(root);
   new ResizeObserver(schedule).observe(content);
@@ -4446,6 +4449,91 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 @media(forced-colors:active){
  #assembly-refined#assembly-refined.cobalt-home .hero h1 b{-webkit-text-fill-color:currentColor}
 }
+/* The scene shares the whole page with the headline and navigation. */
+#assembly-refined#assembly-refined.cobalt-home{
+ position:relative;isolation:isolate;
+ background-image:radial-gradient(ellipse at 70% 45%,#dfe7ff99,transparent 54%),radial-gradient(ellipse at 10% 100%,#e0e7ff65,transparent 36%);
+ & >.community-field{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(to bottom,transparent 2%,#000a 17%,#000 29%,#000 74%,#0006 88%,transparent 98%)}
+ & .scene-heading .sp-heading{gap:10px}
+ & .sp-heading .scene-expand{display:flex;gap:7px;align-items:center;justify-content:center;margin-left:0;width:auto;padding:0 12px;border-radius:18px;font-size:12px}
+ & .sp-heading .scene-expand:focus-visible{outline:2px solid #435ff0;outline-offset:2px}
+ & .sp-heading .scene-expand svg{width:14px}
+ & .sp-heading .scene-expand span{font-size:12px}
+ &.viewport-fit{padding:14px clamp(26px,2.65vw,60px)}
+ &.viewport-fit .middle-content{column-gap:16px;padding:4px 0;grid-template-columns:minmax(260px,29%) minmax(0,1fr)}
+ &.viewport-fit .middle-content>.hero h1{font-size:48px}
+ &.presenting{
+  padding:12px max(16px,2vw);
+  background-image:radial-gradient(ellipse at 50% 45%,#e1e9ffb0,transparent 64%);
+  & >header,& >.governance-foundation,& .middle-content>.hero{display:none!important}
+  & .middle-content{grid-template-columns:100%;padding:0}
+  & .middle-content>:is(.scene-heading,main,footer){grid-column:1}
+  & .scene-heading{border:0;margin-top:0}
+  & .sp-heading .scene-expand{background:#fff9}
+ }
+}
+#sp:not(.sp-small) .resource-spot{--x:13%}
+#sp:not(.sp-small) .resource-spot:is([data-spot="1"],[data-spot="3"]){--x:87%}
+#sp:not(.sp-small) .tile{height:42%;width:25%}
+#sp:not(.sp-small) .tile .resource-art{width:141px;height:114px}
+#sp:not(.sp-small) .hub-trigger{top:12%;height:76%;width:34%;left:33%}
+#sp:not(.sp-small) .deck{left:43%;right:2%;height:84%}
+#sp:not(.sp-small)[data-scene="2"] .deck{transform:translate(-72%,12%) scale(.45)}
+#sp .deck-hint{right:3%}
+#sp.sp-small .tile .resource-art{width:90px;height:78px}
+@media(max-width:600px){
+ #assembly-refined#assembly-refined.cobalt-home{
+  & .scene-heading .sp-heading{gap:7px}
+  & .sp-heading .scene-expand{width:32px;padding:0}
+  & .sp-heading .scene-expand span{display:none}
+  &.presenting{padding:8px 12px;min-height:100dvh;justify-content:center}
+ }
+}
+@media(max-width:849px){#assembly-refined#assembly-refined.cobalt-home.presenting{min-height:100dvh;justify-content:center}}
+@media(max-width:600px){
+ #assembly-refined#assembly-refined.cobalt-home.presenting #sp.sp-small{height:clamp(525px,100dvh - 145px,630px)}
+}
+@media(min-width:601px) and (max-width:1099px) and (orientation:portrait){
+ #assembly-refined#assembly-refined.cobalt-home.presenting{
+  min-height:100dvh;justify-content:center;
+  & #sp.sp-small{height:clamp(585px,100dvh - 185px,880px)}
+  & #sp.sp-small .tile .resource-art{width:136px;height:118px}
+  & #sp.sp-small .tile strong,& #sp.sp-small .label strong{font-size:17px}
+  & #sp.sp-small .tile small{display:block}
+  & #sp.sp-small .demand{font-size:17px}
+  & #sp.sp-small .matches button{font-size:15px;padding:5px 10px}
+  & #sp.sp-small .ways strong,& #sp.sp-small .example{font-size:16px}
+  & #sp.sp-small .sheet-title{font-size:15px}
+  & #sp.sp-small .ways small{display:inline;margin-left:8px}
+ }
+}
+@media(orientation:portrait) and (min-width:601px) and (min-height:940px){
+ #assembly-refined#assembly-refined.cobalt-home.presenting #sp.sp-small{
+  & .software-workbench{zoom:1.17}
+  & .sw-activity{display:flex}
+  & .sw-chart{height:58px}
+  & .sw-axis{line-height:19px}
+  & .sw-device-art{height:54px}
+  & .sw-main{padding:7px}
+  & .sw-metrics>div{padding:5px}
+  & .sw-metrics strong{font-size:16px}
+  & .review-node{width:96px;height:96px;padding-top:12px;font-size:15px}
+  & .review-node svg{width:29px}
+  & .review-node small,& .library-link small,& .practice-caption small,& .ai-note,& .note{font-size:13px}
+  & .library-link strong,& .practice-caption strong{font-size:17px}
+ }
+}
+@media(orientation:portrait) and (min-width:601px) and (min-height:1020px){
+ #assembly-refined#assembly-refined.cobalt-home.presenting #sp.sp-small .software-workbench{zoom:1.26}
+}
+@media(max-width:600px) and (min-height:790px){
+ #assembly-refined#assembly-refined.cobalt-home.presenting #sp.sp-small{
+  & .sw-chart{height:64px}
+  & .sw-axis{line-height:21px}
+  & .sw-metrics>div{padding:4px}
+  & .sw-main{padding:6px}
+ }
+}
 </style>
 <script>(()=>{
 const root=document.getElementById('assembly-refined'),q=s=>root.querySelector(s);
@@ -4464,7 +4552,7 @@ nav.before(menu);
 matchMedia('(max-width:720px)').addEventListener('change',()=>toggleMenu(false));
 menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'&&!document.querySelector('dialog[open]')){
+ if(e.key==='Escape'&&!root.classList.contains('presenting')&&menu.getAttribute('aria-expanded')==='true'&&!document.querySelector('dialog[open]')){
   toggleMenu(false);menu.focus();
  }
 });
@@ -4647,15 +4735,104 @@ motion.addEventListener('change',()=>{if(motion.matches)pause();draw()});
 let stage=0,scene=0,paused=motion.matches,timer,start=0,focus=-1,angle=0,target=0,w,h,small,frame,prev=0,t=0;
 const modes=[0,0,0];
 let loadCase=0;
+// The full-bleed layer stays behind all controls. Its motion shares the scene clock.
+const field=document.createElement('canvas');
+field.className='community-field';
+field.setAttribute('aria-hidden','true');
+root.prepend(field);
+const bg=field.getContext('2d');
+let fieldW=0,fieldH=0,fieldTime=-1;
+function fitField(){
+ const width=root.clientWidth,height=root.clientHeight;
+ if(!width||!height||width===fieldW&&height===fieldH)return;
+ fieldW=width;fieldH=height;
+ const scale=Math.min(1.4,Math.sqrt(2400000/(width*height)));
+ field.width=Math.round(width*scale);field.height=Math.round(height*scale);
+ bg.setTransform(scale,0,0,scale,0,0);
+ drawField();
+}
+function drawField(){
+ if(!fieldW)return;
+ const W=fieldW,H=fieldH;
+ fieldTime=t;
+ bg.clearRect(0,0,W,H);
+ const drift=Math.sin(t*.39),cross=Math.cos(t*.31);
+ const portrait=W/H<1.1;
+ const center=(root.classList.contains('presenting')||portrait) ? .5 : .66;
+ // Two sheets travel past the focal plane at different depths.
+ function sweep(far){
+  const count=far?20:32;
+  const gradient=bg.createLinearGradient(0,0,W,0);
+  const stops=portrait?['#375ffa45','#7167ff0a','#647dec0d','#5260ed40']:
+   far?['#878aff24','#5c7bfa05','#7271ff25','#4756d609','#636aff25']:
+   ['#4661eb60','#5075fd17','#6150fb32','#7391fa12','#6466fa15','#3755f236'];
+  stops.forEach((color,j)=>gradient.addColorStop(j/(stops.length-1),color));
+  bg.strokeStyle=gradient;
+  for(let j=0;j<count;j++){
+   const u=j/(count-1),d=u-.5;
+   const phase=t*.42+u*1.8;
+   const delta=Math.cos(phase)*.036;
+   const edge=(far ? .28:.81)+d*(far ? .27:.23)+delta;
+   const mid=(far ? .36:.60)+d*.06+drift*.034;
+   const top=(far ? .79:.21)+d*.32+cross*.052;
+   bg.beginPath();bg.moveTo(-.08*W,H*edge);
+   bg.bezierCurveTo(W*.19,H*(edge+(far?-.23:.22)-d*.47),W*(center-.32),H*(mid+(far?-.23:.20)+d*.36+delta),W*center,H*(mid+d*.11));
+   bg.bezierCurveTo(W*(center+.18),H*(mid+(far ? .12:-.15)-d*.26),W*.9,H*(top+(far ? .22:-.22)+d*.24),W*1.13,H*top);
+   bg.lineWidth=j%8===0 ? .96 : .56;
+   bg.stroke();
+  }
+ }
+ sweep(true);sweep(false);
+ if(portrait)return;
+ // Small glints on the outer arcs leave the center clear for the interactive models.
+ for(let j=0;j<32;j++){
+  const p=(j*.618+t*.027)%1;
+  const a=p*Math.PI*2;
+  const x=W*(center+.39*Math.cos(a)),y=H*(.5+.39*Math.sin(a));
+  const size=.6+.7*(1+Math.sin(j*11+t*1.6));
+  bg.fillStyle='rgba(78,96,225,'+(.17*size)+')';
+  bg.beginPath();bg.arc(x,y,size,0,Math.PI*2);bg.fill();
+ }
+}
+const expand=document.createElement('button');
+expand.type='button';expand.className='scene-expand';
+function setPresentation(on){
+ root.classList.toggle('presenting',on);
+ expand.setAttribute('aria-pressed',String(on));
+ expand.title=on?'退出全屏演示 (Esc)':'全屏演示';
+ expand.setAttribute('aria-label',on?'退出全屏演示':'全屏演示');
+ expand.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" d="'+(on?'M7 2v5H2m11-5v5h5M2 13h5v5m6 0v-5h5':'M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5')+'"/></svg><span>'+(on?'退出全屏':'全屏演示')+'</span>';
+ root.dispatchEvent(new Event('presentationchange'));
+ drawField();
+}
+let savedScroll=0;
+function togglePresentation(){
+ const on=!root.classList.contains('presenting');
+ if(on)savedScroll=scrollY;
+ setPresentation(on);
+ window.scrollTo({top:on?0:savedScroll,behavior:'instant'});
+ expand.focus({preventScroll:true});
+}
+expand.onclick=togglePresentation;
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&root.classList.contains('presenting')&&!document.querySelector('dialog[open]')&&!e.defaultPrevented&&!sp.querySelector('.expanded'))togglePresentation();
+});
+setPresentation(false);
+new ResizeObserver(fitField).observe(root);
+fitField();
+
 function control(){
  clearTimeout(timer);
- if(!heading.childElementCount)heading.innerHTML='<small></small><span aria-live="polite"></span><button type="button"></button>';
+ if(!heading.childElementCount){
+  heading.innerHTML='<small></small><span aria-live="polite"></span><button type="button" class="scene-play"></button>';
+  heading.append(expand);
+ }
  heading.firstChild.textContent='0'+(stage+1)+' / 03';
  if(heading.children[1].textContent!==headlines[stage])heading.children[1].textContent=headlines[stage];
- heading.lastChild.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="'+(paused?'M7 4L20 12L7 20Z':'M6 5h4v14H6ZM14 5h4v14h-4Z')+'"/></svg>';
- heading.lastChild.title=paused?'播放轮播':'暂停轮播';
- heading.lastChild.setAttribute('aria-label',paused?'播放轮播':'暂停轮播');
- heading.lastChild.onclick=()=>{paused=!paused;hovering=false;control()};
+ heading.children[2].innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="'+(paused?'M7 4L20 12L7 20Z':'M6 5h4v14H6ZM14 5h4v14h-4Z')+'"/></svg>';
+ heading.children[2].title=paused?'播放轮播':'暂停轮播';
+ heading.children[2].setAttribute('aria-label',paused?'播放轮播':'暂停轮播');
+ heading.children[2].onclick=()=>{paused=!paused;hovering=false;control()};
  if(!paused&&!hovering)timer=setTimeout(()=>{if(stage===2)scene=(scene+1)%3;show((stage+1)%3)},[6800,11000,8500][stage]);
 }
 function hold(e){
@@ -4702,7 +4879,7 @@ function resourceOverview(){
     <button class="sample-close" aria-label="关闭示例">×</button>
    </div>
   </div>`;
- }).join('')+label(50,small?59:74,'开源资源库','来源 · 许可 · 版本')+'<div class="note">'+(small?'点按图示查看资源示例':'悬停查看示例，点击卡片浏览资源目录')+'</div>';
+ }).join('')+label(50,small?60:76,'开源资源库','来源 · 许可 · 版本')+'<div class="note">'+(small?'点按图示查看资源示例':'悬停查看示例，点击卡片浏览资源目录')+'</div>';
 }
 function bindResources(layer){
  const spots=[...layer.querySelectorAll('.resource-spot')];
@@ -4740,7 +4917,7 @@ function bindResources(layer){
    if(!e.target.closest('button'))spot.querySelector('.sample-directory').click();
   };
   spot.querySelector('.sample-close').onclick=()=>{close();trigger.blur()};
-  spot.onkeydown=e=>{if(e.key==='Escape')close()};
+  spot.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}};
  });
  layer.dismiss=()=>select(-1);
 }
@@ -4957,13 +5134,14 @@ function draw(){
  if(!w)return;
  c.clearRect(0,0,w,h);
  // Let the hub clear the labels before revealing their connecting paths.
+ const portraitScale=small?Math.min(1.56,h/550,w/335):1;
  const p=motion.matches||!origin?1:Math.min(1,(t-start)/.64);
  c.save();
  c.globalAlpha=Math.min(1,Math.max(0,(p-.22)*1.8));
 
  if(!stage){
-  const k=small?Math.min(.77,w/600):Math.min(1.22,w/720);
-  for(let i=0;i<4;i++)ribbon(w*(i%2?.82:.18),h*(small?(i<2?.17:.76):(i<2?.23:.68)),w*.5,h*.47,i);
+  const k=small?Math.min(.77*portraitScale,w/600):Math.min(1.45,w/634);
+  for(let i=0;i<4;i++)ribbon(w*(small?(i%2?.82:.18):(i%2?.865:.135)),h*(small?(i<2?.17:.76):(i<2?.17:.66)),w*.5,h*.47,i);
   c.save();c.translate(w*.5,h*.49);c.scale(k,k*.43);
   for(const r of [152,190]){
    c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.strokeStyle='#6a84c944';c.lineWidth=1;c.stroke();
@@ -5007,11 +5185,11 @@ function draw(){
   }
  }
  c.restore();
- const k=Math.min(1,w/820);
+ const k=Math.min(1.09,w/800);
  const destinations=[
-  [.5,.455,small?Math.min(.73,w/560):Math.min(1.16,w/720),.67,.46,0],
-  small?[.18,.18,.36,.68,.18,.44]:[.11,.415,.55*k,.32,.415,.73*k],
-  small?[.74,.742,.48,.85,.42,0]:[.86,.425,.83*k,.84,.42,0]
+  [.5,small?.455:.435,small?Math.min(.77*portraitScale,w/490):Math.min(1.38,w/610),.67,.46,0],
+  small?[.18,.18,.36*portraitScale,.68,.18,.44*portraitScale]:[.11,.415,.55*k,.32,.415,.73*k],
+  small?[.74,.742,.48*portraitScale,.85,.42,0]:[.86,.425,.83*k,.84,.42,0]
  ][stage];
  const f=1-(1-p)**3;
  pose=destinations.map((v,j)=>p===1?v:origin[j]+(v-origin[j])*f);
@@ -5029,13 +5207,13 @@ function resize(){
  w=sp.clientWidth;h=sp.clientHeight;
  const ratio=2;
  canvas.width=w*ratio;canvas.height=h*ratio;c.setTransform(ratio,0,0,ratio,0,0);
- const narrow=innerWidth<=720||w<620;
+ const narrow=innerWidth<=720||w<620||root.classList.contains('presenting')&&innerWidth<1100&&innerHeight>innerWidth;
  sp.classList.toggle('sp-small',narrow);
  if(narrow!==small){small=narrow;show(stage)}else draw();
 }
 function tick(now){
  if(!motion.matches&&!document.hidden&&now-prev>=32){
-  t+=Math.min(.1,(now-prev)/1000);prev=now;angle+=(target-angle)*.09;draw();
+  t+=Math.min(.1,(now-prev)/1000);prev=now;if(t-fieldTime>.05)drawField();angle+=(target-angle)*.09;draw();
  }
  frame=requestAnimationFrame(tick);
 }
