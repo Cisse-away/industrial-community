@@ -4630,9 +4630,10 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  & .project{color:inherit;background:linear-gradient(118deg,#fff,#ffffffad);border:1px solid #d9deec;border-radius:13px;padding:clamp(18px,1.7vw,34px);text-decoration:none;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
  & .project:hover,& .project:focus-visible{border-color:#94a4f9;box-shadow:0 5px 20px #1e37aa0c;color:var(--project-blue)}
  & .project>div{gap:12px}
- & .project svg{width:36px;height:36px;padding:6px;color:var(--project-blue);background:#edf0ff;border-radius:9px}
+ & .project svg:first-child{width:36px;height:36px;padding:6px;color:var(--project-blue);background:#edf0ff;border-radius:9px}
  & h3{font:700 clamp(19px,1.42vw,26px)/1.25 Arial,sans-serif;letter-spacing:-.025em;margin:0}
- & .project span{font:22px Arial;margin-left:auto;color:#4b5991}
+ & .project .repo-open{width:17px;height:17px;margin-left:auto;color:#74809a;stroke-width:1.65}
+ & .project:is(:hover,:focus-visible) .repo-open{color:var(--project-blue)}
  & p{font-size:clamp(14px,1vw,17px);line-height:1.7;margin:13px 0 20px;color:#465472}
  & small{display:flex;align-items:center;color:#586680;font-size:13px;gap:10px;margin-top:auto}
  & i{height:12px;width:1px;background:#ced3de}
@@ -4671,7 +4672,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   & #projects h2{font-size:20px}
   & #projects .project-grid{grid-template-columns:1fr;gap:9px}
   & #projects .project{padding:14px}
-  & #projects .project svg{width:28px;height:28px;padding:4px}
+  & #projects .project svg:first-child{width:28px;height:28px;padding:4px}
   & #projects .project p{margin:6px 0;font-size:13px}
   & #projects .project small{font-size:11px}
   & #projects .project-end{margin-top:12px;font-size:11px}
@@ -5680,7 +5681,7 @@ const descriptions=[
 ];
 let saved=new Set(),persistent=true;
 try{saved=new Set(JSON.parse(localStorage.getItem('industrial.saved')||'[]'))}catch{persistent=false}
-const link=(href,text)=>'<a href="'+href+'" '+outbound+'>'+text+' ↗</a>';
+const link=(href,text,mark=true)=>'<a href="'+href+'" '+outbound+'>'+text+(mark?' ↗':'')+'</a>';
 const ext=(r,k)=>'https://'+destinations[r[0]][k];
 const taskButton=k=>'<button type="button" data-task="'+k+'">'+actions[k]+'</button>';
 const askType=r=>ext(r,2).endsWith('issues')?'问题追踪':r[0]==='OpenFOAM'?'缺陷报告':'社区交流';
@@ -5786,7 +5787,7 @@ function paint(){
  section.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.group)===group));
  grid.innerHTML=matches.slice((page-1)*per,page*per).map(row=>{
   const [name,repo,id,copy]=row;
-  return '<article class="repo-item"><a class="project" href="'+url(row)+'" '+outbound+'><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[id]+'"/></svg><h3>'+name+'</h3><span aria-hidden="true">↗</span></div><p>'+copy+'</p><small>'+groups[id]+'<i></i>GitHub / '+repo.split('/')[0]+'</small></a><div class="repo-actions">'+link(ext(row,0),'文档')+link(ext(row,1),'下载')+link(ext(row,2),askType(row))+'<button data-save="'+repo+'" aria-label="收藏 '+name+'" aria-pressed="'+saved.has(repo)+'">'+(saved.has(repo)?'★':'☆')+'</button></div></article>';
+  return '<article class="repo-item"><a class="project" href="'+url(row)+'" '+outbound+'><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[id]+'"/></svg><h3>'+name+'</h3><svg class="repo-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg></div><p>'+copy+'</p><small>'+groups[id]+'<i></i>GitHub / '+repo.split('/')[0]+'</small></a><div class="repo-actions">'+link(ext(row,0),'文档',false)+link(ext(row,1),'下载',false)+link(ext(row,2),askType(row),false)+'<button data-save="'+repo+'" aria-label="收藏 '+name+'" aria-pressed="'+saved.has(repo)+'">'+(saved.has(repo)?'★':'☆')+'</button></div></article>';
  }).join('')||(hits.length?'':'<div class="no-project">没有匹配的项目 <button type="button" data-reset>查看全部项目</button></div>');
  section.querySelector('[role=status]').textContent='共 '+matches.length+' 个项目 · 链接前往 GitHub';
  pages.hidden=count<2;
