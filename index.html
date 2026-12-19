@@ -4632,8 +4632,9 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  & .project>div{gap:12px}
  & .project svg:first-child{width:36px;height:36px;padding:6px;color:var(--project-blue);background:#edf0ff;border-radius:9px}
  & h3{font:700 clamp(19px,1.42vw,26px)/1.25 Arial,sans-serif;letter-spacing:-.025em;margin:0}
- & .project .repo-open{width:17px;height:17px;margin-left:auto;color:#74809a;stroke-width:1.65}
- & .project:is(:hover,:focus-visible) .repo-open{color:var(--project-blue)}
+ & .repo-open{margin-left:auto}
+ & :is(.repo-open,.repo-star){width:17px;height:17px;color:#74809a;stroke-width:1.65}
+ & .project:is(:hover,:focus-visible) .repo-open,& [data-save]:is(:hover,:focus-visible,[aria-pressed=true]) .repo-star{color:var(--project-blue)}
  & p{font-size:clamp(14px,1vw,17px);line-height:1.7;margin:13px 0 20px;color:#465472}
  & small{display:flex;align-items:center;color:#586680;font-size:13px;gap:10px;margin-top:auto}
  & i{height:12px;width:1px;background:#ced3de}
@@ -4721,12 +4722,13 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  & .repo-actions{margin:0 clamp(18px,1.7vw,34px);display:flex;align-items:center;gap:16px;border-top:1px solid #e3e7f0}
  & .repo-actions a{color:#36487d;font-size:13px;text-decoration:none}
  & .repo-actions a:hover{text-decoration:underline;color:#3045df}
- & .repo-actions button{font:22px/40px Arial;margin-left:auto;padding:0 3px}
- & .repo-actions button[aria-pressed=true]{color:#3247de}
+ & .repo-actions button{display:grid;place-items:center;width:40px;height:42px;flex:none;margin:0 -11.5px 0 auto;padding:0;border:0}
+ & .repo-actions button[data-save]:is(:hover,[aria-pressed=true]){background:transparent}
+ & .repo-actions button[aria-pressed=true] .repo-star{fill:currentColor}
  & .example-hits details{padding:12px 16px;background:#edf1ff;border-radius:10px;margin-bottom:12px}
  & summary{cursor:pointer;color:#314298;font-size:15px}
  & .example-hits p{font-size:14px}
- @media(max-width:720px){& .repo-actions{margin:0 13px;gap:10px}& .repo-actions a{font-size:12px}& .project{padding-bottom:8px}}
+ @media(max-width:720px){& .repo-actions{margin:0 14px;gap:10px}& .repo-actions a{font-size:12px}& .project{padding-bottom:8px}}
 }
 #tools-directory{box-sizing:border-box;position:fixed;margin:auto;inset:0;width:min(560px,94vw);border:0;border-radius:18px;padding:clamp(18px,4vw,32px);color:#192340;background:#fff;font:15px/1.6 'Microsoft YaHei',sans-serif;max-height:90dvh}
 #tools-directory::backdrop{background:#111c3859;backdrop-filter:blur(5px)}
@@ -4750,6 +4752,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  #tools-directory .task-list>div:has(a+a+a) .tool-name{grid-column:1/-1}
  #tools-directory .task-list>div:has(a+a+a) small{display:inline;margin-left:8px}
 }
+
 
 #assembly-refined#assembly-refined.cobalt-home{
  & .flow-rail[hidden],&.presenting :is(#community-content,#features,.machine,.quick-footer),&:not(.presenting) .middle-content>.scene-heading{display:none!important}
@@ -5787,7 +5790,7 @@ function paint(){
  section.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.group)===group));
  grid.innerHTML=matches.slice((page-1)*per,page*per).map(row=>{
   const [name,repo,id,copy]=row;
-  return '<article class="repo-item"><a class="project" href="'+url(row)+'" '+outbound+'><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[id]+'"/></svg><h3>'+name+'</h3><svg class="repo-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg></div><p>'+copy+'</p><small>'+groups[id]+'<i></i>GitHub / '+repo.split('/')[0]+'</small></a><div class="repo-actions">'+link(ext(row,0),'文档',false)+link(ext(row,1),'下载',false)+link(ext(row,2),askType(row),false)+'<button data-save="'+repo+'" aria-label="收藏 '+name+'" aria-pressed="'+saved.has(repo)+'">'+(saved.has(repo)?'★':'☆')+'</button></div></article>';
+  return '<article class="repo-item"><a class="project" href="'+url(row)+'" '+outbound+'><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[id]+'"/></svg><h3>'+name+'</h3><svg class="repo-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg></div><p>'+copy+'</p><small>'+groups[id]+'<i></i>GitHub / '+repo.split('/')[0]+'</small></a><div class="repo-actions">'+link(ext(row,0),'文档',false)+link(ext(row,1),'下载',false)+link(ext(row,2),askType(row),false)+'<button data-save="'+repo+'" aria-label="收藏 '+name+'" aria-pressed="'+saved.has(repo)+'"><svg class="repo-star" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.5 2.65 5.38 5.94.86-4.3 4.19 1.02 5.92L12 17.06l-5.31 2.79 1.02-5.92-4.3-4.19 5.94-.86Z"/></svg></button></div></article>';
  }).join('')||(hits.length?'':'<div class="no-project">没有匹配的项目 <button type="button" data-reset>查看全部项目</button></div>');
  section.querySelector('[role=status]').textContent='共 '+matches.length+' 个项目 · 链接前往 GitHub';
  pages.hidden=count<2;
@@ -5819,7 +5822,7 @@ section.onclick=e=>{
   const id=b.dataset.save;
   if(saved.has(id))saved.delete(id);else saved.add(id);
   try{localStorage.setItem('industrial.saved',JSON.stringify([...saved]))}catch{persistent=false}
-  b.setAttribute('aria-pressed',saved.has(id));b.textContent=saved.has(id)?'★':'☆';
+  b.setAttribute('aria-pressed',saved.has(id));
   return;
  }
  if(b.hasAttribute('data-reset'))return browse();
