@@ -5384,6 +5384,82 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #resource-preview footer{margin-top:20px}
 #resource-preview button{font-size:14px;padding:10px;background:#142844;color:white;cursor:pointer;border:0;border-radius:8px}
 #resource-preview form button{background:#f0f4fa;color:#123559;font-size:22px;padding:4px 12px}
+.spec{font:14px/1.55 "Microsoft YaHei",sans-serif;margin:16px 0;color:#132c50}
+.spec div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e5ebf3;padding:8px 0}
+.spec dt{color:#61708a}
+.spec dd{margin:0;text-align:right;overflow-wrap:anywhere}
+:is(#resource-preview,#selection-guide) .spec a{margin:0;padding:0;font-size:inherit}
+#selection-guide,#resource-preview{max-height:88dvh;overflow-y:auto}
+#assembly-refined#assembly-refined.cobalt-home:not(.presenting){
+ & #resources .pump-label,& #resources .pump-note{position:absolute;top:6%;font:500 13px/1.5 system-ui;letter-spacing:.05em;color:#bcd6f3;pointer-events:none}
+ & .pump-label{left:6%}
+ & .pump-note{right:6%;font-variant-numeric:tabular-nums}
+ & #resources .rotor-tools button{font-family:inherit}
+ & #resources .rotor-tools .spin-toggle{border-left:1px solid #597494;border-radius:0}
+ & #projects .repo-item .repo-actions{gap:18px}
+ & #projects .project-grid:not(.as-list) .repo-item .project{min-height:0;padding-bottom:14px}
+ & #projects .repo-item .project:not(.sample-item) p{margin:13px 0 0}
+ & #projects .repo-item .repo-actions button{font-size:14px}
+ & #projects .repo-item .repo-actions button:hover{color:#1355af}
+ & #community-content #exchange{display:block}
+ & #exchange #practice,& #build-view>.layer,& #build-view>canvas{display:none}
+ & #exchange .workspace-copy{display:block;width:100%}
+ & #exchange .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ & #exchange .topics section{margin:0;padding:22px}
+ & #exchange .topics h3{font-size:19px;margin:0 0 14px}
+ & #exchange .topics section>:is(a,button){font-size:15px;line-height:1.65}
+ & #exchange .topics section a b{font-size:13px}
+ & #cases #build{display:grid;grid-template-columns:minmax(0,1fr) clamp(218px,22%,300px);align-items:stretch;gap:0;background:white;border:1px solid #d4deed;border-radius:18px;overflow:hidden;box-shadow:0 14px 44px #14294908}
+ & #build .flow-art{min-width:0;width:100%}
+ & #cases #build-view{height:clamp(410px,35vw,550px);border-radius:0}
+ & #cases #build-view .deck{inset:0;height:auto}
+ & #cases #build-view .deck .app{border:0;box-shadow:none;border-radius:0}
+ & #build .lab-rail{padding:clamp(18px,2vw,34px);background:linear-gradient(135deg,#f6f9fd,#eaf1fa);color:#122744;display:flex;flex-direction:column;gap:8px}
+ & .lab-rail small{color:#496382;font-size:14px}
+ & .lab-rail h3{font-size:clamp(20px,1.6vw,26px);line-height:1.55;margin:4px 0 18px}
+ & .lab-rail button{font:inherit;font-size:15px;text-align:left;cursor:pointer;color:#204572;border:0;border-bottom:1px solid #d3dfed;padding:10px 0;background:none}
+ & .lab-rail button:hover{text-decoration:underline}
+ & .lab-rail .case-file{margin-top:auto;background:#172b48;border-radius:9px;color:white;text-align:center}
+ & #build-view:not(.sp-small) .sw-chart{height:clamp(80px,8vw,135px)}
+ @media(max-width:1099px){
+  & #resources .pump-label,& #resources .pump-note{color:#345577;top:2%}
+  & #resources #sp{height:clamp(328px,70vw,465px)}
+ }
+ @media(max-width:900px){
+  & #cases #build{grid-template-columns:minmax(0,1fr)}
+  & #cases #build-view{height:clamp(305px,58vw,390px)}
+  & #build .lab-rail{display:flex;flex-flow:row wrap;gap:8px 14px;padding:12px 14px;align-items:center}
+  & #build .lab-rail :is(h3,small){display:none}
+  & #build .lab-rail button{font-size:13px;border:0;padding:7px 0}
+  & #build .lab-rail .case-file{padding:8px 12px;margin:0}
+  & #exchange .topics{grid-template-columns:1fr;gap:12px}
+  & #exchange .topics section{padding:16px}
+ }
+ @media(max-width:600px){
+  & #resources .rotor-tools{gap:1px;bottom:2%}
+  & #resources .rotor-tools button{padding:9px 7px;font-size:12px}
+  & #resources .pump-label,& #resources .pump-note{font-size:12px;letter-spacing:0}
+  & #projects .repo-item .repo-actions{gap:12px}
+  & #projects .repo-item .repo-actions button{font-size:13px}
+ }
+}
+@media(max-width:600px){#selection-guide .spec div{display:block;font-size:12px}#selection-guide .spec dd{text-align:left;min-height:3.1em}}
+#assembly-refined #build .lab-rail label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+#assembly-refined #build .lab-rail select{font:inherit;padding:7px;border-radius:8px;background:white;color:#153454;border:1px solid #ccd9ea}
+#assembly-refined #build .lab-rail p{margin:8px 0;font-size:14px;color:#485e80;line-height:1.8}
+@media(max-width:900px){#assembly-refined #build .lab-rail p{width:100%;margin:0;font-size:12px;order:2}}
+#assembly-refined#assembly-refined.cobalt-home #exchange .workspace-copy .topics section+section{margin-top:0}
+#assembly-refined#assembly-refined.cobalt-home #exchange .topics h3{font-weight:650}
+#resource-preview footer{position:sticky;bottom:0;background:white;padding:10px 0;gap:6px;border-top:1px solid #e0e6ee}
+#resource-preview footer button:last-child:not(:first-child){color:#203c60;background:#eaf1fc}
+#resource-preview .spec div{gap:6px}
+@media(max-width:420px){#resource-preview footer button{font-size:12px;padding:10px 6px}}
+@media(min-width:1100px){
+ #assembly-refined #build .lab-rail .answer{font-size:17px;font-weight:600;line-height:1.6;margin-bottom:12px;color:#1e538c;font-variant-numeric:tabular-nums}
+ #assembly-refined #build .lab-rail h3{margin-bottom:0;font-weight:650}
+ #assembly-refined #build .lab-rail .alternative{color:#174b8b;font-weight:600}
+}
+#assembly-refined #build .lab-rail [hidden]{display:none}
 </style>
 <script>(()=>{
 const root=document.getElementById('assembly-refined'),q=s=>root.querySelector(s);
@@ -5417,7 +5493,7 @@ const titles=['开源资源共建','AI 辅助构建','工程实践与贡献'];
 const rail=document.createElement('nav');
 rail.className='flow-rail';rail.ariaLabel='页面定位';
 root.append(rail);
-let current=0,refreshPractice,maintenance=14;
+let maintenance=14;
 const plans=[
  [[0,0,80],[0,90,108],[1,0,95],[1,105,120],[0,204,96],[2,0,104]],
  [[0,0,80],[1,0,108],[2,0,95],[0,90,120],[1,118,96],[2,105,104]]
@@ -5428,7 +5504,7 @@ function planResult(tasks,hour=maintenance){
  const ids=tasks.flatMap(([row,x,len],j)=>row===0&&x<start+35&&x+len>start?['订单 0'+(j+1)]:[]);
  return {start,conflict:ids.length?ids.join('、')+' 冲突':'无冲突',load:Math.round(tasks.reduce((sum,[row,x,len])=>sum+(row?0:len),0)/350*100)};
 }
-const fixture=[[72,.24],[96,.36]];
+let force=1;
 for(const [i,id] of ['resources','build','practice'].entries()){
  {
   const section=document.createElement('section');
@@ -5460,52 +5536,8 @@ const scenarios=[
  ['设备监测','监测泵和电机的温度与振动','排查设备异常'],
  ['生产排程','按交期和设备可用时间排产','按交期排产']
 ];
-const paths=[
- ['反馈问题','问题单','M6 7h20v14H15l-6 5v-5H6ZM16 10v5m0 3v.3'],
- ['分享实践','案例文档','M8 4h11l6 6v18H8ZM19 4v7h6M12 16h9m-9 5h7'],
- ['贡献改进','代码补丁','M10 9v14m12-14v3q0 5-6 5h-6M7 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M19 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M7 26a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
- ['参与验证','对照算例','M16 4l10 4v8q0 7-10 12Q6 23 6 16V8ZM11 15l4 4 7-8']
-];
-function contributionExamples(){
- const device=app.querySelector('select').value==='motor'?'电机':'泵组';
- const load=views[1].querySelector('#industry-panel-0 select')?.selectedIndex?'侧向':'竖向';
- return [
-  ['附上'+load+'载荷与网格设置，说明孔边应力不稳定的现象。','分享支架孔边局部加密的操作步骤。','向网格组件提交自动识别孔边的规则。','在同一载荷下，对比三种网格密度的应力结果。'],
-  ['记录'+device+'启动时的振动误报，附上复现步骤。','分享'+device+'启停工况与振动曲线的判读方法。','为告警组件补充区分启动和稳定运行的逻辑。','用脱敏的'+device+'运行样本回放，对比新旧规则的误报。'],
-  ['复核 '+maintenance+' 时车床维护安排，记录'+planResult(plans[modes[2]]).conflict+'。','分享把维护日历纳入车间排程的案例。','向排程组件提交排除设备维护时段的约束。','用同一批订单复测两套方案，核对维护时段是否仍有任务。']
- ][scene];
-}
-function contributionMarkup(name){
- const cards=paths.map(([title,kind,icon],i)=>`<button type="button" aria-pressed="false">
- <svg viewBox="0 0 32 32" aria-hidden="true"><path d="${icon}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
- <strong>${title}</strong><small>${kind}</small></button>`).join('');
- return `<button class="back-app" aria-label="返回${name}应用"><span>查看应用 ↗</span></button>
- <div class="practice-caption"><strong>${name}应用</strong></div>
- <div class="ways" role="group" aria-label="选择贡献方式">${cards}</div>
- <div class="review-node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 18a11 11 0 0 1 18-10l2 2m-1-6 1 6h-6M26 14a11 11 0 0 1-18 10l-2-2m1 6-1-6h6M12 16l3 3 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>社区协作<small>复现 · 评审</small></div>
- <button class="library-link" data-destination="resources"><strong>开源资源库 ↗</strong></button>
- <div class="example"><b></b><span aria-live="polite"></span></div>`;
-}
-function bindContributions(layer){
- const examples=contributionExamples(),buttons=layer.querySelectorAll('.ways button');
- function select(j){
-  focus=j;
-  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)));
-  layer.querySelector('.example b').textContent=paths[j][1]+'示例';
-  layer.querySelector('.example span').textContent=examples[j];
-  layer.querySelector('.review-node small').textContent=['复现 · 讨论','整理 · 审阅','测试 · 评审','复核 · 对照'][j];
-  draw();
- }
- buttons.forEach((b,j)=>{
-  b.onpointerenter=e=>{if(e.pointerType==='mouse')select(j)};
-  b.onfocus=b.onclick=()=>select(j);
- });
- layer.querySelector('.back-app').onclick=()=>jump(1);
- select(scene===2&&modes[2]?3:0);
-}
 const roles=['仿真工程师','设备工程师','生产计划员'];
-const links=[['网格组件 → 单元划分','材料参数 → 查看应力','求解器 → 查看位移'],['监测框架 → 运行总览','趋势样本 → 校核方法','OPC UA → 信号接口'],['订单数据 → 导出任务清单','设备日历 → 查找空闲时段','排程策略 → 切换方案']];
-let pose,origin,box,hoverTimer,resumeTimer,hovering=false;
+let box,hoverTimer;
 // Dedicated illustrations follow the selected device, independent of the old scene.
 const equipmentArt = motor=>`<svg viewBox="0 0 130 60" width="100%" height="100%" aria-hidden="true">
  <defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#46618b"/><stop offset=".26" stop-color="#cedcf4"/><stop offset=".55" stop-color="#758fb9"/><stop offset="1" stop-color="#263c63"/></linearGradient>
@@ -5534,7 +5566,13 @@ const deck=document.createElement('div');
 deck.className='deck';
 deck.setAttribute('role','group');
 deck.setAttribute('aria-label','选择工业应用');
-if(stage===1)sp.insertBefore(deck,sp.lastChild);
+if(stage===1){
+ sp.insertBefore(deck,sp.lastChild);
+ sp.addEventListener('load-step',e=>{
+  if(scene!==0||![.5,1,1.5,2].includes(e.detail))return;
+  force=e.detail;work()
+ })
+}
 const sheets=scenarios.map(([name,task,shortTask],j)=>{
  const title=document.createElement('button'),panel=document.createElement('div'),need=document.createElement('button');
  title.className='sheet-title';title.type='button';
@@ -5551,7 +5589,7 @@ const sheets=scenarios.map(([name,task,shortTask],j)=>{
  const activate=()=>{
   if(stage!==1)return;
   clearTimeout(hoverTimer);
-  if(scene!==j){current=scene=j;show(1);refreshPractice()}
+  if(scene!==j){scene=j;show(1)}
  };
  title.onpointerenter=e=>{if(e.pointerType==='mouse')hoverTimer=setTimeout(activate,120)};
  title.onpointerleave=()=>clearTimeout(hoverTimer);
@@ -5586,257 +5624,25 @@ function reveal(i){
  box=sheets[scene].panel;
  if(i&&!box.childElementCount)work();
 }
-function resourceIcon(i){
- const id='ice'+i;
- const steel='url(#'+id+'s)',ink='url(#'+id+'b)',frost='url(#'+id+'f)';
- function gradient(suffix,colors,y){
-  return '<linearGradient id="'+id+suffix+'" x2="1" y2="'+y+'">'+colors.map((color,j)=>'<stop offset="'+j/(colors.length-1)+'" stop-color="'+color+'"/>').join('')+'</linearGradient>';
- }
- const defs=gradient('s',['#667fae','#cddbf4','#f9fcff','#98abd5','#f4f9ff','#91a9da','#5c73a4'],0)
-  +gradient('b',['#112175','#4c7bff','#253cde','#171f81'],.55)
-  +gradient('f',['#fdfefe','#d6e4ff','#fff','#c3d3f4'],.35);
- function block(x,y,accent){
-  return `<g transform="translate(${x},${y})" stroke="#ffffff9c" stroke-linejoin="round" stroke-width=".7">
-   <path d="M0 0l18 9v21L0 21Z" fill="${accent?'#354de5':'#b7c9ec'}"/>
-   <path d="M18 9l18-9v21l-18 9Z" fill="${accent?ink:'#708ac4'}"/>
-   <path d="M0 0l18-9 18 9-18 9Z" fill="${accent?'#688fff':frost}"/>
-   <path d="M8 0l10-5 10 5-10 5Z" stroke="${accent?'#c2e2ff':'#b1c5ec'}" fill="none"/></g>`;
- }
- const content=[
-  `<g transform="translate(18 26) skewY(-16)">
-   <rect x="-6" y="-6" width="65" height="51" rx="5" fill="${ink}"/>
-   <rect x="-2" y="-3" width="65" height="51" rx="5" fill="${steel}" stroke="white"/>
-   <rect width="66" height="51" rx="5" fill="${frost}" stroke="white"/>
-   <rect x="4" y="11" width="58" height="36" rx="3" fill="${ink}"/>
-   <path d="M25 21l-8 8 8 8m16-16 8 8-8 8m-5-20-6 24" fill="none" stroke="#fff" stroke-width="3"/>
-   <path stroke="#485aa5" stroke-linecap="round" stroke-width="3" stroke-dasharray=".1 5" d="M7 6h11"/>
-   <path d="M48 6h11" stroke="#829acb" stroke-width="1.5"/></g>`,
-  [52,33,14].map(y=>`<g transform="translate(50 ${y})">
-   <path fill="${ink}" d="M-29 0v14a29 10 0 0 0 58 0V0Z"/>
-   <path fill="${steel}" d="M-32 0v10a32 11 0 0 0 64 0V0Z"/>
-   <ellipse rx="32" ry="11" fill="${frost}" stroke="#fff"/>
-   <ellipse rx="24" ry="7.5" fill="none" stroke="#829ddf"/>
-   <ellipse rx="12" ry="4" fill="${ink}" stroke="white"/>
-   <path d="M11 15l11-2" stroke="#354e92" stroke-width="2"/>
-   <circle cx="-17" cy="14" r="1.8" fill="#3453ed"/></g>`).join(''),
-  block(32,24,true)+block(12,35,false)+block(52,35,false)+block(32,46,true)+block(32,11,false),
-  `<g transform="matrix(.75 .36 -.64 .36 45 6)" stroke-linejoin="round">
-   <rect x="19" y="21" width="70" height="68" rx="5" fill="${ink}" stroke="white"/>
-   <rect x="16" y="17" width="70" height="68" rx="5" fill="${ink}"/>
-   ${[13,9,5,1].map(n=>'<rect x="'+n+'" y="'+n+'" width="70" height="68" rx="4" fill="'+frost+'" stroke="#91a6d2"/>').join('')}
-   <path d="M6 2h7v66H6z" fill="${ink}"/>
-   <path d="M22 16h37" stroke="#233584" stroke-width="7"/>
-   <path d="M22 28h37m-37 8h37m-37 8h28" stroke="#9eafd6" stroke-width="3"/>
-   <path d="M44 57h12v18l-6-4-6 4z" fill="#3045ec"/></g>`
- ];
- return '<svg class="resource-art" aria-hidden="true" viewBox="0 0 100 84"><defs>'+defs+'</defs>'+content[i]+'</svg>';
-}
+
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-motion.addEventListener('change',()=>{if(motion.matches)pause();draw()});
-let scene=0,paused=false,start=0,focus=-1,angle=0,target=0,w,h,small,frame,prev=0,t=0;
-
-let loadCase=0;
-// The full-bleed layer stays behind all controls. Its motion shares the scene clock.
-const field=document.createElement('canvas');
-field.className='community-field';
-field.setAttribute('aria-hidden','true');
-if(!stage)root.prepend(field);
-const bg=field.getContext('2d');
-let fieldW=0,fieldH=0,fieldTime=-1;
-function fitField(){
- const width=root.clientWidth,height=Math.min(root.clientHeight,innerHeight);
- field.style.height=height+'px';
- if(!width||!height||width===fieldW&&height===fieldH)return;
- fieldW=width;fieldH=height;
- const scale=Math.min(1.4,Math.sqrt(2400000/(width*height)));
- field.width=Math.round(width*scale);field.height=Math.round(height*scale);
- bg.setTransform(scale,0,0,scale,0,0);
- drawField();
-}
-function drawField(){
- if(!fieldW)return;
- const W=fieldW,H=fieldH;
- fieldTime=t;
- bg.clearRect(0,0,W,H);
- const drift=Math.sin(t*.39),cross=Math.cos(t*.31);
- const portrait=W/H<1.1;
- const center=portrait ? .5 : .66;
- // Two sheets travel past the focal plane at different depths.
- function sweep(far){
-  const count=far?20:32;
-  const gradient=bg.createLinearGradient(0,0,W,0);
-  const stops=portrait?['#375ffa45','#7167ff0a','#647dec0d','#5260ed40']:
-   far?['#878aff24','#5c7bfa05','#7271ff25','#4756d609','#636aff25']:
-   ['#4661eb60','#5075fd17','#6150fb32','#7391fa12','#6466fa15','#3755f236'];
-  stops.forEach((color,j)=>gradient.addColorStop(j/(stops.length-1),color));
-  bg.strokeStyle=gradient;
-  for(let j=0;j<count;j++){
-   const u=j/(count-1),d=u-.5;
-   const phase=t*.42+u*1.8;
-   const delta=Math.cos(phase)*.036;
-   const edge=(far ? .28:.81)+d*(far ? .27:.23)+delta;
-   const mid=(far ? .36:.60)+d*.06+drift*.034;
-   const top=(far ? .79:.21)+d*.32+cross*.052;
-   bg.beginPath();bg.moveTo(-.08*W,H*edge);
-   bg.bezierCurveTo(W*.19,H*(edge+(far?-.23:.22)-d*.47),W*(center-.32),H*(mid+(far?-.23:.20)+d*.36+delta),W*center,H*(mid+d*.11));
-   bg.bezierCurveTo(W*(center+.18),H*(mid+(far ? .12:-.15)-d*.26),W*.9,H*(top+(far ? .22:-.22)+d*.24),W*1.13,H*top);
-   bg.lineWidth=j%8===0 ? .96 : .56;
-   bg.stroke();
-  }
- }
- sweep(true);sweep(false);
- if(portrait)return;
- // Small glints on the outer arcs leave the center clear for the interactive models.
- for(let j=0;j<32;j++){
-  const p=(j*.618+t*.027)%1;
-  const a=p*Math.PI*2;
-  const x=W*(center+.39*Math.cos(a)),y=H*(.5+.39*Math.sin(a));
-  const size=.6+.7*(1+Math.sin(j*11+t*1.6));
-  bg.fillStyle='rgba(78,96,225,'+(.17*size)+')';
-  bg.beginPath();bg.arc(x,y,size,0,Math.PI*2);bg.fill();
- }
-}
-if(!stage){
- let last=0;
- function drift(now){
-  if(now-last>55&&!motion.matches&&!document.hidden&&scrollY<innerHeight){
-   last=now;t+=.055;drawField();
-  }
-  requestAnimationFrame(drift)
- }
- requestAnimationFrame(drift);
- new ResizeObserver(fitField).observe(root);fitField()}
-
-function pause(){paused=true}
-function hold(){hovering=true}
-function release(){hovering=false}
-function label(x,y,a,b){return '<div class="label" style="left:'+x+'%;top:'+y+'%"><strong>'+a+'</strong><small>'+b+'</small></div>'}
-function resourceOverview(){
- const resources=Object.entries(communityCatalog).map(([key,{name,by,items}])=>{
-  const [title,detail,use]=items[scene];
-  return [name,by,key,title,'内容',detail,'复用',use];
- });
- resources.push(['开源资源库','','projects',scenarios[scene][0]+'资源组合','关联资源',[
-  '支架模型、材料参数、网格组件和收敛算例。',
-  '监测框架、温振样本、采集组件和校核算例。',
-  '排程算法、订单样本、甘特图组件和维护算例。'
- ][scene],'复用前','核对来源、许可与版本，再按需求组合。']);
- return resources.map(([name,by,key,title,first,content,second,use],j)=>{
-  const center=j===4;
-  const icon=center?'<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#6471e8" d="M2 20l18 9 18-9v6l-18 9-18-9Z"/><path fill="#9bafff" d="M2 13l18 9 18-9v6l-18 9-18-9Z"/><path fill="#5360dc" d="M2 12l18-9 18 9-18 9Z"/></svg>':resourceIcon(j).replaceAll('ice'+j,'example-ice'+j);
-  const trigger=center?'':resourceIcon(j)+'<strong>'+name+'</strong>';
-  return `<div class="resource-spot" data-spot="${j}">
-   <button class="resource-trigger ${center?'hub-trigger':'tile'}" aria-label="${name}，浏览资源" aria-expanded="false" aria-controls="sample-${j}">${trigger}</button>
-   <div class="resource-sample" id="sample-${j}" inert>
-    <div class="sample-heading">${icon}<div><small>${name} · 示例</small><strong>${title}</strong></div></div>
-    <div class="sample-line"><b>${first}</b><span>${content}</span></div>
-    <div class="sample-line"><b>${second}</b><span>${use}</span></div>
-    <button class="sample-directory" data-library="${key}">${center?"浏览开源资源库":"浏览"+name}</button>
-    <button class="sample-close" aria-label="关闭示例">×</button>
-   </div>
-  </div>`;
- }).join('');
-}
-function bindResources(layer){
- const spots=[...layer.querySelectorAll('.resource-spot')];
- let open=-1,returning=false;
- function select(index){
-  if(index===open)return;
-  open=index;focus=index===4?-1:index;
-  if(index>=0){
-   const spot=spots[index],sheet=spot.lastElementChild;
-   const target=spot.querySelector('.resource-art')||canvas;
-   const a=target.getBoundingClientRect(),b=sheet.getBoundingClientRect();
-   sheet.style.setProperty('--origin-x',100*(a.left+a.width/2-b.left)/b.width+'%');
-   sheet.style.setProperty('--origin-y',100*(a.top+a.height*(index===4 ? .455 : .5)-b.top)/b.height+'%');
-  }
-  spots.forEach((spot,j)=>{
-   const active=index===j;
-   spot.classList.toggle('expanded',active);
-   spot.firstElementChild.setAttribute('aria-expanded',String(active));
-   spot.lastElementChild.inert=!active;
-  });
-  draw();
- }
- spots.forEach((spot,j)=>{
-  const trigger=spot.firstElementChild;
-  trigger.onpointerenter=e=>{if(e.pointerType==='mouse'&&!returning)select(j)};
-  trigger.onfocus=()=>{if(!returning&&trigger.matches(':focus-visible'))select(j)};
-  if(j===4){
-   trigger.onpointerenter=()=>{held=true;select(-1)};
-   trigger.onpointerleave=()=>{held=false};
-   trigger.onfocus=null;
-   trigger.ariaLabel='进入泵组温振监测';
-   trigger.removeAttribute('aria-controls');trigger.removeAttribute('aria-expanded');
-   trigger.onclick=()=>art.querySelector('[data-demo]').click();
-   return;
-  }
-  trigger.onclick=()=>spot.querySelector('.sample-directory').click();
-  spot.onpointerleave=e=>{if(open===j&&e.pointerType==='mouse'&&!spot.contains(document.activeElement))select(-1)};
-  spot.onfocusout=e=>{if(open===j&&!spot.contains(e.relatedTarget)&&!document.querySelector('dialog[open]'))select(-1)};
-  function close(){
-   returning=true;trigger.focus({preventScroll:true});requestAnimationFrame(()=>{returning=false});
-   select(-1);
-  }
-  spot.lastElementChild.onclick=e=>{
-   if(!e.target.closest('button'))spot.querySelector('.sample-directory').click();
-  };
-  spot.querySelector('.sample-close').onclick=()=>{close();trigger.blur()};
-  spot.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}};
- });
- layer.dismiss=()=>select(-1);
-}
+let scene=0,angle=0,target=0,w,h,small,frame,prev=0,loadCase=0;
 function show(i){
- clearTimeout(hoverTimer);const swap=stage===i&&i===1;origin=pose;sp.dataset.scene=i;if(!swap)start=t;focus=-1;target=0;
-
- const d=scenarios[scene],layer=document.createElement('div');layer.className='layer';if(swap)layer.style.animation='none';
- let html='';
- if(!i){
-  html=resourceOverview();
- }else{
-  html='';
-  if(i===1){
-   html+=label(small?18:9,small?19:43,'开源资源库','')+label(small?68:27,small?19:43,'AI 匹配示例','')+
-    '<div class="matches"><small>匹配资源</small>'+links[scene].map((item,j)=>'<button><i>0'+(j+1)+'</i>'+item+'</button>').join('')+'</div>';
-  }else{
-   html=contributionMarkup(d[0]);
-  }
- }
- layer.innerHTML=html;sp.lastChild.replaceWith(layer);
- if(!i)bindResources(layer);
+ sp.dataset.scene=i;
  if(i===1)reveal(i);
- if(i===1){
-  layer.querySelectorAll('.matches button').forEach((b,j)=>{
-   const highlight=()=>{
-    focus=j;box.dataset.link=j;
-    if(scene===1){
-     const view=['overview','validation','devices'][j];
-     const navButton=app.querySelector('.sw-nav [data-sw-view="'+view+'"]');
-     if(navButton.getAttribute('aria-pressed')!=='true')navButton.click();
-    }
-    if(scene===2){
-     if(!j)root.querySelector('[data-csv]').click();
-     if(j===2)box.querySelector('.choices button[aria-pressed=false]').click();
-     if(j===1){
-      const slots=Array.from({length:10},(_,k)=>k+8).filter(hour=>planResult(plans[modes[2]],hour).conflict==='无冲突');
-      sp.dispatchEvent(new CustomEvent('available-hours',{detail:slots}));
-     }
-    }
-    if(scene===0&&modes[0]!==[2,0,1][j]){modes[0]=[2,0,1][j];work()}
-    draw();
-   };
-   b.onclick=highlight;
-   b.onpointerleave=b.onblur=()=>{focus=-1;delete box.dataset.link;box.querySelector('.linked')?.classList.remove('linked');draw()};
-  });
- }
- if(box)delete box.dataset.link;
-
- if(i===2)bindContributions(layer);
  draw();
 }
+sp.addEventListener('inspect-case',()=>{
+ if(scene===1)app.querySelector('.sw-nav [data-sw-view="validation"]').click();
+ if(scene===2){
+  const slots=Array.from({length:10},(_,k)=>k+8).filter(hour=>planResult(plans[modes[2]],hour).conflict==='无冲突');
+  sp.dispatchEvent(new CustomEvent('available-hours',{detail:slots}));
+ }
+});
 function work(){
  if(stage===1){
-  sp.caseData={maintenance,plans,outcomes:plans.map(plan=>planResult(plan)),fixture};
+  const fixture=[[72,.24],[96,.36]].map(row=>row.map(v=>+(v*force).toFixed(3)));
+  sp.caseData={maintenance,plans,outcomes:plans.map(plan=>planResult(plan)),fixture,force};
  }
 
  if(scene===1){box.replaceChildren(app);app.hidden=false;return}
@@ -5859,9 +5665,9 @@ function work(){
   const shape='M110 28L155 11L267 53Q295 63 290 94L284 120L232 146L102 99Z M136 56a13 10 0 1 0 26 0a13 10 0 1 0 -26 0 M223 97a19 14 0 1 0 38 0a19 14 0 1 0 -38 0';
   svg+='<path d="'+shape+'" fill="#204680" transform="translate(0 8)"/><path d="'+shape+'" fill-rule="evenodd" fill="'+(mode===2?'#c4daf5':'url(#stress)')+'"/><path d="'+shape+'" fill-rule="evenodd" fill="url(#mesh)" opacity="'+(mode===2?1:.38)+'"/><path stroke="#49517e" stroke-width="2" fill="none" d="M250 10V46m-6-7 6 7 6-7"/><text x="12" y="24">支架模型</text><text x="12" y="44">'+names[mode]+'视图</text>';
   if(loadCase)svg=svg.replace('<linearGradient ','<linearGradient gradientTransform="rotate(90 .5 .5)" ').replace('M250 10V46m-6-7 6 7 6-7','M325 76H283m7-6-7 6 7 6');
-  svg+='<g font-size="10"><path stroke="#a5b6de" fill="none" d="M17 51v78m0-67h8m-8 21h8m-8 21h8m-8 21h8"/><text x="28" y="65">铝合金</text><text x="28" y="86">固定孔壁</text><text x="28" y="107">'+(loadCase?'侧向':'竖向')+' 1 kN</text><text x="28" y="128">三角网格</text></g><g stroke="#18a5a7" fill="none" stroke-width="2"><ellipse cx="149" cy="56" rx="16" ry="13"/><path d="M135 50l-6-4m5 11h-8m10 6-7 5"/></g>';
+  svg+='<g font-size="10"><path stroke="#a5b6de" fill="none" d="M17 51v78m0-67h8m-8 21h8m-8 21h8m-8 21h8"/><text x="28" y="65">铝合金</text><text x="28" y="86">固定孔壁</text><text x="28" y="107">'+(loadCase?'侧向':'竖向')+' '+force+' kN</text><text x="28" y="128">三角网格</text></g><g stroke="#18a5a7" fill="none" stroke-width="2"><ellipse cx="149" cy="56" rx="16" ry="13"/><path d="M135 50l-6-4m5 11h-8m10 6-7 5"/></g>';
   if(mode!==2){
-   const peak=fixture[loadCase][mode];
+   const peak=sp.caseData.fixture[loadCase][mode];
    svg+='<text x="338" y="20">'+(mode?'位移 mm':'应力 MPa')+'</text>';
    colors.forEach((col,j)=>svg+='<rect x="342" y="'+(32+j*18)+'" width="10" height="18" fill="'+col+'"/><text x="357" y="'+(45+j*18)+'">'+(peak*j/(colors.length-1)).toFixed(mode?2:0)+'</text>');
   }
@@ -5882,140 +5688,18 @@ function work(){
  box.querySelector('svg').innerHTML='<g font-size="11" fill="#40587d">'+svg+'</g>';
 }
 
-// Orthographic projection. A single silhouette per edge prevents subpixel cracks.
+
 function ramp(x,y,u,v,stops){
  const g=c.createLinearGradient(x,y,u,v);
- stops.forEach((s,i)=>Array.isArray(s)?g.addColorStop(Math.min(1,Math.max(0,s[0])),s[1]):g.addColorStop(i/(stops.length-1),s));
+ stops.forEach((s,i)=>g.addColorStop(i/(stops.length-1),s));
  return g;
 }
-function model(X,Y,size,ai,phase){
- c.save();c.translate(X,Y);c.scale(size,size);
- const a=.72+.08*Math.sin(t*.56+phase)+angle*.58,co=Math.cos(a),si=Math.sin(a);
- const rise=motion.matches?0:Math.max(0,1-(t-start)/.9)**3;
- const project=(x,y,z)=>[co*x-si*y,.455*(si*x+co*y)-z];
- const xy=(z)=>c.transform(co,.455*si,-si,.455*co,0,-z);
- function shade(scale,y,strength){
-  c.save();c.translate(4,y);c.scale(scale,.4*scale);
-  const g=c.createRadialGradient(0,0,5,0,0,137);
-  g.addColorStop(0,'#182357');g.addColorStop(.48,'#1a2b723d');g.addColorStop(1,'#3545d000');
-  c.globalAlpha*=strength;c.fillStyle=g;c.fillRect(-138,-138,276,276);c.restore();
- }
- function polygon(points,fill,stroke,width=1){
-  c.beginPath();for(const p of points)c.lineTo(...p);c.closePath();
-  if(fill){c.fillStyle=fill;c.fill()}
-  if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
- }
- const silver=['#6578ac','#c9d6f1','#f3f8ff','#bccbe5','#7e90b9','#f8fcff','#97aada','#8398cb','#cad7f6','#7285ac'];
- const blue=['#141c80','#395adb','#7c9bff','#3046d9','#1b248c','#6d93ff','#142584','#253bc6','#1a247e','#728dfb'];
- const glass=['#b1cbff','#eefaff','#ffffff','#dbe8ff','#899fee','#faffff','#bacfff','#e4eeff','#89a6f8','#d8ebff'];
- function plate(r,z,depth,skin,face,corner=13){
-  const edge=[];
-  for(let i=0;i<4;i++)for(let j=0;j<=8;j++){
-   const f=(i+j/8)*Math.PI/2;
-   edge.push(project((i===0||i===3?1:-1)*(r-corner)+corner*Math.cos(f),(i<2?1:-1)*(r-corner)+corner*Math.sin(f),z));
-  }
-  const xs=edge.map(p=>p[0]),left=Math.min(...xs),right=Math.max(...xs);
-  const front=[];for(let j=xs.indexOf(right);;j=(j+1)%edge.length){
-   front.push(edge[j]);if(xs[j]===left)break;
-  }
-  const ridge=(co-si)*(r-corner);
-  const sheen=skin.map((color,i)=>[i<5?(i/5)*(ridge-left)/(right-left):((ridge-left)+(i-5)/4*(right-ridge))/(right-left),color]);
-  polygon([...front,...front.map(([x,y])=>[x,y+depth]).reverse()],ramp(left,0,right,0,sheen));
-  polygon(edge,ramp(-r,-r*.52-z,r,r*.44-z,face),'#ffffffde',1.25);
-  c.beginPath();front.forEach(([x,y])=>c.lineTo(x,y+depth-.45));c.strokeStyle='#172b681f';c.lineWidth=.9;c.stroke();
- }
- const white=['#fcfeff','#e1ebff','#ffffff','#d7e2f7'];
- const cobalt=['#76a2ff','#3d55ff','#2821bf','#5573ff'];
- const drift=Math.sin(t*1.4)*2;
- shade(stage===2?1.02:1.18,68,.43);shade(.85,60,.68);
- if(!ai){
-  for(let j=0;j<3;j++){
-   const z=-29+j*(32+rise*9)+drift+Math.sin(t*1.8-j)*1.2;
-   plate(69,z-14,7,silver,white);
-   plate(68,z-3,13,blue,cobalt);
-   for(let i=0;i<14;i++){
-    const x=-46+i*6.5;
-    const [px,py]=project(x,68,z-10);
-    c.fillStyle=i>10?'#a3fbff':i===Math.floor(t*6)%11?'#ffffff':'#95c6ff';
-    c.beginPath();c.arc(px,py,1.34,0,7);c.fill();
-    c.strokeStyle='#0a1556';c.lineWidth=2.2;c.beginPath();
-    c.moveTo(...project(68,x,z-6));c.lineTo(...project(68,x,z-14));c.stroke();
-   }
-   plate(73,z+4,9,glass,white);
-   if(j===2){
-    plate(65,z+5,1,silver,['#b2c8f1','#f9fbff','#d7e7ff','#ffffff'],10);
-    c.save();xy(z+5);
-    c.lineWidth=.8;c.strokeStyle='#6882c66b';
-    c.beginPath();c.roundRect(-59,-59,118,118,9);c.stroke();
-    for(const x of [-51,51])for(const y of [-51,51]){
-     c.fillStyle='#94a9d5';c.beginPath();c.arc(x,y,1.35,0,7);c.fill();
-    }
-    c.restore();
-    // The two open corners echo the community mark in the masthead.
-    for(let d=0;d<=5;d++){
-     c.save();xy(z+7+d);
-     for(const sign of [-1,1]){
-      c.save();c.scale(sign,sign);
-      c.fillStyle=d<5?(sign===1?'#11268c':'#0a1749'):sign===1?'#294dff':'#172853';
-      c.beginPath();c.moveTo(-35,19);c.lineTo(-35,-35);c.lineTo(19,-35);c.lineTo(19,-24);c.lineTo(-24,-24);c.lineTo(-24,19);c.closePath();c.fill();
-      if(d===5){c.strokeStyle='#ffffffbf';c.stroke()}
-      c.restore();
-     }
-     c.restore();
-    }
-   }
-  }
- }else{
-  plate(78,-27,13,silver,white);plate(74,-12+rise*8,11,blue,cobalt);
-  plate(72,1+rise*19,10,glass,white);
-  const z=31+drift+rise*45;
-  for(let i=-5;i<=5;i++)for(const s of [-1,1])for(const axis of [0,1]){
-   const p=[s*51,i*8],b=[s*67,i*8];if(axis){p.reverse();b.reverse()}
-   c.beginPath();c.moveTo(...project(...p,z-12));c.lineTo(...project(...b,5+rise*19));c.strokeStyle='#6471ab';c.lineWidth=2.2;c.stroke();
-  }
-  plate(53,z,17,blue,cobalt,9);
-  c.save();xy(z+1);c.strokeStyle='#bbd6ff9e';c.beginPath();c.roundRect(-46,-46,92,92,6);c.stroke();
-  c.fillStyle='#fff';c.font='bold 55px Arial';c.textAlign='center';c.fillText('AI',0,18);c.restore();
- }
- c.restore();
-}
-// A family of offset cubic curves forms a translucent twisting ribbon.
-function ribbon(x,y,u,v,id){
- c.save();
- const active=focus===id&&id>=0,wide=!stage&&!small;
- const dx=u-x,dy=v-y,len=Math.hypot(dx,dy)||1;
- const nx=-dy/len,ny=dx/len;
- const wind=Math.sin(t*1.28+id*1.5);
- const span=wide?32:!stage?18:stage===1?12:active?14:9;
- const strands=wide?19:9;
- const bend=small&&!stage ? .76 : .46,exit=1-bend*.85;
- c.globalAlpha*=focus>=0&&id>=0&&!active ? .24 : 1;
- const ice=wide&&innerWidth>=1100;
- const g=ice?ramp(x,y,u,v,['#7fc4ff00','#79a9ff98','#8cc1ffd9','#7894ffc4','#74a8ff00']):ramp(x,y,u,v,['#376cff00','#6576fa80','#7350efb8','#386bff99','#7053ff00']);
- for(let j=0;j<strands;j++){
-  const m=j/(strands-1)-.5,off=m*span;
-  c.beginPath();c.moveTo(x+nx*off*.25,y+ny*off*.25);
-  c.bezierCurveTo(x+dx*bend+nx*off*.8,y+ny*off*2.1,x+dx*exit-nx*off,v-ny*off*(1.35+wind),u+nx*off*.5,v+ny*off*.5);
-  c.strokeStyle=g;c.lineWidth=j===0||j===strands-1?1.1:.54;c.stroke();
- }
- const f=motion.matches ? .52 : (t*.32+id*.19+1)%1,gap=1-f;
- const p=3*gap*gap*f,q=3*gap*f*f;
- c.translate(x+dx*(bend*p+exit*q+f*f*f),y+dy*(q+f*f*f));
- c.globalAlpha*=Math.sin(f*Math.PI);
- c.rotate(Math.atan2(6*dy*f*gap,3*dx*(bend*gap*gap+2*(exit-bend)*gap*f+(1-exit)*f*f)));
- if(!motion.matches){
-  c.fillStyle=ramp(-26,0,1,0,['#4258ff00',ice?'#effaff':'#3854ee']);c.fillRect(-26,-.85,26,1.7);
- }
- c.beginPath();c.moveTo(-4,-3);c.lineTo(1,0);c.lineTo(-4,3);
- c.strokeStyle=ice?'#e1f5ff':'#384cec';c.lineWidth=1.8;c.stroke();c.restore();
-}
-
 // Axial projection of a curved-vane impeller. Rotation is illustrative, not real-time RPM.
-let spin=0,held=false,stopped=motion.matches;
+let pumpMode=0,spin=0,stopped=motion.matches;
 function impeller(){
  const dark=innerWidth>=1100;
- const scale=Math.min(w*(small?.34:.233),h*(small?.218:.39));
- c.save();c.translate(w/2,h*(small?.44:.424));c.scale(scale,scale);
+ const scale=Math.min(w*.364,h*.388);
+ c.save();c.translate(w/2,h*.442);c.scale(scale,scale);
  const tilt=.68+angle*.25,ct=Math.cos(tilt),st=Math.sin(tilt);
  const point=(a,r,z)=>[r*Math.cos(a),r*Math.sin(a)*ct-z*st];
  const face=(pts,fill,line=fill,width=.002)=>{
@@ -6062,7 +5746,7 @@ function impeller(){
    for(let k=0;k<22;k++){
     const f=k/22,g=(k+1)/22;
     face([edge(f,0,1),edge(f,1,1),edge(g,1,1),edge(g,0,1)],'#daeeff');
-    if(wire){
+    if(pumpMode===1){
      c.beginPath();c.moveTo(...edge(f,0,1));c.lineTo(...edge(g,0,0));c.lineTo(...edge(f,0,0));c.closePath();c.strokeStyle='#7cf2ff';c.lineWidth=.004;c.stroke();
     }
    }
@@ -6073,84 +5757,69 @@ function impeller(){
  arc(.3,.14,steel,'#bedfff');arc(.267,.32,steel,'#6b96c8');arc(.245,.4,'#e5f2ff','#f8ffff');
  arc(.19,.405,steel,'#81acd5');arc(.12,.405,'#10213d','#6689b1');
  blades.filter(b=>b.depth>=0).forEach(b=>b.draw());
+
+ if(pumpMode===0){
+  // Exploded hub retainer, with three through holes.
+  c.save();c.translate(0,-.15);
+  arc(.225,.49,steel,'#90b8da');arc(.225,.56,grad('#9abbde','#f7fdff','#bcd6f6'),'#fff');
+  arc(.115,.56,'#213857','#91bee9');
+  for(let n=0;n<3;n++){
+   const [x,y]=point(spin+n*Math.PI*2/3,.17,.56);
+   c.beginPath();c.ellipse(x,y,.022,.022*ct,0,0,7);c.fillStyle='#42688c';c.fill()
+  }
+  c.restore();
+ }
+ if(pumpMode===1){
+  for(let n=0;n<22;n++){
+   const flow=f=>point(spin+(n+.5)*Math.PI/11+.94*f-.27*f*f,.22+.94*f,.39-.34*f);
+   const head=(spin*2.6+n*.327)%1;
+   for(let j=1;j<=12;j++){
+    const f=head-j*.014;if(f<0)break;
+    c.beginPath();c.moveTo(...flow(f));c.lineTo(...flow(f+.015));
+    c.strokeStyle='hsla('+(190-155*f)+' 95% 67% / '+(1-j/13)+')';c.lineWidth=.011;c.stroke()
+   }
+  }
+ }
+ if(pumpMode===2){
+  c.beginPath();c.ellipse(0,-.4*st,.32,.32*ct,0,0,7);c.strokeStyle='#5df2ca';c.lineWidth=.013;c.stroke();
+  c.beginPath();c.moveTo(.30,-.4*st);c.lineTo(.82,-.72);c.lineTo(1.15,-.72);c.strokeStyle=dark?'#90e6ff':'#266598';c.lineWidth=.006;c.stroke();
+ }
  c.restore();
 }
-let wire=false;
-if(stage===0){
+if(!stage){
  const tools=document.createElement('div');
  tools.className='rotor-tools';
- tools.innerHTML='<button aria-pressed="false">线框</button><button class="spin-toggle"></button><button data-demo="1">泵组监测 <span>→</span></button>';
- art.append(tools);
- const toggle=tools.querySelector('.spin-toggle');
+ tools.innerHTML='<button>装配</button><button>流动</button><button>监测</button><button class="spin-toggle"></button><button class="pump-action"></button>';
+ const caption=document.createElement('div');
+ caption.className='pump-label';
+ const note=document.createElement('div');
+ note.className='pump-note';
+ art.append(tools,caption,note);
+ const toggle=tools.children[3],action=tools.lastChild;
  const paintToggle=()=>toggle.textContent=stopped?'旋转':'暂停';
- paintToggle();
- toggle.onclick=()=>{stopped=!stopped;paintToggle();if(stopped||motion.matches){spin+=.16;draw()}};
+ toggle.onclick=()=>{stopped=!stopped;paintToggle()};
  motion.addEventListener('change',()=>{stopped=motion.matches;paintToggle()});
- tools.firstChild.onclick=()=>{wire=!wire;tools.firstChild.setAttribute('aria-pressed',String(wire));draw()};
-
+ paintToggle();
+ const modes=[...tools.children].slice(0,3);
+ function setMode(i){
+  pumpMode=i;
+  modes.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  caption.textContent=['P-101   /   叶轮装配','P-101   /   流线示意','P-101   /   监测样本'][i];
+  const [,temp,vib,speed]=app.sampleRows[0];
+  note.textContent=['11 片叶片','入口 → 外缘',temp+' °C · '+vib+' mm/s'][i];
+  action.textContent=['下载模型 ↓','流体工具 →','工作台 →'][i];
+  if(i===2)action.dataset.demo='1';else delete action.dataset.demo;
+  action.onclick=i===2?null:()=>root.dispatchEvent(new CustomEvent('pump-action',{detail:i}));
+  if(w)draw()
+ }
+ modes.forEach((b,j)=>b.onclick=()=>setMode(j));
+ setMode(0);
 }
 
 function draw(){
- if(!w||!h)return;
+ if(stage||!w||!h)return;
  c.clearRect(0,0,w,h);
- // Let the hub clear the labels before revealing their connecting paths.
- const portraitScale=small?Math.min(1.56,h/550,w/335):1;
- const p=motion.matches||!origin?1:Math.min(1,(t-start)/.64);
- c.save();
- c.globalAlpha=Math.min(1,Math.max(0,(p-.22)*1.8));
-
- if(!stage){
-  impeller();c.restore();return;
- }else if(stage===1){
-  const y=h*(small?.11:.245);
-  const picked=focus>=0?focus:(paused||hovering||motion.matches?-1:Math.floor((t-start)/2)%3);
-  if(sp.dataset.pick!==String(picked)){
-   sp.dataset.pick=picked;
-   deck.dataset.pick=picked;
-  }
-  ribbon(w*(small?.18:.09),y,w*(small?.68:.27),y,focus);
-  ribbon(w*(small?.68:.27),y,w*(small?.92:.5),h*(small?.57:.46),focus);
- }else{
-  if(small){
-   for(let j=0;j<4;j++){
-    const x=w*(j%2?.74:.26),y=h*(j<2?.26:.375);
-    ribbon(w*.2,h*.135,x,y,j);
-   }
-   const example=sp.querySelector('.example');
-   const y=example.offsetTop+example.offsetHeight/2;
-   if(focus<2){
-    ribbon(w*(focus ? .74 : .26),h*.26,w*.5,h*.318,focus);
-    ribbon(w*.5,h*.318,w*.5,y,focus);
-   }else ribbon(w*(focus%2?.74:.26),h*.375,w*.5,y,focus);
-   ribbon(w*.48,y,w*.26,h*.75,-1);
-   ribbon(w*.26,h*.75,w*.74,h*.75,-1);
-  }else{
-   for(let j=0;j<4;j++){
-    const y=h*(.173+.17*j);
-    ribbon(w*.22,h*.43,w*.39,y,j);
-    ribbon(w*.55,y,w*.685,h*.43,j);
-   }
-   ribbon(w*.685,h*.43,w*.86,h*.43,-1);
-  }
- }
- c.restore();
- const k=Math.min(1.09,w/800);
- const destinations=[
-  [.5,small?.455:.435,small?Math.min(.77*portraitScale,w/490):Math.min(1.38,w/610),.67,.46,0],
-  small?[.18,.11,.32*portraitScale,.68,.11,.39*portraitScale]:[.09,.245,.55*k,.27,.245,.73*k],
-  small?[.74,.742,.48*portraitScale,.85,.42,0]:[.86,.425,.83*k,.84,.42,0]
- ][stage];
- const f=1-(1-p)**3;
- pose=destinations.map((v,j)=>p===1?v:origin[j]+(v-origin[j])*f);
- for(const j of [0,3]){
-  if(pose[j+2]<=.01)continue;
-  c.save();
-  const travel=Math.sin(Math.PI*f);
-  const fly=origin&&Math.abs(origin[0]-destinations[0])>.54;
-  c.globalAlpha=fly?1-.93*travel:1;
-  model(w*pose[j],h*pose[j+1]-travel*18,pose[j+2]*(1-.22*travel),j===3,j);
-  c.restore();
- }
+ impeller();
 }
 function resize(){
  if(!sp.clientWidth||!sp.clientHeight)return; w=sp.clientWidth;h=sp.clientHeight;
@@ -6161,44 +5830,18 @@ function resize(){
  if(narrow!==small){small=narrow;show(stage)}else draw();
 }
 function tick(now){
- if(visible&&(!motion.matches||(!stage&&!stopped))&&!document.hidden&&now-prev>=32){
-  if(stage===0&&!held&&!stopped)spin+=Math.min(.1,(now-prev)/1000)*.22; t+=Math.min(.1,(now-prev)/1000);prev=now;angle+=(target-angle)*.09;draw();
+ if(visible&&!stopped&&!document.hidden&&now-prev>=32){
+  spin+=Math.min(.1,(now-prev)/1000)*.22;prev=now;angle+=(target-angle)*.09;draw();
  }
  frame=requestAnimationFrame(tick);
 }
 sp.addEventListener('pointermove',e=>{const b=sp.getBoundingClientRect();target=((e.clientX-b.left)/b.width-.5)*.85});
-sp.onpointerenter=hold;
-sp.onpointerleave=()=>{target=0;release()};
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!document.querySelector('dialog[open]'))sp.lastChild.dismiss?.();
-});
-document.addEventListener('pointerdown',e=>{
- if(!e.target.closest('.resource-spot'))sp.lastChild.dismiss?.();
-});
-sp.addEventListener('click',e=>{if(e.isTrusted||!e.target.closest('.sw-nav'))pause()},true);
-sp.addEventListener('focusin',pause);
+sp.onpointerleave=()=>{target=0};
 let visible=false;
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){draw();if(!motion.matches&&!sections[stage].dataset.seen){sections[stage].dataset.seen=1;sections[stage].animate([{opacity:.85,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:300,easing:"ease-out"})}}}).observe(sp);
-if(stage===0)sections[0].addEventListener('resource-scope',({detail})=>{
- held=false;
- if(scene!==detail){scene=detail;show(0)}
-});
-if(stage===2){
- const miniature=document.createElement('div');miniature.className='deck';miniature.inert=true;sp.insertBefore(miniature,sp.lastChild);
- const source=views[1].querySelector('.deck');
- function mirror(){
-  const panel=source.querySelector('[data-depth="0"].app');
-  if(!panel)return;
-  const copy=panel.cloneNode(true);
-  copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-  miniature.replaceChildren(copy);
- }
- refreshPractice=()=>{scene=current;show(2);mirror()};
- new MutationObserver(()=>{mirror();show(2)}).observe(source,{childList:true,subtree:true});
- mirror();
-}
+if(stage===2)return;
 new ResizeObserver(resize).observe(sp);
-resize();frame=requestAnimationFrame(tick);
+resize();if(!stage)frame=requestAnimationFrame(tick);
 }
 const observer=new IntersectionObserver(([entry])=>{rail.hidden=!entry.isIntersecting});
 const featureGroup=document.createElement('div');
@@ -6323,7 +5966,18 @@ function match(parts,value){
  const text=norm(parts.join(' '));
  return value.trim().split(/\s+/).every(t=>text.includes(norm(t)));
 }
-function matchesProject(r,value){return match([r[0],r[1],groups[r[2]],r[3],r[4]],value)}
+
+function designIntent(value){
+ if(/二维|2d|dxf/i.test(value))return 6;
+ if(/三维图|画.*零件|三维建模|零件建模|画.*3d/i.test(value))return 0;
+ if(/流体|流场|流动模拟|水流/i.test(value))return 1;
+ return -1;
+}
+function matchesProject(r,value){
+ const id=entries.indexOf(r),intent=designIntent(value);
+ if(intent>=0)return id===intent;
+ if(problem(value)>=0&&!entries.some(a=>match(a,value)))return tasks[problem(value)+1][1].includes(id);
+ return match([r[0],r[1],groups[r[2]],r[3],r[4]],value)}
 function drawTools(){
  const rows=entries.filter(r=>(task!==4||saved.has(r[1]))&&matchesProject(r,filter.value));
  results.innerHTML=rows.map(r=>{
@@ -6405,7 +6059,7 @@ function paint(autoSelect=false){
  const per=phone.matches?3:6;
  const sets=[entries.filter((r,i)=>(!domain||tasks[domain][1].includes(i))&&matchesProject(r,query)),
   ...keys.slice(1).map(key=>communityCatalog[key].items.map((item,i)=>[...item,i]).filter(([name,detail,use,i])=>
-   (!domain||i===domain-1)&&match([communityCatalog[key].name,name,detail,use,...cases[i]],query)))];
+   (!domain||i===domain-1)&&(problem(query)===i||match([communityCatalog[key].name,name,detail,use,...cases[i]],query))))];
  if(autoSelect)kind=Math.max(0,sets.findIndex(rows=>rows.length));
  tab.querySelectorAll('button').forEach((b,i)=>{
   b.setAttribute('aria-pressed',kind===i);
@@ -6421,7 +6075,7 @@ function paint(autoSelect=false){
  const matches=sets[kind].filter(r=>kind||!group||r[2]===group);
  if(sorting==='name')matches.sort((a,b)=>a[0].localeCompare(b[0],'zh'));
  if(!kind&&sorting==='saved')matches.sort((a,b)=>Number(saved.has(b[1]))-Number(saved.has(a[1])));
- compareButton.hidden=!!kind;
+ compareButton.hidden=!!kind||!matches.length;
  compareButton.dataset.items=matches.map(r=>entries.indexOf(r)).join(',');
  grid.classList.toggle('examples',!!kind);
  grid.classList.toggle('full-set',!query&&!domain&&!group);
@@ -6430,12 +6084,11 @@ function paint(autoSelect=false){
  section.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.group)===group));
  grid.innerHTML=matches.slice((page-1)*per,page*per).map(row=>{
   if(kind){
-   const [title,detail,use,i]=row;
-   const refs=tasks[i+1][1].map(j=>link(url(entries[j]),entries[j][0],false)).join('');
-   return '<article class="repo-item example-card"><button class="project sample-item" data-demo="'+i+'"><div><h3>'+title+'</h3></div><small>'+cases[i][0]+'<i></i>示例资源</small><p>'+detail+'</p><p class="reuse">'+use+'</p></button><div class="references"><strong>参考项目</strong>'+refs+'</div><div class="repo-actions"><button data-preview="'+kind+'.'+i+'">预览</button><button data-demo="'+i+'">查看'+cases[i][1]+'</button></div></article>';
+   const [title,detail,,i]=row;
+   return '<article class="repo-item example-card"><button class="project sample-item" data-demo="'+i+'"><div><h3>'+title+'</h3></div><small>'+cases[i][0]+'<i></i>示例资源</small><p>'+detail+'</p></button><div class="repo-actions"><button data-preview="'+kind+'.'+i+'">预览</button><button data-demo="'+i+'">查看'+cases[i][1]+'</button></div></article>';
   }
   const [name,repo,id,copy]=row;
-  return '<article class="repo-item"><a class="project" href="'+url(row)+'" '+outbound+'><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[id]+'"/></svg><h3>'+name+'</h3><svg class="repo-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg></div><p>'+copy+'</p><small>'+groups[id]+'<i></i>GitHub / '+repo.split('/')[0]+'</small></a><div class="repo-actions"><button data-preview="0.'+entries.indexOf(row)+'">预览</button>'+link(ext(row,0),'文档',false)+link(ext(row,1),'下载',false)+link(ext(row,2),askType(row),false)+'<button data-save="'+repo+'" aria-label="收藏 '+name+'" aria-pressed="'+saved.has(repo)+'"><svg class="repo-star" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.5 2.65 5.38 5.94.86-4.3 4.19 1.02 5.92L12 17.06l-5.31 2.79 1.02-5.92-4.3-4.19 5.94-.86Z"/></svg></button></div></article>';
+  return '<article class="repo-item"><a class="project" href="'+url(row)+'" '+outbound+'><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[id]+'"/></svg><h3>'+name+'</h3><svg class="repo-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg></div><p>'+copy+'</p></a><div class="repo-actions"><button data-preview="0.'+entries.indexOf(row)+'">查看详情</button>'+cardAction(entries.indexOf(row))+'<button data-save="'+repo+'" aria-label="收藏 '+name+'" aria-pressed="'+saved.has(repo)+'"><svg class="repo-star" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.5 2.65 5.38 5.94.86-4.3 4.19 1.02 5.92L12 17.06l-5.31 2.79 1.02-5.92-4.3-4.19 5.94-.86Z"/></svg></button></div></article>';
  }).join('')||'<div class="no-project">没有匹配的'+tabNames[kind]+' <button type="button" data-reset>查看全部资源</button></div>';
  section.querySelector('[role=status]').textContent=tabNames[kind]+'，共 '+matches.length+' 条结果';
  pages.hidden=count<2;
@@ -6452,7 +6105,7 @@ function browse(value='',targetKind=0){
 finder.querySelector('form').onsubmit=e=>{e.preventDefault();
  const value=mainQuery.value.trim();
  const scenario=problem(value);
- if(scenario>=0&&!/下载|安装|文档|教程|收藏/.test(value)&&value.length>=6&&!entries.some(r=>matchesProject(r,value))&&!Object.values(communityCatalog).some(g=>g.items.some(r=>match(r,value))))return startCase(scenario);
+ if(scenario>=0&&designIntent(value)<0&&!/下载|安装|文档|教程|收藏/.test(value)&&value.length>=6&&!entries.some(r=>match(r,value))&&!Object.values(communityCatalog).some(g=>g.items.some(r=>match(r,value))))return startCase(scenario,value);
  const intent=[/文档|教程|手册|入门指南/,/下载安装|下载|安装|版本/,/提问|反馈|报错|求助|讨论/,/贡献|共建|提交代码/,/收藏/];
  const k=intent.findIndex(re=>re.test(value));
  if(k>=0)return tools(k,value.replace(intent[k],'').replace(/^(如何|怎么|获取|查看)|的$/g,'').trim());
@@ -6605,17 +6258,10 @@ const practice=content.querySelector('#cases');
 const deckItems=[...practice.querySelectorAll('[data-demo]')];
 
 function redrawScope(){
- root.querySelector('#resources').dispatchEvent(new CustomEvent('resource-scope',{detail:Math.max(0,domain-1)}));
 
  scope.querySelectorAll('[data-scope]').forEach((b,i)=>b.setAttribute('aria-pressed',i===domain));
  deckItems.forEach(b=>b.hidden=false);
  practice.classList.toggle('focused',!!domain);
- const list=domain?tasks[domain][1]:[0,2,9];
- section.querySelector('.filters').hidden=!!domain;
- const [talk,join]=feedback.querySelectorAll('section:not(.flow-section)');
- talk.innerHTML='<div class="line-title"><h2>技术交流</h2>'+taskButton(2)+'</div>'+list.map(i=>link(ext(entries[i],2),entries[i][0]+' · '+askType(entries[i]))).join('');
- join.innerHTML='<div class="line-title"><h2>社区共建</h2>'+taskButton(3)+'</div><button data-report>整理问题与复现步骤</button><button data-task="5">新手参与指南</button>';
- join.querySelector('[data-report]').onclick=()=>review(tasks[domain][0]+' · 问题反馈');
  if(domain)root.querySelectorAll('#build .needs button')[domain-1].click()
 }
 function chooseDomain(i){
@@ -6694,7 +6340,7 @@ controls.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
 });
 scope.querySelectorAll('[data-go]').forEach(b=>b.remove());
 hero.querySelector('p').textContent='从工程问题出发，选软件，试方案，分享结果';
-mainQuery.placeholder='搜项目，或描述工程问题';
+mainQuery.placeholder='搜索软件，或描述工程问题';
 finder.append(quick);
 function placeResourceScene(){
  if(compact.matches)section.after(resourceScene);
@@ -6714,20 +6360,42 @@ new ResizeObserver(()=>{
 }).observe(grid);
 
 // Task discovery is local and limited to the three bundled examples.
-const questions=['不同载荷下，支架变形有多大？','泵和电机的温振数据有什么差别？','怎样排产才能避开车床维护？'];
+const questions=['不同载荷下，支架变形有多大？','泵和电机的温振数据有什么差别？','车床下午两点检修，哪些订单受影响？'];
+
 function problem(value){
- const hits=[/支架|变形|载荷|受力|位移|应力|有限元/,/泵|电机|温振|振动|设备监测|轴承温度/,/排产|排程|车床维护|订单冲突|生产调度/].map(re=>re.test(value));
+ const hits=[/支架|变形|载荷|受力|承重|应力|位移|有限元|强度分析/,/泵|电机|温振|振动|震动|监测|轴承温度|温度异常|设备采集/,/排产|排程|检修|停机|车床维护|订单|交期|生产调度|调度生产/].map(re=>re.test(value));
  return hits.filter(Boolean).length===1?hits.indexOf(true):-1;
 }
-function startCase(i){
+function serviceHour(value){
+ const m=/(下午|上午|中午|晚上)?\s*(1[0-9]|[0-9]|十二|十一|十|[一二两三四五六七八九])\s*(?:点(?!半|[一二三四五六七八九十0-9])|时|[:：]00)/.exec(value);
+ if(!m||m[1]==='晚上')return null;
+ let h=Number(m[2])||'〇一二三四五六七八九十'.indexOf(m[2]);
+ if(h<0)h=({十一:11,十二:12,两:2})[m[2]];
+ if(['下午','中午'].includes(m[1])&&h<12)h+=12;
+ return h>=8&&h<=17?h:null;
+}
+function startCase(i,value=''){
  quick.hidden=true;
  deckItems[i].click();
- related.open=true;
+ const h=serviceHour(value);
+ if(i===2&&h!==null){
+  const input=sceneView.querySelector('#industry-panel-2 select');
+  input.value=h;input.dispatchEvent(new Event('change'));
+ }
+ if(i===0&&/侧向|竖向/.test(value)){
+  const input=sceneView.querySelector('#industry-panel-0 select');
+  input.selectedIndex=+value.includes('侧向');input.dispatchEvent(new Event('change'));
+ }
+ if(i===1&&/泵|电机/.test(value)){
+  const input=sceneView.querySelector('.software-workbench select');
+  input.value=value.includes('泵')?'pump':'motor';input.dispatchEvent(new Event('change'));
+ }
+ related.open=false;
  goTo('cases');
 }
 function questionButton(i){
  const b=document.createElement('button');
- b.type='button';b.textContent=questions[i];b.onclick=()=>startCase(i);return b;
+ b.type='button';b.textContent=questions[i];b.onclick=()=>startCase(i,mainQuery.value);return b;
 }
 function showQuestions(){
  quick.hidden=false;
@@ -6747,7 +6415,7 @@ const rolesByProject=['零件建模','流体与传热','OPC UA 通信','生产�
 function compareProjects(ids){
  const first=ids[0]??0;
  const similar=entries.findIndex((r,j)=>j!==first&&r[2]===entries[first][2]);
- const picks=[first,ids[1]??similar];
+ const picks=[first,ids.find(j=>j!==first&&entries[j][2]===entries[first][2])??similar];
  comparison.innerHTML='<form method="dialog"><strong>项目对比</strong><button aria-label="关闭">×</button></form><div class="pair"></div>';
  const pair=comparison.querySelector('.pair');
  picks.forEach((id,col)=>{
@@ -6764,7 +6432,7 @@ function compareProjects(ids){
    [...card.firstChild.options].forEach(o=>o.disabled=+o.value===picks[1-col]);
    const scenario=tasks.findIndex(t=>t[1].includes(i))-1;
    card.lastChild.innerHTML='<small>'+groups[r[2]]+'</small><h3>'+rolesByProject[i]+'</h3><p>'+r[3]+'</p>'+
-    link(url(r),'源码')+link(ext(r,0),'文档')+link(ext(r,1),'安装与版本')+link(ext(r,2),askType(r))+
+    specTable(i)+link(url(r),'源码')+link(ext(r,0),'文档')+link(ext(r,1),'安装与版本')+link(ext(r,2),askType(r))+
     (scenario<0?'':'<button>参考算例 · '+cases[scenario][0]+'</button>');
    if(scenario>=0)card.querySelector('button').onclick=()=>{comparison.close();startCase(scenario)};
   });
@@ -6790,7 +6458,7 @@ function snapshot(){
  if(i===0){
   active=selected;
   columns=['工况','应力峰值 MPa','位移峰值 mm'];
-  rows=fixture.map((r,j)=>[j?'侧向 1 kN':'竖向 1 kN',...r]);
+  rows=fixture.map((r,j)=>[(j?'侧向 ':'竖向 ')+sceneView.caseData.force+' kN',...r]);
   detail=panel.querySelector('.choices [aria-pressed=true]').textContent+'视图';
  }else if(i===1){
   active=selected;
@@ -6819,7 +6487,7 @@ function refreshResult(){
  const changes=i===0?'相对'+rows[other][0]+'，位移'+(active?'增加':'减少')+' '+delta.toFixed(2)+' mm':i===1?'比'+rows[other][0].split(' ')[0]+(active?' 高':' 低')+' '+delta.toFixed(1)+' °C':rows[other][3];
  resultsBar.firstChild.innerHTML='<div><small>'+description+'</small><strong>'+changes+'</strong></div>'+fields;
  const ids=tasks[i+1][1];
- showCommunity(i);
+ showCommunity(i);updateRail(i);
  const report=feedback.querySelector('[data-report]');
  report.textContent='整理'+cases[i][1]+'反馈';
  report.onclick=recordCase;
@@ -6849,11 +6517,11 @@ function caseLink(){
  const view=i===1?panel.querySelector('[data-sw-view][aria-pressed=true]').dataset.swView:
    i===0?[...panel.querySelectorAll('.choices button')].findIndex(b=>b.ariaPressed==='true'):sceneView.caseData.maintenance;
  const locationCopy=new URL(location.protocol==='file:'?'https://cisse-away.github.io/industrial-community/':location.href);
- locationCopy.hash='case='+[i,active,view].join('.');
+ locationCopy.hash='case='+[i,active,view].join('.')+(i===0?'&load='+sceneView.caseData.force:'');
  return locationCopy.href;
 }
 function restoreCase(){
- const match=/^#case=([012])\.([01])\.(\w+)$/.exec(location.hash);
+ const match=/^#case=([012])\.([01])\.(\w+)(?:&load=(0\.5|1|1\.5|2))?$/.exec(location.hash);
  if(!match)return;
  const i=+match[1],active=+match[2],view=match[3];
  deckItems[i].click();
@@ -6862,6 +6530,7 @@ function restoreCase(){
  const select=panel.querySelector('select');
  select.selectedIndex=i===2?(+view>=8&&+view<=17?+view-8:6):active;
  select.dispatchEvent(new Event('change',{bubbles:true}));
+ if(i===0)sceneView.dispatchEvent(new CustomEvent('load-step',{detail:Number(match[4]||1)}));
  if(i===0)panel.querySelectorAll('.choices button')[+view]?.click();
  if(i===1)[...panel.querySelectorAll('.sw-nav button')].find(b=>b.dataset.swView===view)?.click();
  goTo('cases');
@@ -6901,14 +6570,8 @@ const upstream=[
  ['open62541','客户端重连后订阅失效',4878,'客户端订阅与通知','https://open62541.org/doc/master/client.html',2],
  ['OR-Tools','排程模型的累计约束误判不可行',5672,'维护日历与任务避让','https://github.com/google/or-tools/blob/main/ortools/sat/docs/scheduling.md',9]
 ];
-function showCommunity(i){
- const [name,problem,id,guide,doc,j]=upstream[i];
- const repo=url(entries[j]);
- const talk=feedback.querySelector('.workspace-copy section');
- talk.innerHTML='<div class="line-title"><h2>'+name+'</h2>'+taskButton(2)+'</div>'+
-  link(repo+'/issues/'+id,'<b>问题 #'+id+'</b>'+problem)+link(doc,'<b>实践资料</b>'+guide)+link(repo+'/pulls?q=is%3Apr+is%3Amerged','<b>贡献</b>查看已合并的改动');
-}
 function discover(value){
+ if(designIntent(value)>=0)return -1;
  const i=problem(value);
  if(i>=0)return i;
  const project=entries.findIndex(r=>matchesProject(r,value));
@@ -6936,6 +6599,7 @@ function previewItem(index,type){
  const desc=project?row[3]:row[1]+row[2];
  const actions=project?[link(url(row),'源码'),link(ext(row,0),'文档'),link(ext(row,1),'安装'),link(ext(row,2),askType(row))].join(''):link(upstream[i][4],'查看上游资料');
  preview.innerHTML='<form method="dialog"><button aria-label="关闭">×</button></form><small>'+(project?groups[row[2]]+' / '+rolesByProject[index]:tabNames[type]+' · 演示资源')+'</small><h2>'+row[0]+'</h2><p>'+desc+'</p><div>'+actions+'</div>'+
+ (project?specTable(index):'')+
  (refs.length?'<h3>相关项目</h3>'+refs.map(j=>link(url(entries[j]),entries[j][0]+' · '+rolesByProject[j])).join(''):'')+
  '<footer>'+(i>=0?'<button data-try>打开'+cases[i][1]+'</button>':'')+(project?'<button data-pair>对比项目</button>':'')+'</footer>';
  const action=preview.querySelector('[data-try]');
@@ -6955,7 +6619,7 @@ function searchSuggestions(value){
  const samples=keys.slice(1).flatMap((key,k)=>communityCatalog[key].items.flatMap((r,j)=>match([tabNames[k+1],...r],value)?[[k+1,j,r[0]]]:[]));
  if(i>=0){
   const button=questionButton(i);
-  button.textContent='工程方案　'+cases[i][1]+' →';
+  button.textContent='体验方案　'+cases[i][1]+(i===2&&serviceHour(value)!==null?' · '+serviceHour(value)+':00 检修':'')+' →';
   quick.append(button);
   if(!matches.length)matches.push(...tasks[i+1][1].slice(0,2).map(j=>entries[j]));
  }
@@ -6973,6 +6637,107 @@ function updateDiscovery(){
  const target=section.querySelector('.example-hits');
  const i=query?discover(query):domain-1;
  target.innerHTML=i<0?'':'<button data-demo="'+i+'">工程方案　'+cases[i][1]+' →</button>'+link(upstream[i][4],upstream[i][3]);
+ if(i>=0&&query)target.querySelector('button').onclick=e=>{e.stopPropagation();startCase(i,query)};
+}
+
+// Project-level reference information. Check individual components at source.
+const selection=[
+ ['桌面应用','STEP · STL · FCStd','Python · C++','LGPL 2.1','LICENSE',10],
+ ['命令行求解器','网格与场文件','C++','GPL 3.0+','COPYING',4],
+ ['协议库','OPC UA 节点','C','MPL 2.0 等','LICENSE',5],
+ ['Web 应用','订单与产能表','Python · REST','社区版 MIT','COPYING',9],
+ ['桌面与命令行','SIF · Elmer 网格','Fortran','按模块查阅','LICENSE.md',0],
+ ['数据库服务','时间序列 · TsFile','SQL · Java','Apache 2.0','LICENSE',2],
+ ['桌面应用','DXF 图纸','C++ · Qt','GPL 2.0','LICENSE',0],
+ ['桌面与编译器','Modelica · FMU','Modelica','OSMC 条款','OSMC-License.txt',1],
+ ['设备通信库','PLC 点位数据','Java','Apache 2.0','LICENSE',5],
+ ['优化求解库','变量与约束','Python · C++','Apache 2.0','LICENSE',3],
+ ['几何开发库','STEP · IGES · BRep','C++','LGPL 2.1 含例外','OCCT_LGPL_EXCEPTION.txt',0],
+ ['Linux 控制系统','G 代码','HAL · Python','GPL 2.0 等','COPYING',6]
+];
+function specTable(j){
+ const [form,data,api,lic,file,other]=selection[j],repo=url(entries[j]);
+ const items=[['使用方式',form],['常用数据',data],['开发接口',api],['许可参考',link(repo+'/blob/HEAD/'+file,lic)],['运行环境',link(ext(entries[j],1),'核对安装要求')],['关联工具',link(url(entries[other]),entries[other][0])]];
+ return '<dl class="spec">'+items.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'
+}
+function cardAction(j){
+ const i=tasks.findIndex(t=>t[1].includes(j))-1;
+ return i<0?link(ext(entries[j],0),'查阅文档',false):'<button data-demo="'+i+'">体验'+cases[i][0]+'</button>';
+}
+root.addEventListener('pump-action',e=>{
+ if(e.detail===1)return previewItem(1,0);
+ // Editable solid geometry in mm. Simplified constant-height vanes.
+ download('P-101.scad',`// P-101 impeller | concept model, mm | not for fabrication
+R=80;
+vanes=11;
+bore=9.6;
+$fn=128;
+function edge(f,side)=let(r=R*(.225+.706*f),a=(.84*f-.24*f*f+side*(.15-.098*f))*180/PI) [r*cos(a),r*sin(a)];
+difference(){
+ union(){
+  cylinder(h=12,r=R);
+  cylinder(h=42,r=.24*R);
+  for(n=[0:vanes-1])
+   rotate([0,0,360*n/vanes]) translate([0,0,11])
+    linear_extrude(height=19)
+     polygon(concat([for(k=[0:22])edge(k/22,0)],[for(k=[22:-1:0])edge(k/22,1)]));
+ }
+ translate([0,0,-1]) cylinder(h=44,r=bore);
+}
+translate([0,0,56]) difference(){
+ cylinder(h=5,r=.225*R);
+ translate([0,0,-1]) cylinder(h=7,r=bore);
+ for(n=[0:2]) rotate([0,0,120*n]) translate([.17*R,0,-1]) cylinder(h=7,r=.022*R);
+}`);
+});
+const railTools=document.createElement('aside');
+railTools.className='lab-rail';
+appScene.append(railTools);
+function summarizeRail(){
+ const {i,rows,active}=snapshot(),a=rows[active],b=rows[1-active];
+ const title=railTools.querySelector('h3');
+ title.textContent=i===0?'载荷与位移':i===1?'设备温差':'检修影响';
+ const readout=railTools.querySelector('.answer');
+ if(i===0)readout.textContent=a[0]+' 下位移 '+a[2]+' mm';
+ if(i===1)readout.textContent=a[0].split(' ')[0]+' 比 '+b[0].split(' ')[0]+(a[1]>b[1]?' 高 ':' 低 ')+Math.abs(a[1]-b[1]).toFixed(1)+' °C';
+ if(i===2){
+  readout.textContent=a[3]==='无冲突'?'当前方案无冲突':a[3];
+  const alt=railTools.querySelector('.alternative');
+  alt.hidden=a[3]==='无冲突'||b[3]!=='无冲突';
+  alt.textContent='改用'+b[0]+'，避开冲突';
+  alt.onclick=()=>sceneView.querySelectorAll('#industry-panel-2 .choices button')[1-active].click()
+ }
+}
+function updateRail(i){
+ if(railTools.dataset.mode===String(i)){summarizeRail();if(!i)railTools.querySelector('select').value=sceneView.caseData.force;return}
+ railTools.dataset.mode=i;
+ const actions=['<label>示例载荷<select aria-label="载荷大小">'+[.5,1,1.5,2].map(v=>'<option value="'+v+'">'+v+' kN</option>').join('')+'</select></label><p>按 1 kN 样本线性估算，仅供教学。</p>','<p>对照同一时刻的温度、振动与转速。</p><button data-step="1">校核样本</button>','<button class="alternative"></button><button data-step="1">查找空闲时段</button>'][i];
+ railTools.innerHTML='<small>'+cases[i][0]+' · 示例</small><h3></h3><div class="answer"></div>'+actions+'<button class="case-file">保存算例文件 ↓</button>';
+ summarizeRail();
+ const load=railTools.querySelector('select');
+ if(load){load.value=sceneView.caseData.force;load.onchange=()=>sceneView.dispatchEvent(new CustomEvent('load-step',{detail:+load.value}))}
+ railTools.querySelectorAll('[data-step],.case-file').forEach(b=>b.onclick=()=>{
+  const j=Number(b.dataset.step);
+  if(j<3)return sceneView.dispatchEvent(new Event('inspect-case'));
+  const {columns,rows,active,detail}=snapshot();
+  const state={name:cases[i][1],source:'教学示例',detail,columns,rows,active,replay:caseLink()};
+  if(i===2)state.orders=sceneView.caseData.plans.map(plan=>plan.map(([r,x,l],n)=>({order:n+1,machine:['车床','铣床','加工中心'][r],startMinutes:480+Math.round(x*60/35),endMinutes:480+Math.round((x+l)*60/35)})));
+  download(state.name+'.json',JSON.stringify(state,null,2))
+ })
+}
+reviewScene.hidden=true;
+const exchangeCopy=feedback.querySelector('.workspace-copy');
+exchangeCopy.querySelectorAll('section').forEach(s=>s.remove());
+const topics=document.createElement('div');
+topics.className='topics';
+exchangeCopy.append(topics);
+function showCommunity(i){
+ if(topics.dataset.mode===String(i))return;
+ topics.dataset.mode=i;
+ const [name,problem,id,guide,doc,j]=upstream[i],repo=url(entries[j]);
+ topics.innerHTML='<section><h3>工程问题</h3>'+link(repo+'/issues/'+id,'<b>'+name+' #'+id+'</b>'+problem)+link(repo+'/issues?q=is%3Aissue+is%3Aopen','查看待处理问题')+'</section>'+
+ '<section><h3>实践成果</h3>'+link(doc,'<b>'+cases[i][0]+' · 上游资料</b>'+guide)+link(repo+'/pulls?q=is%3Apr+is%3Amerged','查看已合并的改动')+'</section>'+
+ '<section><h3>参与贡献</h3><button data-report></button>'+taskButton(3).replace("参与贡献","查看项目贡献指南")+'<button data-task="5">新手参与指南</button></section>';
 }
 
 refreshResult();
