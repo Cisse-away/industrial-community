@@ -4755,10 +4755,9 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 
 
 #assembly-refined#assembly-refined.cobalt-home{
- & .flow-rail[hidden],&.presenting :is(#community-content,#features,.machine,.quick-footer),&:not(.presenting) .middle-content>.scene-heading{display:none!important}
+ & .flow-rail[hidden],&.presenting :is(#community-content,#features,.quick-footer),&:not(.presenting) .middle-content>.scene-heading{display:none!important}
  &.viewport-fit:not(.presenting) .middle-content>main{grid-row:1/3}
  & #features,& #community-content,& .quick-footer{width:100%;min-width:0;position:relative;text-align:left;color:#131c32}
- & .machine{position:relative;width:100%;height:458px}
  & .community-block{padding:40px 0 48px;border-top:1px solid #cdd4e4}
  & .line-title,& .resource-tabs,& .quick-footer{display:flex;align-items:center;gap:16px}
  & .line-title{justify-content:space-between;margin-bottom:23px}
@@ -4825,20 +4824,6 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 }
 
 #assembly-refined#assembly-refined.cobalt-home{
- & .machine .part-view{height:365px;position:relative}
- & .machine .part-view canvas{height:100%;width:100%;cursor:grab}
- & .part-head,& .part-info,& .explain,& .process{display:flex;align-items:center;justify-content:space-between;color:#bdcce5;font:14px/1.6 'Microsoft YaHei'}
- & .machine .part-head{font-size:16px;color:#e5edff}
- & .part-head{position:absolute;top:10px;left:0;right:0;pointer-events:none}
- & .part-info{position:absolute;bottom:10px;left:0;pointer-events:none;font-size:13px}
- & .part-info b{font:500 23px Arial;color:white}
- & .machine :is(.process,.part-head,.explain) button{cursor:pointer;border:0;color:#a1d6ff;font:14px/2 'Microsoft YaHei';background:none;padding:0;pointer-events:auto}
- & .machine .process{border-top:1px solid #ffffff30}
- & .machine .process button{width:33.33%;border-top:2px solid transparent;padding:13px 0;color:#a5b3cb;text-align:left;font-size:16px}
- & .process i{font:13px Consolas;margin-right:12px;color:#8ec4ff}
- & .machine .process button[aria-pressed=true]{border-color:#69c8ff;color:white}
- & .machine button:hover{text-decoration:underline}
- & .machine .explain button{border:1px solid #5886aa;border-radius:30px;padding:4px 18px}
  & .project-finder{position:relative;z-index:8}
  & .quick-find:not([hidden]){display:grid;position:absolute;top:58px;left:0;right:0;z-index:10;background:#fff;border:1px solid #d7dfeb;border-radius:12px;box-shadow:0 12px 40px #0003;overflow:hidden}
  & .quick-find div{display:flex;gap:14px;padding:0 16px}
@@ -4850,9 +4835,9 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  & .task-scope{display:flex;align-items:center;gap:6px;min-height:76px;border-bottom:1px solid #d7dfea;width:100%;font-size:14px;color:#445472}
  & .task-scope span{margin-right:20px}
  & .task-scope [data-go=library]{margin-left:auto}
- & .task-scope button,& .plate-tools button,& .focus-actions button{border:none;background:none;padding:9px 15px;cursor:pointer;color:#364c6e;border-radius:24px;font:14px/1.4 'Microsoft YaHei'}
+ & .task-scope button,& .focus-actions button{border:none;background:none;padding:9px 15px;cursor:pointer;color:#364c6e;border-radius:24px;font:14px/1.4 'Microsoft YaHei'}
  & .task-scope button[aria-pressed=true],& .task-scope button:hover{background:#101d33;color:white}
- &.presenting .task-scope,& [hidden].plate-tools,& #cases [hidden],& .focus-actions:empty{display:none!important}
+ &.presenting .task-scope,& #cases [hidden],& .focus-actions:empty{display:none!important}
  & #projects,& .community-block{padding:36px 0 44px}
  & #project-title,& .line-title h2{color:#111d32;font-size:clamp(22px,2vw,34px);letter-spacing:-.03em}
  & #projects .repo-item,& #cases .case-grid button,& .library-rows,& #exchange .workspace-copy section{border:1px solid #dde3eb;border-radius:12px;background:white;overflow:hidden}
@@ -4861,11 +4846,11 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  & #projects .filters button[aria-pressed=true],& .resource-tabs button[aria-pressed=true]{background:#dfe9fc;color:#194ea7}
  & #projects .project svg:first-child{background:#eef5ff;color:#245fb6}
  & #projects .project h3,& #cases .case-grid strong{color:#112039;font-size:21px}
- & #community-content :is(.library-rows b,.case-grid b,.line-title button,.plate-tools button,.focus-actions button){color:#1454af;font-size:14px}
+ & #community-content :is(.library-rows b,.case-grid b,.line-title button,.focus-actions button){color:#1454af;font-size:14px}
  & .library-rows :is(a,button){padding:19px 24px;border-color:#e7ebf3}
  & .library-rows :last-child{border-bottom:none}
- & .plate-tools,& .focus-actions{display:flex;align-items:center;gap:16px;padding:20px 24px;background:#e8eef8;border-radius:12px;margin-top:12px;flex-wrap:wrap;font-size:14px}
- & .plate-tools span,& .focus-actions span{margin-right:auto;color:#536580}
+ & .focus-actions{display:flex;align-items:center;gap:16px;padding:20px 24px;background:#e8eef8;border-radius:12px;margin-top:12px;flex-wrap:wrap;font-size:14px}
+ & .focus-actions span{margin-right:auto;color:#536580}
  & #cases.focused .case-grid{grid-template-columns:1fr}
  & #cases.focused .case-grid svg{top:20%;max-width:170px}
  & #exchange{gap:18px}
@@ -4880,12 +4865,11 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   & .task-scope{justify-content:space-between;gap:0;min-height:60px}
   & .task-scope button,& #projects .filters button,& .resource-tabs button{font-size:clamp(11px,3.1vw,14px);padding:8px 4px}
   & #projects,& .community-block,& #features .flow-section{padding:24px 0}
-  & .plate-tools,& .focus-actions{gap:10px;padding:16px}
+  & .focus-actions{gap:10px;padding:16px}
   & #exchange .workspace-copy section{padding:16px}
   & #cases.focused .case-grid svg{top:8px;max-width:86px}
   & #projects .project h3,& #cases .case-grid strong{font-size:18px}
   & .library-rows :is(a,button){padding:13px}
-  & #community-content .plate-tools button{font-size:13px}
  }
 }
 #review-panel{width:min(92vw,520px);box-sizing:border-box;max-height:92dvh;border:0;border-radius:16px;background:white;color:#152641;padding:26px;font:15px/1.7 'Microsoft YaHei'}
@@ -4902,15 +4886,6 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  & .task-scope button:not([aria-pressed=true]):hover{background:#e3edfc;color:#193d77}
  & .task-scope [data-go]{font-weight:600}
  & #projects .project-tools{margin-bottom:18px}
- & .plate-tools button:hover{background:#dbe6f7}
- & .machine .process button:focus-visible{outline:2px solid #acd7fc}
- & .machine .part-view canvas{touch-action:pan-y}
- & .machine .explain span{max-width:72%}
- & .machine .part-info{color:#c6d9ff}
- & .machine .process{margin-top:8px}
- & .machine .process button{padding:16px 0}
- & .machine .process i{color:#9fcfff}
- & .machine .explain button:hover{background:#174273;color:white;text-decoration:none}
 }
 @media(max-width:720px){
  #assembly-refined#assembly-refined.cobalt-home .task-scope button{font-size:12px;padding:9px 5px}
@@ -4977,10 +4952,7 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   & #cases .case-grid button strong{font-size:17px}
   & #cases .focus-actions{padding:12px;gap:8px}
   & #cases .focus-actions button{padding:0}
-  & #cases .workbook{grid-column:1/-1;border-top:1px solid #dce4f3;padding-top:18px}
   & #cases summary{cursor:pointer;color:#204fb4;font-size:15px}
-  & #cases .machine{max-width:760px;margin:18px auto 0;background:#101d35;padding:20px;border-radius:16px;height:auto}
-  & #cases .plate-tools{max-width:760px;margin:0 auto}
   & #exchange .line-title{margin:16px 0 4px}
   & #exchange .line-title h2{font-size:17px}
   & #exchange .workspace-copy section>:is(button,a){padding:10px 0;font-size:14px}
@@ -5012,12 +4984,6 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
    & #projects .as-list .project p{display:none}
    & #projects nav{margin:0}
    & #exchange .workspace-copy{display:block}
-   & #cases .machine{padding:10px}
-   & #cases .part-view{height:245px}
-   & #cases .machine button,& #cases .machine span{font-size:12px}
-   & #cases .machine i{display:none}
-   & #cases .machine .explain button{padding:4px 6px}
-   & #cases .machine .explain span{max-width:62%}
    & .home-nav{background:#f6f9ff}
   }
  }
@@ -5025,8 +4991,6 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #assembly-refined#assembly-refined.cobalt-home:not(.presenting){
  & .middle-frame .middle-content>.hero{padding:clamp(36px,5vh,70px) 0!important}
  & .middle-frame .middle-content>.hero h1{font-size:clamp(44px,4.2vw,75px);letter-spacing:-.045em;line-height:1.1}
- & #cases .workbook{color:#172b45}
- & #cases .plate-tools button{border:0;background:transparent;font-size:14px;cursor:pointer}
  & .task-scope button.my-items{color:#1b49ae}
  @media(max-width:720px){
   & .middle-frame .middle-content>.hero h1{font-size:clamp(34px,9vw,48px)}
@@ -5162,7 +5126,6 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   & .middle-frame .middle-content>.hero h1{font-size:clamp(50px,min(5vw,7.65vh),88px)}
   & .project-finder{max-width:535px}
   & #resources #sp :is(.label,.tile) strong{color:#f1f7ff}
-  & #resources #sp :is(.label,.tile) small,& #resources #sp .note{color:#afc2de}
   & #resources .scene-expand{background:#ffffff08;border-color:#dbeaff40;color:#d5e4fc}
   & #resources #sp .tile .resource-art{filter:hue-rotate(-13deg) saturate(.8) drop-shadow(0 6px 16px #428dff36)}
   & #resources #sp canvas{filter:hue-rotate(-14deg) saturate(.84)}
@@ -5251,6 +5214,12 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   }
  }
 }
+
+#assembly-refined#assembly-refined.cobalt-home #projects{
+ & .project-end{min-height:0;margin-top:0}
+ & .project-end [role=status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ & .project-end nav:not([hidden]){margin-top:14px}
+}
 </style>
 <script>(()=>{
 const root=document.getElementById('assembly-refined'),q=s=>root.querySelector(s);
@@ -5337,12 +5306,11 @@ function contributionMarkup(name){
  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="${icon}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
  <strong>${title}</strong><small>${kind}</small></button>`).join('');
  return `<button class="back-app" aria-label="返回${name}应用"><span>查看应用 ↗</span></button>
- <div class="practice-caption"><strong>${name}应用</strong><small>${roles[scene]} · 工程实践</small></div>
+ <div class="practice-caption"><strong>${name}应用</strong></div>
  <div class="ways" role="group" aria-label="选择贡献方式">${cards}</div>
  <div class="review-node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 18a11 11 0 0 1 18-10l2 2m-1-6 1 6h-6M26 14a11 11 0 0 1-18 10l-2-2m1 6-1-6h6M12 16l3 3 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>社区协作<small>复现 · 评审</small></div>
- <button class="library-link" data-destination="resources"><strong>开源资源库 ↗</strong><small>收录通过评审的成果</small></button>
- <div class="example"><b></b><span aria-live="polite"></span></div>
- <div class="ai-note">经授权的入库案例可用于评测和改进 AI 资源匹配</div>`;
+ <button class="library-link" data-destination="resources"><strong>开源资源库 ↗</strong></button>
+ <div class="example"><b></b><span aria-live="polite"></span></div>`;
 }
 function bindContributions(layer){
  const examples=contributionExamples(),buttons=layer.querySelectorAll('.ways button');
@@ -5613,7 +5581,7 @@ function resourceOverview(){
  return resources.map(([name,by,key,title,first,content,second,use],j)=>{
   const center=j===4;
   const icon=center?'<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#6471e8" d="M2 20l18 9 18-9v6l-18 9-18-9Z"/><path fill="#9bafff" d="M2 13l18 9 18-9v6l-18 9-18-9Z"/><path fill="#5360dc" d="M2 12l18-9 18 9-18 9Z"/></svg>':resourceIcon(j).replaceAll('ice'+j,'example-ice'+j);
-  const trigger=center?'':resourceIcon(j)+'<strong>'+name+'</strong><small>'+by+'</small>';
+  const trigger=center?'':resourceIcon(j)+'<strong>'+name+'</strong>';
   return `<div class="resource-spot" data-spot="${j}">
    <button class="resource-trigger ${center?'hub-trigger':'tile'}" aria-label="${name}，浏览资源" aria-expanded="false" aria-controls="sample-${j}">${trigger}</button>
    <div class="resource-sample" id="sample-${j}" inert>
@@ -5624,7 +5592,7 @@ function resourceOverview(){
     <button class="sample-close" aria-label="关闭示例">×</button>
    </div>
   </div>`;
- }).join('')+label(50,small?60:76,'开源资源库','来源 · 许可 · 版本')+'<div class="note">'+(small?'点按图示浏览对应资源':'悬停预览示例，点击浏览资源')+'</div>';
+ }).join('')+label(50,small?60:76,'开源资源库','');
 }
 function bindResources(layer){
  const spots=[...layer.querySelectorAll('.resource-spot')];
@@ -5676,9 +5644,8 @@ function show(i){
  }else{
   html='';
   if(i===1){
-   html+='<div class="deck-hint">悬停或点击标签切换应用</div>'+
-    label(small?18:11,small?27:59,'开源资源库','')+label(small?68:32,small?27:59,'工业垂类 AI 大模型','')+
-    '<div class="matches"><small>AI 匹配示例 · 资源与用途</small>'+links[scene].map((item,j)=>'<button><i>0'+(j+1)+'</i>'+item+'</button>').join('')+'</div>';
+   html+=label(small?18:11,small?27:59,'开源资源库','')+label(small?68:32,small?27:59,'工业垂类 AI 大模型','')+
+    '<div class="matches"><small>匹配资源</small>'+links[scene].map((item,j)=>'<button><i>0'+(j+1)+'</i>'+item+'</button>').join('')+'</div>';
   }else{
    html=contributionMarkup(d[0]);
   }
@@ -6184,7 +6151,7 @@ section.id='projects';
 section.setAttribute('aria-labelledby','project-title');
 section.innerHTML='<div class="project-tools"><h2 id="project-title" tabindex="-1">开源资源库</h2><div class="filters" role="group" aria-label="项目类别">'+groups.map((g,i)=>'<button data-group="'+i+'">'+g+'</button>').join('')+'</div>'+
  '<nav aria-label="项目翻页"></nav></div><button class="clear-query" hidden data-clear></button>'+
- '<div class="example-hits"></div><div class="project-grid"></div><div class="project-end"><span role="status"></span><a href="#assembly-refined">回到顶部 ↑</a></div>';
+ '<div class="example-hits"></div><div class="project-grid"></div><div class="project-end"><span role="status"></span></div>';
 const governance=root.querySelector('.governance-foundation');
 const compact=matchMedia('(max-width:1099px)');
 const grid=section.querySelector('.project-grid'),pages=section.querySelector('nav'),clear=section.querySelector('.clear-query');
@@ -6230,7 +6197,7 @@ function paint(autoSelect=false){
   const [name,repo,id,copy]=row;
   return '<article class="repo-item"><a class="project" href="'+url(row)+'" '+outbound+'><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[id]+'"/></svg><h3>'+name+'</h3><svg class="repo-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg></div><p>'+copy+'</p><small>'+groups[id]+'<i></i>GitHub / '+repo.split('/')[0]+'</small></a><div class="repo-actions">'+link(ext(row,0),'文档',false)+link(ext(row,1),'下载',false)+link(ext(row,2),askType(row),false)+'<button data-save="'+repo+'" aria-label="收藏 '+name+'" aria-pressed="'+saved.has(repo)+'"><svg class="repo-star" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.5 2.65 5.38 5.94.86-4.3 4.19 1.02 5.92L12 17.06l-5.31 2.79 1.02-5.92-4.3-4.19 5.94-.86Z"/></svg></button></div></article>';
  }).join('')||'<div class="no-project">没有匹配的'+tabNames[kind]+' <button type="button" data-reset>查看全部资源</button></div>';
- section.querySelector('[role=status]').textContent=kind?'共 '+matches.length+' 条示例 · 用于工程实践演示':'共 '+matches.length+' 个项目 · 链接前往 GitHub';
+ section.querySelector('[role=status]').textContent=tabNames[kind]+'，共 '+matches.length+' 条结果';
  pages.hidden=count<2;
  pages.innerHTML='<button data-page="'+(page-1)+'" '+(page===1?'disabled':'')+'>上一页</button>'+
  Array.from({length:count},(_,i)=>'<button data-page="'+(i+1)+'" '+(i+1===page?'aria-current="page"':'')+'>'+(i+1)+'</button>').join('')+
@@ -6349,107 +6316,6 @@ foundation.setAttribute('role','contentinfo');
 governance.before(foundation);
 foundation.append(bottom,governance);
 
-// A transparent, reproducible geometry example. No solver or server is involved.
-const hub=document.createElement('div');
-hub.className='machine';
-root.querySelector('main').append(hub);
-const motion=matchMedia('(prefers-reduced-motion:reduce)');
-const steps=[
- ['共享模型','双孔连接板','下载原始网格，或选择「改进网格」对比变化。'],
- ['改进网格','孔边加密 · 对照原版','在两孔周围各增三圈网格，外轮廓不变。'],
- ['同行复核','复核改动 · 导出说明','对照两版网格，记录问题，交给下一位参与者。']
-];
-hub.innerHTML='<div class="part-view"><canvas tabindex="0" aria-label="双孔连接板网格，可拖动或用方向键旋转"></canvas><div class="part-head"><span>协作示例　/　双孔连接板</span><button class="reset-view">复位</button></div><div class="part-info"></div></div><div class="process">'+steps.map(([name],i)=>'<button data-step-index="'+i+'"><i>0'+(i+1)+'</i>'+name+'</button>').join('')+'</div><div class="explain"><span></span><button></button></div>';
-const canvas=hub.querySelector('canvas'),c=canvas.getContext('2d');
-const PI=Math.PI,{cos,sin}=Math;
-let step=0,angle=-.54,slope=.57,drag=null;
-function mesh(dense){
- const pts=[],faces=[];
- const count=48,rings=dense?[0,.055,.13,.23,.36,.5,.66,.83,1]:[0,.23,.5,.66,.83,1];
- const index=new Map();
- function addPoint(x,y){
-  const key=x.toFixed(6)+','+y.toFixed(6);
-  if(!index.has(key)){index.set(key,pts.length);pts.push([x,y])}
-  return index.get(key)
- }
- const holes=[];
- for(const side of [-1,1]){
-  const lines=rings.map(f=>Array.from({length:count},(_,j)=>{
-   const a=j*2*PI/count,x=cos(a),y=sin(a);
-   const radius=1/Math.max(Math.abs(x),Math.abs(y));
-   const r=.37+(radius-.37)*f;
-   return addPoint(Math.abs(side+x*r)<1e-8?0:side+x*r,y*r);
-  }));
-  holes.push(lines[0]);
-  for(let i=1;i<lines.length;i++)for(let j=0;j<count;j++){
-   const k=(j+1)%count;
-   faces.push([lines[i-1][j],lines[i][j],lines[i][k],lines[i-1][k],i]);
-  }
- }
- return {pts,faces,holes};
-}
-const versions=[mesh(false),mesh(true)];
-function drawPart(){
- const w=canvas.width,h=canvas.height;
- if(!w||!h)return;
- c.clearRect(0,0,w,h);
- const model=versions[step?1:0];
- const scale=Math.min(w*.405/(2*Math.abs(cos(angle))+Math.abs(sin(angle))),h*.365/((2*Math.abs(sin(angle))+Math.abs(cos(angle)))*slope+.17));
- const project=([x,y],z=0)=>[w*.5+scale*(x*cos(angle)-y*sin(angle)),h*.485+scale*((x*sin(angle)+y*cos(angle))*slope+z)];
- const points=model.pts.map(p=>project(p));
- function path(p){c.beginPath();for(const a of p)c.lineTo(...a);c.closePath()}
- const outline=[[-2,-1],[2,-1],[2,1],[-2,1]];
- const holes=model.holes.map(ids=>ids.map(i=>model.pts[i]));
- const grad=c.createLinearGradient(w*.13,h*.9,w*.85,h*.1);
- ['#142c79','#3862ca','#153b94','#548efa','#233487'].forEach((col,i)=>grad.addColorStop(i/4,col));
- c.save();c.shadowColor='#256cff66';c.shadowBlur=40;path(outline.map(p=>project(p,.18)));c.fillStyle='#112454';c.fill();c.restore();
- for(let i=36;i>=1;i--){
-  const z=i*.005;
-  path(outline.map(p=>project(p,z)));c.fillStyle=i===36?'#7acaff':grad;c.fill();
-  for(const hole of holes){path(hole.map(p=>project(p,z)));c.fillStyle='#081328';c.fill()}
- }
- for(const hole of holes){
-  path(hole.map(p=>project(p)));c.save();c.clip();
-  c.fillStyle=grad;c.fillRect(0,0,w,h);
-  path(hole.map(p=>project(p,.18)));c.fillStyle='#0c1b35';c.fill();c.restore();
- }
- const face=c.createLinearGradient(w*.2,h*.2,w*.8,h*.85);
- ['#2742a8','#386bea','#2664de','#123d99','#091f60'].forEach((col,i)=>face.addColorStop(i/4,col));
- for(const [a,b,d,e,k] of model.faces){
-  path([points[a],points[b],points[d],points[e]]);
-  c.fillStyle=step&&k<=3?['','#32d8fa','#0f9de7','#147bd8'][k]:face;c.fill();
-  c.lineWidth=1.3;c.strokeStyle=step&&k<=3?'#ccffff':'#98caffbb';c.stroke()
- }
- c.lineWidth=2.4;c.strokeStyle='#d5efff';
- for(const edge of [outline,...holes]){path(edge.map(p=>project(p)));c.stroke()}
- if(step){
-  c.fillStyle='#dfffff';
-  for(const hole of holes)for(const p of hole){c.beginPath();c.arc(...project(p),2.1,0,2*PI);c.fill()}
- }
-}
-new ResizeObserver(()=>{canvas.width=canvas.clientWidth*2;canvas.height=canvas.clientHeight*2;drawPart()}).observe(canvas);
-function reset(){angle=-.54;slope=.57;drawPart()}
-hub.querySelector('.reset-view').onclick=canvas.ondblclick=reset;
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
-canvas.onpointermove=e=>{if(drag){angle+=(e.clientX-drag[0])*.008;slope=Math.max(.25,Math.min(.88,slope+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];drawPart()}};
-canvas.onlostpointercapture=()=>drag=null;
-canvas.onkeydown=e=>{if(e.key==='Home')reset();if(!e.key.startsWith('Arrow'))return;e.preventDefault();angle+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;slope=Math.min(.88,Math.max(.25,slope+(e.key==='ArrowUp'?.05:e.key==='ArrowDown'?-.05:0)));drawPart()};
-function setStep(i){
- step=i;
- hub.querySelectorAll('[data-step-index]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- hub.querySelector('.part-info').innerHTML='<b>'+versions[i?1:0].faces.length+'</b>　四边形单元'+(i?'　 /　原版 '+versions[0].faces.length:'');
- hub.querySelector('.explain span').textContent=steps[i][2];
- const action=hub.querySelector('.explain button');
- action.textContent=['下载网格','下载新版','填写复核意见'][i];
- action.onclick=i===2?()=>review('双孔连接板网格复核',true):()=>{
-  const m=versions[i];
-  download('plate-'+m.faces.length+'.obj','# 4 x 2 plate, radius 0.37, dimensionless surface mesh\n'+m.pts.map(([x,y])=>'v '+x.toFixed(7)+' '+y.toFixed(7)+' 0').join('\n')+'\n'+m.faces.map(f=>'f '+f.slice(0,4).map(x=>x+1).join(' ')).join('\n'));
- };
- if(!motion.matches)canvas.animate([{opacity:.62},{opacity:1}],{duration:300});
- drawPart()
-}
-hub.querySelectorAll('[data-step-index]').forEach((b,i)=>b.onclick=()=>setStep(i));
-setStep(0);
 function fitCover(){
  const h=section.getBoundingClientRect().top-root.getBoundingClientRect().top;
  if(h>0)root.style.setProperty('--cover',h+'px')
@@ -6465,12 +6331,12 @@ draft.id='review-panel';draft.setAttribute('aria-labelledby','review-title');
 draft.innerHTML='<form method="dialog"><button aria-label="关闭">×</button></form><h2 id="review-title"></h2><p></p><label>复核或复现步骤<textarea rows="3"></textarea></label><label>观察结果与建议<textarea rows="3" placeholder="请勿填写设备密钥、客户信息等敏感数据"></textarea></label><small>只在本地生成文档，不会向社区提交。</small><button class="export">导出 Markdown</button>';
 document.body.append(draft);
 const notes=new Map();
-function review(title,plate=false){
+function review(title){
  const fields=[...draft.querySelectorAll('textarea')];
  draft.querySelector('h2').textContent=title;
- const desc=plate?'示例板长 4、宽 2，孔半径 0.37，无量纲。对比 480 和 768 个单元的表面网格。仅展示几何变化，未做强度计算。':'记录软件版本、运行环境和最小复现步骤，提交前请核对上游项目规范。';
+ const desc='记录软件版本、运行环境和最小复现步骤，提交前请核对上游项目规范。';
  draft.querySelector('p').textContent=desc;
- const initial=notes.get(title)||[plate?'分别导入两版 OBJ，检查两孔边界、外轮廓与加密区域。':'',''];
+ const initial=notes.get(title)||['',''];
  fields.forEach((f,i)=>f.value=initial[i]);
  draft.onclose=()=>notes.set(title,fields.map(f=>f.value));
  draft.querySelector('.export').onclick=()=>download('review.md','# '+title+'\n\n'+desc+'\n\n## 步骤\n'+fields[0].value+'\n\n## 观察与建议\n'+fields[1].value+'\n');
@@ -6491,22 +6357,12 @@ const feedback=content.querySelector('#exchange');
 const practice=content.querySelector('#cases');
 const deckItems=[...practice.querySelectorAll('[data-demo]')];
 
-const mobileReview=document.createElement('button');
-mobileReview.className='mobile-review';mobileReview.textContent='填写复核意见';
-mobileReview.onclick=()=>review('双孔连接板网格复核',true);
-const plateActions=document.createElement('div');
-plateActions.className='plate-tools';
-plateActions.innerHTML='<strong>双孔连接板</strong><span>表面网格 · OBJ</span><button>原版 480</button><button>加密版 768</button>';
-plateActions.append(mobileReview);
-
-plateActions.querySelectorAll('button').forEach((b,i)=>{if(i<2)b.onclick=()=>{setStep(i);hub.querySelector('.explain button').click()}});
 function redrawScope(){
  root.querySelector('#resources').dispatchEvent(new CustomEvent('resource-scope',{detail:Math.max(0,domain-1)}));
 
  scope.querySelectorAll('[data-scope]').forEach((b,i)=>b.setAttribute('aria-pressed',i===domain));
  deckItems.forEach(b=>b.hidden=false);
  practice.classList.toggle('focused',!!domain);
- plateActions.hidden=false;
  const list=domain?tasks[domain][1]:[0,2,9];
  section.querySelector('.filters').hidden=!!domain;
  const [talk,join]=feedback.querySelectorAll('section:not(.flow-section)');
@@ -6559,7 +6415,7 @@ panels.forEach((panel,i)=>{
  copy.append(title,...panel.children);
  scene.querySelector('.flow-copy').remove();
  panel.replaceChildren(copy,scene);
- scene.querySelector('.sp-heading').insertAdjacentHTML('afterbegin','<span>'+['资源共建 · 交互示例','AI 辅助构建 · 预置数据','贡献与评审 · 流程示例'][i]+'</span>');
+ scene.querySelector('.sp-heading').insertAdjacentHTML('afterbegin','<span>'+['资源共建 · 交互示例','AI 辅助构建 · 演示','贡献与评审示例'][i]+'</span>');
 });
 features.hidden=true;
 root.querySelector('.flow-rail').hidden=true;
@@ -6571,19 +6427,12 @@ pages.setAttribute('aria-label','资源翻页');
 const related=document.createElement('details');
 related.className='related';
 workbench.after(related);
-const workbook=document.createElement('details');
-workbook.className='workbook';
-workbook.innerHTML='<summary>网格练习 · 双孔连接板</summary>';
-workbook.append(hub,plateActions);
-practice.append(workbook);
-workbook.ontoggle=()=>{if(workbook.open)drawPart()};
 workbench.querySelectorAll('button').forEach((b,i)=>{
  b.innerHTML='<strong>'+cases[i][1]+'</strong><span>'+cases[i][2]+'</span>';
 });
 function reflectScene(){
  const i=[...appScene.querySelectorAll('.needs button')].findIndex(b=>b.ariaPressed==='true');
  if(i<0)return;
- workbook.hidden=i!==0;
  const refs=tasks[i+1][1].map(j=>link(url(entries[j]),entries[j][0],false)).join('');
  related.innerHTML='<summary>查看相关资源</summary><div><strong>参考项目</strong>'+refs+'</div>'+keys.slice(1).map((key,j)=>'<button data-related="'+(j+1)+'"><span>'+tabNames[j+1]+' · 示例</span>'+communityCatalog[key].items[i][0]+'</button>').join('')+'<button data-record>整理实践反馈</button>';
  related.querySelectorAll('[data-related]').forEach(b=>b.onclick=()=>{kind=+b.dataset.related;chooseDomain(i+1)});
