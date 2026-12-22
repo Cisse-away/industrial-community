@@ -4969,23 +4969,6 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   & #community-content .flow-view{background:radial-gradient(ellipse,#e6efff77,transparent 72%);border:none}
   & #community-content .workspace-copy{position:relative;min-width:0}
   & #community-content .workspace-copy>h2{font-size:clamp(26px,2.2vw,42px);letter-spacing:-.03em;margin:0 0 22px;color:#101b31}
-  & #community-content .open-catalog{position:absolute;top:8px;right:0;font-size:13px}
-  & #library .resource-tabs{gap:4px;justify-content:space-between}
-  & #library .resource-tabs button{padding:7px 5px;font-size:clamp(12px,1vw,16px);border-radius:7px}
-  & #library .library-rows,& #exchange .workspace-copy section{background:none;border:0;border-radius:0;padding:0}
-  & #library .library-rows>:is(button,a){grid-template-columns:1fr auto;padding:13px 0;gap:4px;border-bottom:1px solid #dfe6f0}
-  /* Overlap the four lists so the tallest sets the shared desktop height. */
-  & #library .library-rows[inert]{display:none}
-  @media(min-width:1100px){
-   & #library .workspace-copy{align-self:stretch;display:flex;flex-direction:column}
-   & #library .resource-tabs{display:grid;grid-template-columns:repeat(4,1fr)}
-   & #library .library-stack{display:grid;flex:1;grid-template-columns:minmax(0,1fr)}
-   & #library .library-rows,& #library .library-rows[inert]{display:grid;grid-area:1/1;grid-auto-rows:1fr}
-   & #library .library-rows[inert]{visibility:hidden}
-   & #library .library-rows>:is(button,a){align-content:center;padding-block:10px}
-  }
-  & #library .library-rows span{grid-row:2;grid-column:1/-1;font-size:13px}
-  & #library .library-rows strong{font-size:16px}
   & #cases .case-grid{grid-template-columns:1fr;gap:6px}
   & #cases .case-grid button{padding:15px 16px;gap:3px;border:1px solid transparent;background:none}
   & #cases .case-grid button:is([aria-pressed=true],:hover){border-color:#c8d7fa;background:white}
@@ -5053,6 +5036,97 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 @media(min-width:1100px) and (max-width:1230px){
  #assembly-refined#assembly-refined.cobalt-home:not(.presenting) #projects .project-tools{gap:6px}
  #assembly-refined#assembly-refined.cobalt-home:not(.presenting) #projects .project-tools button{padding-inline:8px}
+}
+#assembly-refined#assembly-refined.cobalt-home:not(.presenting){
+ & #resources{min-height:0;display:block;padding:0;border:none;background:none;min-width:0}
+ & #resources .flow-art .sp-heading{display:flex;justify-content:flex-end;position:absolute;right:0;bottom:0;z-index:5;margin:0;width:auto}
+ & #resources #sp{background:transparent;border:0}
+ & #projects{border-top:1px solid #d6dfef;padding-top:28px}
+ & #projects #library{display:flex;align-items:center;justify-content:space-between;gap:16px}
+ & #projects #project-title{font-size:clamp(26px,2.2vw,42px);letter-spacing:-.03em;white-space:nowrap}
+ & #projects .task-scope{display:flex;align-items:center;order:0;background:none;min-height:0;border:none;width:auto;gap:4px}
+ & #projects .task-scope button{font-size:13px;border-radius:20px;padding:7px 13px}
+ & #projects .task-scope button[aria-pressed=true]{background:#172641;color:white}
+ & #projects .resource-tabs{display:flex;gap:clamp(18px,3vw,60px);border-bottom:1px solid #d6dfef;margin:12px 0 16px}
+ & #projects .resource-tabs button{display:flex;align-items:center;gap:9px;font-size:17px;padding:14px 1px;border:0;border-radius:0;border-bottom:3px solid transparent;background:none}
+ & #projects .resource-tabs button[aria-pressed=true]{color:#214dea;border-color:currentColor}
+ & #projects .resource-tabs span{font:13px Arial;min-width:19px;text-align:center}
+ & #projects .sample-item{padding:22px;text-align:left;flex:1;width:100%;border:0}
+ & #projects .sample-item h3{font-family:inherit;font-size:18px}
+ & #projects .repo-actions [data-demo]{padding:0;color:#214daa;width:auto;margin:0;white-space:nowrap}
+ & #projects .references{display:flex;gap:6px 14px;flex-wrap:wrap;margin:0 22px 20px;font-size:13px}
+ & #projects .references strong{width:100%;color:#566783;font-weight:500}
+ & #projects .references a{color:#204fac;text-decoration:none}
+ & #projects .references a:hover{text-decoration:underline}
+ & #projects .sample-item small{margin:12px 0 4px}
+ & #projects .sample-item p{margin:12px 0 0}
+ & #projects .sample-item .reuse{padding:14px;background:#f1f5fc;border-radius:8px}
+ & #projects .as-list .references,& #projects .as-list .reuse{display:none}
+ & #projects .as-list .sample-item p{margin:0}
+ & #projects .as-list .sample-item{padding:14px 20px}
+ @media(min-width:1100px){
+  & #projects .examples.full-set:not(.as-list){min-height:var(--card-grid-height,390px)}
+ }
+ @media(min-width:1100px) and (max-width:1250px){
+  & .project-finder input{font-size:14px}
+  & .project-finder form button{padding-inline:15px}
+ }
+ @media(max-width:720px){
+  & #projects .sample-item .reuse{padding:0;background:none;margin:0}
+  & #projects .references{margin:0 16px 12px}
+  & #projects .references strong{width:auto}
+  & #resources .flow-art .sp-heading{bottom:auto;top:-18px}
+ }
+ & #projects .project-tools{min-height:39px}
+ & #projects .filters[hidden]{display:none}
+ & #projects .project-tools nav{margin-left:12px}
+ & .related{margin:12px 0 0;padding:12px 16px;border-top:1px solid #d7dfef;font-size:14px}
+ & .related summary{cursor:pointer;color:#214dcc}
+ & .related div{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+ & .related a{color:#214dcc;text-decoration:none}
+ & .related button{display:flex;gap:10px;justify-content:space-between;width:100%;padding:10px 0;background:none;border:none;color:#163c9b;cursor:pointer;font:inherit}
+ & .related button span{color:#536582}
+ @media(min-width:1100px){
+  & .middle-frame .middle-content{display:grid;grid-template-columns:minmax(0,1fr) max(620px,56%);gap:2%;align-items:center;padding:18px 0}
+  & .middle-frame .middle-content>.hero{align-items:start;text-align:left;min-width:0;grid-column:1;grid-row:1;z-index:2;padding:22px 0!important}
+  & .middle-frame .middle-content>.hero h1{text-align:left;font-size:clamp(48px,4.45vw,88px);line-height:1.12}
+  & .middle-frame .middle-content>.hero p{align-self:start}
+  & .task-links{justify-content:flex-start;gap:clamp(16px,2vw,40px)}
+  & #resources{grid-column:2;grid-row:1}
+  & #resources #sp{height:clamp(410px,31vw,540px)}
+ }
+ @media(max-width:1099px){
+  & #resources{margin:0 0 24px}
+  & #projects .task-scope span{display:none}
+  & #projects .task-scope button{padding:7px}
+ }
+ @media(max-width:720px){
+  & #projects #library{align-items:start;flex-direction:column;gap:10px}
+  & #projects .task-scope{width:100%;margin:0;justify-content:space-between}
+  & #projects .task-scope button{font-size:12px;padding:6px}
+  & #projects .resource-tabs{justify-content:space-between;gap:0;margin:6px 0 10px}
+  & #projects .resource-tabs button{font-size:clamp(13px,3.6vw,16px);gap:3px;padding:10px 0}
+  & #projects .resource-tabs span{font-size:11px;min-width:12px}
+  & #projects .sample-item{padding:16px}
+  & #projects .as-list .sample-item{padding:12px}
+  & #projects .project-tools{gap:6px}
+  & #projects .project-display{margin-left:0;width:100%}
+  & #projects .project-display select{margin-right:auto}
+ }
+}
+
+@media(min-width:1100px) and (max-height:800px){
+ #assembly-refined#assembly-refined.cobalt-home:not(.presenting){
+  & .middle-frame .middle-content{padding:6px 0}
+  & .middle-frame .middle-content>.hero h1{font-size:clamp(46px,4vw,58px)}
+  & #resources #sp{height:390px}
+  & #projects{padding-top:20px}
+  & #projects .resource-tabs{margin:4px 0 10px}
+  & #projects .project-tools{margin-bottom:12px}
+ }
+}
+@media(max-width:359px){
+ #assembly-refined#assembly-refined.cobalt-home:not(.presenting) #projects .resource-tabs span{display:none}
 }
 </style>
 <script>(()=>{
@@ -5418,16 +5492,16 @@ function resourceOverview(){
   const icon=center?'<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#6471e8" d="M2 20l18 9 18-9v6l-18 9-18-9Z"/><path fill="#9bafff" d="M2 13l18 9 18-9v6l-18 9-18-9Z"/><path fill="#5360dc" d="M2 12l18-9 18 9-18 9Z"/></svg>':resourceIcon(j).replaceAll('ice'+j,'example-ice'+j);
   const trigger=center?'':resourceIcon(j)+'<strong>'+name+'</strong><small>'+by+'</small>';
   return `<div class="resource-spot" data-spot="${j}">
-   <button class="resource-trigger ${center?'hub-trigger':'tile'}" aria-label="${name}，查看示例" aria-expanded="false" aria-controls="sample-${j}">${trigger}</button>
+   <button class="resource-trigger ${center?'hub-trigger':'tile'}" aria-label="${name}，浏览资源" aria-expanded="false" aria-controls="sample-${j}">${trigger}</button>
    <div class="resource-sample" id="sample-${j}" inert>
     <div class="sample-heading">${icon}<div><small>${name} · 示例</small><strong>${title}</strong></div></div>
     <div class="sample-line"><b>${first}</b><span>${content}</span></div>
     <div class="sample-line"><b>${second}</b><span>${use}</span></div>
-    <button class="sample-directory" data-destination="${j===0?'projects':'resources'}" data-directory="${key}">${j===0?'浏览全部开源项目 ↓':center?'浏览资源目录':'查看'+name+' ↗'}</button>
+    <button class="sample-directory" data-library="${key}">${center?"浏览开源资源库":"浏览"+name}</button>
     <button class="sample-close" aria-label="关闭示例">×</button>
    </div>
   </div>`;
- }).join('')+label(50,small?60:76,'开源资源库','来源 · 许可 · 版本')+'<div class="note">'+(small?'点按图示查看资源示例':'悬停查看示例，点击卡片浏览资源目录')+'</div>';
+ }).join('')+label(50,small?60:76,'开源资源库','来源 · 许可 · 版本')+'<div class="note">'+(small?'点按图示浏览对应资源':'悬停预览示例，点击浏览资源')+'</div>';
 }
 function bindResources(layer){
  const spots=[...layer.querySelectorAll('.resource-spot')];
@@ -5454,7 +5528,7 @@ function bindResources(layer){
   const trigger=spot.firstElementChild;
   trigger.onpointerenter=e=>{if(e.pointerType==='mouse'&&!returning)select(j)};
   trigger.onfocus=()=>{if(!returning&&trigger.matches(':focus-visible'))select(j)};
-  trigger.onclick=()=>select(j);
+  trigger.onclick=()=>spot.querySelector('.sample-directory').click();
   spot.onpointerleave=e=>{if(open===j&&e.pointerType==='mouse'&&!spot.contains(document.activeElement))select(-1)};
   spot.onfocusout=e=>{if(open===j&&!spot.contains(e.relatedTarget)&&!document.querySelector('dialog[open]'))select(-1)};
   function close(){
@@ -5984,7 +6058,7 @@ const mainQuery=finder.querySelector('input');
 const section=document.createElement('section');
 section.id='projects';
 section.setAttribute('aria-labelledby','project-title');
-section.innerHTML='<div class="project-tools"><h2 id="project-title" tabindex="-1">开源项目</h2><div class="filters" role="group" aria-label="项目类别">'+groups.map((g,i)=>'<button data-group="'+i+'">'+g+'</button>').join('')+'</div>'+
+section.innerHTML='<div class="project-tools"><h2 id="project-title" tabindex="-1">开源资源库</h2><div class="filters" role="group" aria-label="项目类别">'+groups.map((g,i)=>'<button data-group="'+i+'">'+g+'</button>').join('')+'</div>'+
  '<nav aria-label="项目翻页"></nav></div><button class="clear-query" hidden data-clear></button>'+
  '<div class="example-hits"></div><div class="project-grid"></div><div class="project-end"><span role="status"></span><a href="#assembly-refined">回到顶部 ↑</a></div>';
 const governance=root.querySelector('.governance-foundation');
@@ -5994,39 +6068,54 @@ const phone=matchMedia('(max-width:720px)');
 let sorting="default";
 let domain=0,group=0,page=1,query='';
 function place(){
- root.querySelector('#community-content').before(scope,section);
+ root.querySelector('#community-content').before(section);placeResourceScene();
  if(phone.matches)section.querySelector('.project-end').prepend(pages);
  else section.querySelector('.project-tools').append(pages);
 }
-function paint(){
+function paint(autoSelect=false){
  const per=phone.matches?3:6;
- const examples=section.querySelector('.example-hits');
- const hits=query&&!group?Object.values(communityCatalog).flatMap(g=>g.items.filter(r=>match([g.name,...r],query)).map(r=>[g.name,...r])):[];
- examples.innerHTML=hits.length?'<details '+(entries.some(r=>matchesProject(r,query))?'':'open')+'><summary>示例资源 · '+hits.length+' 条</summary>'+hits.map(([type,name,detail,use])=>'<p><b>'+name+'</b>　'+type+'<br>'+detail+use+'</p>').join('')+'</details>':'';
- section.querySelector('h2').textContent=query?'搜索结果':'开源项目';
+ const sets=[entries.filter((r,i)=>(!domain||tasks[domain][1].includes(i))&&matchesProject(r,query)),
+  ...keys.slice(1).map(key=>communityCatalog[key].items.map((item,i)=>[...item,i]).filter(([name,detail,use,i])=>
+   (!domain||i===domain-1)&&match([communityCatalog[key].name,name,detail,use,...cases[i]],query)))];
+ if(autoSelect)kind=Math.max(0,sets.findIndex(rows=>rows.length));
+ tab.querySelectorAll('button').forEach((b,i)=>{
+  b.setAttribute('aria-pressed',kind===i);
+  b.querySelector('span').textContent=sets[i].length;
+ });
+ section.querySelector('.filters').hidden=!!domain||!!kind;
+ const sort=controls.querySelector('select');
+ sort.querySelector('[value=saved]').disabled=!!kind;
+ sort.value=kind&&sorting==='saved'?'default':sorting;
  clear.hidden=!query;
  clear.textContent='“'+query+'”  ×';
  clear.setAttribute('aria-label','清除搜索条件 '+query);
- const matches=entries.filter((r,i)=>(!domain||tasks[domain][1].includes(i))&&(!group||r[2]===group)&&matchesProject(r,query));
- if(sorting==='name')matches.sort((a,b)=>a[0].localeCompare(b[0],'en'));
- if(sorting==='saved')matches.sort((a,b)=>Number(saved.has(b[1]))-Number(saved.has(a[1])));
+ const matches=sets[kind].filter(r=>kind||!group||r[2]===group);
+ if(sorting==='name')matches.sort((a,b)=>a[0].localeCompare(b[0],'zh'));
+ if(!kind&&sorting==='saved')matches.sort((a,b)=>Number(saved.has(b[1]))-Number(saved.has(a[1])));
+ grid.classList.toggle('examples',!!kind);
+ grid.classList.toggle('full-set',!query&&!domain&&!group);
  const count=Math.ceil(matches.length/per);
  page=Math.max(1,Math.min(page,count));
  section.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.group)===group));
  grid.innerHTML=matches.slice((page-1)*per,page*per).map(row=>{
+  if(kind){
+   const [title,detail,use,i]=row;
+   const refs=tasks[i+1][1].map(j=>link(url(entries[j]),entries[j][0],false)).join('');
+   return '<article class="repo-item example-card"><button class="project sample-item" data-demo="'+i+'"><div><h3>'+title+'</h3></div><small>'+cases[i][0]+'<i></i>示例资源</small><p>'+detail+'</p><p class="reuse">'+use+'</p></button><div class="references"><strong>参考项目</strong>'+refs+'</div><div class="repo-actions"><button data-demo="'+i+'">查看'+cases[i][1]+'</button></div></article>';
+  }
   const [name,repo,id,copy]=row;
   return '<article class="repo-item"><a class="project" href="'+url(row)+'" '+outbound+'><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[id]+'"/></svg><h3>'+name+'</h3><svg class="repo-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg></div><p>'+copy+'</p><small>'+groups[id]+'<i></i>GitHub / '+repo.split('/')[0]+'</small></a><div class="repo-actions">'+link(ext(row,0),'文档',false)+link(ext(row,1),'下载',false)+link(ext(row,2),askType(row),false)+'<button data-save="'+repo+'" aria-label="收藏 '+name+'" aria-pressed="'+saved.has(repo)+'"><svg class="repo-star" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.5 2.65 5.38 5.94.86-4.3 4.19 1.02 5.92L12 17.06l-5.31 2.79 1.02-5.92-4.3-4.19 5.94-.86Z"/></svg></button></div></article>';
- }).join('')||(hits.length?'':'<div class="no-project">没有匹配的项目 <button type="button" data-reset>查看全部项目</button></div>');
- section.querySelector('[role=status]').textContent='共 '+matches.length+' 个项目 · 链接前往 GitHub';
+ }).join('')||'<div class="no-project">没有匹配的'+tabNames[kind]+' <button type="button" data-reset>查看全部资源</button></div>';
+ section.querySelector('[role=status]').textContent=kind?'共 '+matches.length+' 条示例 · 用于工程实践演示':'共 '+matches.length+' 个项目 · 链接前往 GitHub';
  pages.hidden=count<2;
  pages.innerHTML='<button data-page="'+(page-1)+'" '+(page===1?'disabled':'')+'>上一页</button>'+
  Array.from({length:count},(_,i)=>'<button data-page="'+(i+1)+'" '+(i+1===page?'aria-current="page"':'')+'>'+(i+1)+'</button>').join('')+
  '<button data-page="'+(page+1)+'" '+(page===count?'disabled':'')+'>下一页</button>';
 }
-function browse(value=''){
+function browse(value='',targetKind=0){
  if(root.classList.contains('presenting'))root.querySelector('.scene-expand[aria-pressed=true]').click();
  if(root.querySelector('.nav-toggle').getAttribute('aria-expanded')==='true')root.querySelector('.nav-toggle').click();
- if(domain){domain=0;redrawScope();showLibrary(0)}mainQuery.value=query=value;group=0;page=1;paint();
+ if(domain){domain=0;redrawScope()}mainQuery.value=query=value;group=0;kind=targetKind;page=1;paint(!!value);
  section.querySelector('h2').focus({preventScroll:true});
  section.scrollIntoView({block:'start'});
 }
@@ -6038,6 +6127,7 @@ finder.querySelector('form').onsubmit=e=>{e.preventDefault();
  if(/^(入门|新手|新手入门)$/.test(value))return tools(5);
  if(/^(工程实践|案例|工程案例|演示)$/.test(value))return nav.querySelector('.cases').click();
  if(/^(开源资源库|资源库)$/.test(value))return goTo('library');
+ if(tabNames.includes(value))return browse('',tabNames.indexOf(value));
  browse(value)};
 mainQuery.oninput=()=>{if(!mainQuery.value&&query){query='';page=1;paint()}};
 root.querySelectorAll('.browse-projects').forEach(a=>a.onclick=e=>{e.preventDefault();browse()});
@@ -6052,7 +6142,7 @@ section.onclick=e=>{
  }
  if(b.hasAttribute('data-reset'))return browse();
  if(b.hasAttribute('data-clear')){query=mainQuery.value='';page=1;paint();section.querySelector('h2').focus({preventScroll:true})}
- if(b.dataset.group){if(domain){domain=0;redrawScope();showLibrary(0)}group=Number(b.dataset.group);page=1;paint()}
+ if(b.dataset.group){group=Number(b.dataset.group);page=1;paint()}
  if(b.dataset.page){page=Number(b.dataset.page);paint();pages.querySelector('[aria-current]').focus({preventScroll:true});section.scrollIntoView({block:'start'})}
 };
 document.addEventListener('browseprojects',()=>browse());
@@ -6079,13 +6169,9 @@ const diagrams=[
  '<path d="M8 25H142M8 50H142M8 75H142" stroke="#abbcef"/><path d="M7 50h15l6-12 6 22 7-35 6 48 7-23h16l6-18 7 29 6-44 8 62 6-29h38" stroke="#3b50ed" stroke-width="3"/><path d="M7 70Q42 66 65 46T141 33" stroke="#39afbf" stroke-width="2"/>',
  '<path d="M22 10v75M58 10v75M94 10v75M130 10v75" stroke="#b2c1ed" stroke-dasharray="3 4"/><g fill="#3950e6"><rect x="15" y="16" width="60" height="14" rx="4"/><rect x="44" y="40" width="77" height="14" rx="4" fill="#7390f7"/><rect x="79" y="64" width="60" height="14" rx="4"/></g>'
 ];
-const tabNames=['项目文档','工业组件','工业数据','工程知识'];
+const tabNames=['开源项目','工业组件','工业数据','工程知识'];
 content.innerHTML=`
-<section id="library" class="community-block">
- <div class="line-title"><h2>开源资源</h2><button data-destination="resources">示例资源库 ↗</button></div>
- <div class="resource-tabs" role="group" aria-label="资源类别">${tabNames.map((n,i)=>'<button data-kind="'+i+'">'+n+'</button>').join('')}</div>
- <div class="library-stack"></div>
-</section>
+
 <section id="cases" class="community-block">
  <div class="line-title"><h2>工程实践</h2><span>交互示例 · 使用预置数据</span></div>
  <div class="case-grid">${cases.map(([type,title,desc],i)=>`<button data-demo="${i}"><svg viewBox="0 0 150 94" aria-hidden="true" fill="none">${i?'':'<defs><linearGradient id="stress"><stop stop-color="#174aea"/><stop offset=".45" stop-color="#3cdfd3"/><stop offset=".7" stop-color="#ffe27c"/><stop offset="1" stop-color="#ff6857"/></linearGradient></defs>'}${diagrams[i]}</svg><small>${type}</small><strong>${title}</strong><span>${desc}</span><b>体验应用 →</b></button>`).join('')}</div>
@@ -6098,29 +6184,17 @@ content.innerHTML=`
  <a href="https://github.com/FreeCAD/FreeCAD/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22" ${outbound}>FreeCAD · 查找新手任务 ↗</a>
  <button data-go="practice">查看反馈、分享、改进与验证示例 ↓</button></section>
 </div>`;
+
+const keys=['projects','components','data','knowledge'];
+const tab=document.createElement('div');
+tab.className='resource-tabs';tab.setAttribute('role','group');tab.ariaLabel='资源类别';
+tab.innerHTML=tabNames.map((n,i)=>'<button data-kind="'+i+'">'+n+'<span></span></button>').join('');
+let kind=0;
 function showLibrary(i){
- content.querySelectorAll('[data-kind]').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- const stack=content.querySelector('.library-stack');
- if(stack.dataset.domain!==String(domain)){
-  stack.replaceChildren(...tabNames.map((_,kind)=>{
-   const rows=document.createElement('div');
-   rows.className='library-rows';
-   rows.innerHTML=libraryItems(kind);
-   return rows;
-  }));
-  stack.dataset.domain=domain;
- }
- Array.from(stack.children).forEach((rows,j)=>rows.inert=j!==i);
+ kind=i;group=0;page=1;paint();
 }
-function libraryItems(i){
- const guides=['从草图约束到三维零件建模','流体仿真用户指南与算例','OPC UA 客户端和服务器开发','生产计划配置与排程建模','有限元分析手册与求解器说明','时序数据库部署与数据写入','二维绘图工具与图层管理','多领域系统建模与仿真','Java 设备驱动接入指南','约束求解、排程与路径优化','几何内核与拓扑数据结构','数控机床安装与配置'];
- return i?communityCatalog[['','components','data','knowledge'][i]].items.map(([name,detail,use],j)=>domain&&j!==domain-1?'':
- '<button data-demo="'+j+'"><strong>'+name+'</strong><span>'+detail+use+'</span><b>查看示例 →</b></button>').join(''):
- (domain?[[0,4,10],[2,5,8],[3,9]][domain-1]:[0,1,2,9]).map((j,k)=>'<a '+outbound+' href="'+ext(entries[j],0)+'"><strong>'+entries[j][0]+'</strong><span>'+guides[j]+'</span><b>官方文档 ↗</b></a>').join('');
-}
-showLibrary(0);
 function goTo(id){
- if(id==='projects')return browse();if(id==='features')id='library';
+ if(['projects','features','library'].includes(id))return browse();
  if(root.querySelector('.nav-toggle').ariaExpanded==='true')root.querySelector('.nav-toggle').click();
  const dest=root.querySelector('#'+id);
  dest.setAttribute('tabindex','-1');dest.focus({preventScroll:true});
@@ -6135,8 +6209,10 @@ root.addEventListener('click',e=>{
   if(!b.closest('.case-grid')||innerWidth<1100)goTo('build');
  }
 });
-nav.querySelector('[data-nav-content=resources]').outerHTML='<button data-go="library">开源资源</button>';
+nav.querySelector('[data-nav-content=resources]').outerHTML='<button data-go="library">开源资源库</button>';
 nav.querySelector('[data-task="3"]').outerHTML='<button data-go="exchange">交流共建</button>';
+nav.querySelector('.browse-projects').remove();
+nav.querySelector('[data-go=library]').className='browse-projects';
 nav.querySelector('[data-go="library"]').after(nav.querySelector('.cases'),nav.querySelector('[data-go="exchange"]'));
 finder.insertAdjacentHTML('afterend','<div class="jump-links"><button data-go="projects">项目</button><button data-go="library">资源</button><button data-go="cases">实践</button><button data-go="exchange">交流共建</button></div>');
 const bottom=document.createElement('div');
@@ -6246,7 +6322,7 @@ function setStep(i){
 hub.querySelectorAll('[data-step-index]').forEach((b,i)=>b.onclick=()=>setStep(i));
 setStep(0);
 function fitCover(){
- const h=scope.getBoundingClientRect().top-root.getBoundingClientRect().top;
+ const h=section.getBoundingClientRect().top-root.getBoundingClientRect().top;
  if(h>0)root.style.setProperty('--cover',h+'px')
 }
 const resizeStudio=new ResizeObserver(fitCover);
@@ -6277,17 +6353,15 @@ const tasks=[
  ['设备监测',[2,5,8]],
  ['生产排程',[3,9]]
 ];
-const scope=document.createElement('nav');
+const scope=document.createElement('div');
+scope.setAttribute('role','group');
 scope.className='task-scope';scope.setAttribute('aria-label','按工程任务筛选');
 scope.innerHTML='<span>按任务浏览</span>'+tasks.map(([n],i)=>'<button data-scope="'+i+'">'+n+'</button>').join('')+'<button data-go="library">资源</button><button data-go="cases">案例</button><button data-go="exchange">交流</button>';
-const resources=content.querySelector('#library');
+
 const feedback=content.querySelector('#exchange');
 const practice=content.querySelector('#cases');
 const deckItems=[...practice.querySelectorAll('[data-demo]')];
-const tab=content.querySelector('.resource-tabs');
-const spotlight=document.createElement('div');
-spotlight.className='focus-actions';
-practice.append(spotlight);
+
 const mobileReview=document.createElement('button');
 mobileReview.className='mobile-review';mobileReview.textContent='填写复核意见';
 mobileReview.onclick=()=>review('双孔连接板网格复核',true);
@@ -6295,11 +6369,11 @@ const plateActions=document.createElement('div');
 plateActions.className='plate-tools';
 plateActions.innerHTML='<strong>双孔连接板</strong><span>表面网格 · OBJ</span><button>原版 480</button><button>加密版 768</button>';
 plateActions.append(mobileReview);
-resources.append(plateActions);
+
 plateActions.querySelectorAll('button').forEach((b,i)=>{if(i<2)b.onclick=()=>{setStep(i);hub.querySelector('.explain button').click()}});
 function redrawScope(){
  root.querySelector('#resources').dispatchEvent(new CustomEvent('resource-scope',{detail:Math.max(0,domain-1)}));
- spotlight.hidden=false;
+
  scope.querySelectorAll('[data-scope]').forEach((b,i)=>b.setAttribute('aria-pressed',i===domain));
  deckItems.forEach(b=>b.hidden=false);
  practice.classList.toggle('focused',!!domain);
@@ -6310,17 +6384,11 @@ function redrawScope(){
  talk.innerHTML='<div class="line-title"><h2>技术交流</h2>'+taskButton(2)+'</div>'+list.map(i=>link(ext(entries[i],2),entries[i][0]+' · '+askType(entries[i]))).join('');
  join.innerHTML='<div class="line-title"><h2>社区共建</h2>'+taskButton(3)+'</div><button data-report>整理问题与复现步骤</button><button data-task="5">新手参与指南</button>';
  join.querySelector('[data-report]').onclick=()=>review(tasks[domain][0]+' · 问题反馈');
- spotlight.innerHTML=domain?'<strong>从示例到复用</strong><span>'+communityCatalog.knowledge.items[domain-1][2]+'</span><button>查看相关数据</button><button>整理反馈</button>':'';
- if(domain){
-  const bs=spotlight.querySelectorAll('button');
-  bs[0].onclick=()=>{showLibrary(2);goTo('library')};
-  bs[1].onclick=()=>review(cases[domain-1][1]+' · 实践记录');
-  root.querySelectorAll('#build .needs button')[domain-1].click()
- }
+ if(domain)root.querySelectorAll('#build .needs button')[domain-1].click()
 }
 function chooseDomain(i){
  domain=i;group=0;query=mainQuery.value='';page=1;
- redrawScope();showLibrary(0);paint();scope.scrollIntoView({block:'start'});fitCover()
+ redrawScope();showLibrary(kind);section.scrollIntoView({block:'start'});fitCover()
 }
 scope.querySelectorAll('[data-scope]').forEach((b,i)=>b.onclick=()=>chooseDomain(i));
 redrawScope();
@@ -6348,10 +6416,11 @@ finder.addEventListener('focusout',e=>{if(!finder.contains(e.relatedTarget))quic
 // Use the live scene nodes so that changing sections preserves the workbench.
 const [resourceScene,appScene,reviewScene]=['resources','build','practice'].map(id=>root.querySelector('#'+id));
 const workbench=practice.querySelector('.case-grid');
-const panels=[resources,practice,feedback];
+const panels=[null,practice,feedback];
 const panelTitles=['开源资源','工程实践','交流共建'];
 panels.forEach((panel,i)=>{
  const scene=[resourceScene,appScene,reviewScene][i];
+ if(!i){scene.querySelector(".flow-copy").remove();return}
  const copy=document.createElement('div');
  copy.className='workspace-copy';
  const title=document.createElement('h2');
@@ -6365,7 +6434,14 @@ panels.forEach((panel,i)=>{
 });
 features.hidden=true;
 root.querySelector('.flow-rail').hidden=true;
-resources.querySelector('h2').insertAdjacentHTML('afterend','<button class="open-catalog" data-destination="resources">搜索示例资源</button>');
+const heading=document.createElement('div');
+heading.id='library';
+heading.append(section.querySelector('h2'),scope);
+section.prepend(heading,tab);
+pages.setAttribute('aria-label','资源翻页');
+const related=document.createElement('details');
+related.className='related';
+workbench.after(related);
 const workbook=document.createElement('details');
 workbook.className='workbook';
 workbook.innerHTML='<summary>网格练习 · 双孔连接板</summary>';
@@ -6379,14 +6455,16 @@ function reflectScene(){
  const i=[...appScene.querySelectorAll('.needs button')].findIndex(b=>b.ariaPressed==='true');
  if(i<0)return;
  workbook.hidden=i!==0;
- // A local example choice must not change the global task filter.
- spotlight.hidden=!!domain&&domain!==i+1;
+ const refs=tasks[i+1][1].map(j=>link(url(entries[j]),entries[j][0],false)).join('');
+ related.innerHTML='<summary>查看相关资源</summary><div><strong>参考项目</strong>'+refs+'</div>'+keys.slice(1).map((key,j)=>'<button data-related="'+(j+1)+'"><span>'+tabNames[j+1]+' · 示例</span>'+communityCatalog[key].items[i][0]+'</button>').join('')+'<button data-record>整理实践反馈</button>';
+ related.querySelectorAll('[data-related]').forEach(b=>b.onclick=()=>{kind=+b.dataset.related;chooseDomain(i+1)});
+ related.querySelector('[data-record]').onclick=()=>review(cases[i][1]+' · 实践记录');
  deckItems.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
 }
 new MutationObserver(reflectScene).observe(appScene.querySelector('.needs'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
 reflectScene();
 const controls=document.createElement('div');controls.className='project-display';
-controls.innerHTML='<select aria-label="项目排序"><option value="default">默认排序</option><option value="name">名称 A–Z</option><option value="saved">收藏优先</option></select><button aria-label="卡片视图" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg></button><button aria-label="列表视图" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M2 4h2M7 4h11M2 10h2M7 10h11M2 16h2M7 16h11"/></svg></button>';
+controls.innerHTML='<select aria-label="资源排序"><option value="default">默认排序</option><option value="name">按名称</option><option value="saved">收藏优先</option></select><button aria-label="卡片视图" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg></button><button aria-label="列表视图" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M2 4h2M7 4h11M2 10h2M7 10h11M2 16h2M7 16h11"/></svg></button>';
 section.querySelector('.project-tools').append(controls);
 controls.querySelector('select').onchange=e=>{sorting=e.target.value;page=1;paint()};
 controls.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
@@ -6395,42 +6473,24 @@ controls.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
 });
 scope.querySelectorAll('[data-go]').forEach(b=>b.remove());
 hero.querySelector('p').textContent='发现工业软件，和同行共享工程经验';
-mainQuery.placeholder='搜索项目、组件或工程案例';
+mainQuery.placeholder='搜索项目、组件、数据、知识';
 finder.append(quick);
-const field=document.createElement('canvas');
-field.className='contours';field.ariaHidden='true';root.prepend(field);
-let phase=0,last=0;
-function contours(){
- const w=field.clientWidth,h=field.clientHeight;
- if(!w||!h)return;
- const ratio=Math.min(1.6,devicePixelRatio);
- if(field.width!==Math.round(w*ratio)||field.height!==Math.round(h*ratio)){
-  field.width=Math.round(w*ratio);field.height=Math.round(h*ratio)
- }
- const g=field.getContext('2d');
- g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,w,h);
- for(let side=0;side<2;side++){
-  g.save();
-  if(side){g.translate(w,0);g.scale(-1,1)}
-  const gr=g.createLinearGradient(0,0,w*.48,0);
-  gr.addColorStop(0,'#335fdb80');gr.addColorStop(.48,'#668dfab0');gr.addColorStop(.82,'#809bff36');gr.addColorStop(1,'#bacdff00');
-  g.strokeStyle=gr;
-  const drift=Math.sin(phase+side*2)*.04;
-  for(let j=0;j<=74;j++){
-   const f=j/74;
-   g.beginPath();g.moveTo(-w*.06,h*(.28+.54*f+.1*side+drift));
-   g.bezierCurveTo(w*(.14+.1*f),h*(.15+.82*f+drift),w*(.13+f*.16),h*(1.17-.96*f+side*.16),w*.5,h*(.71+.16*f-drift));
-   g.lineWidth=j%7===0?1.15:.65;g.globalAlpha=.27+.43*Math.sin(f*3.14);g.stroke()
-  }
-  g.restore()
- }
+function placeResourceScene(){
+ if(compact.matches)section.after(resourceScene);
+ else hero.after(resourceScene);
 }
-new ResizeObserver(contours).observe(field);
-function animateContours(t){
- if(!motion.matches&&!document.hidden&&scrollY<innerHeight&&t-last>60){phase+=.023;last=t;contours()}
- requestAnimationFrame(animateContours)
-}
-requestAnimationFrame(animateContours);
+compact.addEventListener('change',placeResourceScene);
+root.addEventListener('click',e=>{
+ const b=e.target.closest('[data-library]');
+ if(!b)return;
+ root.querySelector('.expanded .sample-close')?.click();
+ browse('',Math.max(0,keys.indexOf(b.dataset.library)));
+});
+// Match the default desktop card grid without fixing text or mobile heights.
+new ResizeObserver(()=>{
+ if(!compact.matches&&grid.matches('.full-set:not(.examples,.as-list)')&&grid.offsetHeight)
+  section.style.setProperty('--card-grid-height',grid.offsetHeight+'px');
+}).observe(grid);
 
 place();paint();
 if(location.hash==='#projects')requestAnimationFrame(()=>browse());
