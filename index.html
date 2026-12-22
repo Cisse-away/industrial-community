@@ -4974,6 +4974,16 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
   & #library .resource-tabs button{padding:7px 5px;font-size:clamp(12px,1vw,16px);border-radius:7px}
   & #library .library-rows,& #exchange .workspace-copy section{background:none;border:0;border-radius:0;padding:0}
   & #library .library-rows>:is(button,a){grid-template-columns:1fr auto;padding:13px 0;gap:4px;border-bottom:1px solid #dfe6f0}
+  /* Overlap the four lists so the tallest sets the shared desktop height. */
+  & #library .library-rows[inert]{display:none}
+  @media(min-width:1100px){
+   & #library .workspace-copy{align-self:stretch;display:flex;flex-direction:column}
+   & #library .resource-tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+   & #library .library-stack{display:grid;flex:1;grid-template-columns:minmax(0,1fr)}
+   & #library .library-rows,& #library .library-rows[inert]{display:grid;grid-area:1/1;grid-auto-rows:1fr}
+   & #library .library-rows[inert]{visibility:hidden}
+   & #library .library-rows>:is(button,a){align-content:center;padding-block:10px}
+  }
   & #library .library-rows span{grid-row:2;grid-column:1/-1;font-size:13px}
   & #library .library-rows strong{font-size:16px}
   & #cases .case-grid{grid-template-columns:1fr;gap:6px}
@@ -5077,7 +5087,7 @@ const titles=['开源资源共建','AI 辅助构建','工程实践与贡献'];
 const rail=document.createElement('nav');
 rail.className='flow-rail';rail.ariaLabel='页面定位';
 root.append(rail);
-let current=0, exitView, refreshResources,refreshPractice;
+let current=0, exitView,refreshPractice;
 for(const [i,id] of ['resources','build','practice'].entries()){
  {
   const section=document.createElement('section');
@@ -5202,7 +5212,7 @@ const sheets=scenarios.map(([name,task,shortTask],j)=>{
  const activate=()=>{
   if(stage!==1)return;
   clearTimeout(hoverTimer);
-  if(scene!==j){current=scene=j;show(1);refreshResources();refreshPractice()}
+  if(scene!==j){current=scene=j;show(1);refreshPractice()}
  };
  title.onpointerenter=e=>{if(e.pointerType==='mouse')hoverTimer=setTimeout(activate,120)};
  title.onpointerleave=()=>clearTimeout(hoverTimer);
@@ -5768,7 +5778,9 @@ sp.addEventListener('click',e=>{if(e.isTrusted||!e.target.closest('.sw-nav'))pau
 sp.addEventListener('focusin',pause);
 let visible=false;
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){draw();if(!motion.matches&&!sections[stage].dataset.seen){sections[stage].dataset.seen=1;sections[stage].animate([{opacity:.85,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:300,easing:"ease-out"})}}}).observe(sp);
-if(stage===0)refreshResources=()=>{scene=current;show(0)};
+if(stage===0)sections[0].addEventListener('resource-scope',({detail})=>{
+ if(scene!==detail){scene=detail;show(0)}
+});
 if(stage===2){
  const miniature=document.createElement('div');miniature.className='deck';miniature.inert=true;sp.insertBefore(miniature,sp.lastChild);
  const source=views[1].querySelector('.deck');
@@ -6072,7 +6084,7 @@ content.innerHTML=`
 <section id="library" class="community-block">
  <div class="line-title"><h2>开源资源</h2><button data-destination="resources">示例资源库 ↗</button></div>
  <div class="resource-tabs" role="group" aria-label="资源类别">${tabNames.map((n,i)=>'<button data-kind="'+i+'">'+n+'</button>').join('')}</div>
- <div class="library-rows"></div>
+ <div class="library-stack"></div>
 </section>
 <section id="cases" class="community-block">
  <div class="line-title"><h2>工程实践</h2><span>交互示例 · 使用预置数据</span></div>
@@ -6088,9 +6100,21 @@ content.innerHTML=`
 </div>`;
 function showLibrary(i){
  content.querySelectorAll('[data-kind]').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- const rows=content.querySelector('.library-rows');
+ const stack=content.querySelector('.library-stack');
+ if(stack.dataset.domain!==String(domain)){
+  stack.replaceChildren(...tabNames.map((_,kind)=>{
+   const rows=document.createElement('div');
+   rows.className='library-rows';
+   rows.innerHTML=libraryItems(kind);
+   return rows;
+  }));
+  stack.dataset.domain=domain;
+ }
+ Array.from(stack.children).forEach((rows,j)=>rows.inert=j!==i);
+}
+function libraryItems(i){
  const guides=['从草图约束到三维零件建模','流体仿真用户指南与算例','OPC UA 客户端和服务器开发','生产计划配置与排程建模','有限元分析手册与求解器说明','时序数据库部署与数据写入','二维绘图工具与图层管理','多领域系统建模与仿真','Java 设备驱动接入指南','约束求解、排程与路径优化','几何内核与拓扑数据结构','数控机床安装与配置'];
- rows.innerHTML=i?communityCatalog[['','components','data','knowledge'][i]].items.map(([name,detail,use],j)=>domain&&j!==domain-1?'':
+ return i?communityCatalog[['','components','data','knowledge'][i]].items.map(([name,detail,use],j)=>domain&&j!==domain-1?'':
  '<button data-demo="'+j+'"><strong>'+name+'</strong><span>'+detail+use+'</span><b>查看示例 →</b></button>').join(''):
  (domain?[[0,4,10],[2,5,8],[3,9]][domain-1]:[0,1,2,9]).map((j,k)=>'<a '+outbound+' href="'+ext(entries[j],0)+'"><strong>'+entries[j][0]+'</strong><span>'+guides[j]+'</span><b>官方文档 ↗</b></a>').join('');
 }
@@ -6274,6 +6298,8 @@ plateActions.append(mobileReview);
 resources.append(plateActions);
 plateActions.querySelectorAll('button').forEach((b,i)=>{if(i<2)b.onclick=()=>{setStep(i);hub.querySelector('.explain button').click()}});
 function redrawScope(){
+ root.querySelector('#resources').dispatchEvent(new CustomEvent('resource-scope',{detail:Math.max(0,domain-1)}));
+ spotlight.hidden=false;
  scope.querySelectorAll('[data-scope]').forEach((b,i)=>b.setAttribute('aria-pressed',i===domain));
  deckItems.forEach(b=>b.hidden=false);
  practice.classList.toggle('focused',!!domain);
@@ -6353,9 +6379,8 @@ function reflectScene(){
  const i=[...appScene.querySelectorAll('.needs button')].findIndex(b=>b.ariaPressed==='true');
  if(i<0)return;
  workbook.hidden=i!==0;
- if(domain&&domain!==i+1){
-  domain=i+1;group=0;page=1;redrawScope();showLibrary(0);paint()
- }
+ // A local example choice must not change the global task filter.
+ spotlight.hidden=!!domain&&domain!==i+1;
  deckItems.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
 }
 new MutationObserver(reflectScene).observe(appScene.querySelector('.needs'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
