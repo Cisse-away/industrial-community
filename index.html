@@ -5584,31 +5584,31 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  & .middle-content>.hero h1{font-size:5.05vw;letter-spacing:.03em;line-height:1.2;margin:0}
  & .hero h1 b{background:linear-gradient(90deg,#def7ff,#9aedff);background-clip:text}
  & .hero>p{font-size:2vw;margin:1.4vw 0 3vw}
- & .project-finder form{height:4.4vw;border-radius:10px;padding:0 0 0 1vw}
- & .project-finder input{font-size:1.45vw}
+ & .project-finder form{height:clamp(48px,4vw,60px);border-radius:10px;padding:0 0 0 1vw}
+ & .project-finder input{font-size:clamp(14px,1.12vw,16px)}
  & #sp{height:calc(46.4vw - 20px)}
  &.static20 #sp canvas{opacity:0}
  &.static20 #sp .robot20:after{position:absolute;content:"";width:111%;right:-8%;top:50%;aspect-ratio:397/323;transform:translateY(-51%);background:var(--ref20) right 4.1%/182.37% auto no-repeat;mask-image:linear-gradient(90deg,transparent,black 4%),linear-gradient(transparent,black 4%,black 96%,transparent);mask-composite:intersect}
  & #projects .project-grid{gap:1vw}
  & #projects .mark{width:4.05vw;height:4.05vw;background:none}
- & #projects .project-grid:not(.as-list) .project{padding:2.2vw 2vw 0}
- & #projects .project-grid:not(.as-list) .project>div{gap:1.7vw}
- & #projects .project-grid:not(.as-list) .project h3{font-size:2vw}
- & #projects .project-grid:not(.as-list) .project p{margin:.7vw 0 .7vw 5.75vw;min-height:0;font-size:1.4vw;line-height:1.5}
- & #projects .project-grid:not(.as-list) .project small{margin-left:5.75vw;font-size:1.33vw}
+ & #projects .project-grid:not(.as-list) .project{padding:clamp(22px,1.8vw,30px) 2vw 0}
+ & #projects .project-grid:not(.as-list) .project>div{gap:1.3vw}
+ & #projects .project-grid:not(.as-list) .project h3{font-size:21px}
+ & #projects .project-grid:not(.as-list) .project p{margin:.7vw 0 .7vw calc(clamp(36px,3vw,48px) + 1.3vw);min-height:0;font-size:clamp(14px,1vw,17px);line-height:1.65}
+ & #projects .project-grid:not(.as-list) .project small{margin-left:calc(clamp(36px,3vw,48px) + 1.3vw);font-size:13px}
  & #projects .repo-actions{margin:1.5vw 3vw 1.6vw}
- & #projects .repo-actions :is(button,a){font-size:1.4vw}
+ & #projects .repo-actions :is(button,a){font-size:13px}
  & #projects [data-save] svg{width:1.85vw;height:1.85vw}
  & .banner20{aspect-ratio:3.23;min-height:300px}
  & .banner20.poster20:after{content:"";position:absolute;inset:0 0 0 29%;background:var(--aero20) center top/100% 201% no-repeat;mask-image:linear-gradient(90deg,transparent,black 15%);cursor:pointer}
- & .copy20 h3{font-size:3.1vw}
- & .copy20 p,& .copy20 button,& .head20 button,& .more20 button,& .tabs20 button{font-size:1.65vw}
+ & .copy20 h3{font-size:clamp(25px,2vw,36px)}
+ & .copy20 p,& .copy20 button,& .head20 button,& .more20 button,& .tabs20 button{font-size:15px}
  & .reading>button:before{display:block;content:"";width:100%;aspect-ratio:2.14;background:var(--aero20) center bottom/100% 210%;border-radius:12px;margin-bottom:12px}
- & .reading strong{font-size:2.65vw}
+ & .reading strong{font-size:clamp(20px,1.55vw,26px)}
  & .reading>div{border-left:1px solid #d0dded;padding-left:3vw}
- & .reading h3{font-size:2.5vw}
+ & .reading h3{font-size:21px}
  & .reading>div>button,& .gallery20 strong{font-size:1.8vw}
- & .reading span,& .gallery20 span{font-size:1.5vw;margin:0}
+ & .reading span,& .gallery20 span{font-size:14px;margin:0}
  & .gallery20.show20>div>button:before{content:"";display:block;width:100%;aspect-ratio:1.45;background:var(--models20) 0 0/200% 200%;mix-blend-mode:multiply}
  & .gallery20.show20>div:nth-child(2)>button:before{background-position:100% 0}
  & .gallery20.show20>div:nth-child(3)>button:before{background-position:0 100%}
@@ -5621,56 +5621,58 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 #assembly-refined#assembly-refined#assembly-refined.cobalt-home:not(.presenting){
  & .middle-content>.hero p{white-space:nowrap;max-width:none;color:#e0ebf8;margin:1vw 0 2vw}
  & .hero .project-finder{max-width:none;width:100%}
- & .hero .project-finder form button{height:100%;font-size:1.55vw}
+ & .hero .project-finder form button{height:100%;font-size:15px}
  & #sp,& #sp .robot20{overflow:visible!important}
  &.static20 #sp .robot20:after{width:109%;right:-6%;transform:translateY(-51%);mask-image:linear-gradient(90deg,transparent,black 3%,black 95%,transparent),linear-gradient(transparent,black 4%,black 92%,transparent 99%)}
- & #projects .project-grid .project .mark:has(svg){background:transparent!important;padding:0;width:4.1vw;height:4.1vw}
+ & #projects .project-grid .project .mark:has(svg){background:transparent!important;padding:0;width:clamp(36px,3vw,48px);height:clamp(36px,3vw,48px)}
  & #projects .project-grid .project .mark svg{stroke:none;max-width:none;width:100%;height:100%}
- & #projects .filters button{font-size:1.43vw;padding-inline:.9vw}
- & #projects .more20 button,& #projects .project-tools :is(select,button){font-size:1.41vw}
+ & #projects .filters button{font-size:14px;padding-inline:.9vw}
+ & #projects .more20 button,& #projects .project-tools :is(select,button){font-size:14px}
  & #work .tabs20{justify-content:space-evenly}
  & .gallery20.show20>div>button:before{background-size:220% 210%;aspect-ratio:1.24}
  & .reading>div>button span{display:flex;align-items:center;gap:6px}
  & .reading>button span{margin-top:1.1vw}
- & .reading i{display:inline-grid;place-items:center;width:4vw;height:4vw;padding:0;font-style:normal}
+ & .reading i{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;font-style:normal}
  & #join{background:#0b1929}
- & #join .join20 button{font-size:1.85vw}
+ & #join .join20 button{font-size:17px}
  & #join .foot20 button{font-size:1.48vw}
  & #community-content{padding-bottom:3vw}
 }
 @media(min-width:1000px){
 #assembly-refined#assembly-refined#assembly-refined.cobalt-home:not(.presenting){
- --title20:3.85vw;--space20:7vw;
+ --title20:clamp(26px,2.2vw,42px);--space20:clamp(64px,6vw,104px);
  & .middle-content>.hero{transform:translate(0.45vw,-3vw)}
- & .middle-content>.hero h1{font-size:5.2vw;letter-spacing:.04em}
- & .middle-content>.hero p{font-size:2.3vw}
- & .brand{font-size:1.98vw}
+ & .middle-content>.hero h1{font-size:clamp(50px,min(5vw,7.65vh),88px);letter-spacing:.015em}
+ & .middle-content>.hero p{font-size:16px}
+ & .brand{font-size:clamp(19px,1.45vw,25px)}
  & .brand img{width:4vw}
  & .home-nav{gap:2.65vw}
- & .home-nav button{font-size:1.5vw}
+ & .home-nav button{font-size:clamp(12px,.96vw,15px)}
  &.static20 #sp .robot20:after{width:106%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent 1%,black 4%,black 95%,transparent),linear-gradient(transparent,black 4%,black 94%,transparent)}
- & #projects #library{margin-bottom:2.9vw}
- & #projects .project-grid{margin-top:2.7vw}
- & #projects .project-grid:not(.as-list) .repo-item{min-height:20vw;display:flex;flex-direction:column;justify-content:space-between}
- & #projects .project-grid:not(.as-list) .repo-actions{margin-bottom:2.2vw}
- & #projects .project-end{margin-top:3.4vw}
- & #projects .project-end nav button{font-size:1.55vw;min-width:3.6vw;height:3.6vw}
- & .head20{margin-bottom:4.2vw}
+ & #projects #library{margin-bottom:24px}
+ & #projects .project-grid{margin-top:22px}
+ & #projects .project-grid:not(.as-list) .repo-item{min-height:clamp(202px,16vw,250px);display:flex;flex-direction:column;justify-content:space-between}
+ & #projects .project-grid:not(.as-list) .repo-actions{margin-bottom:clamp(16px,1.4vw,22px)}
+ & #projects .project-end{margin-top:30px}
+ & #projects .project-end nav button{font-size:14px;min-width:38px;height:38px}
+ & .head20{margin-bottom:clamp(30px,2.7vw,48px)}
  & #assets .head20{margin-bottom:2.1vw}
  & #assets .tabs20{gap:3.8vw}
- & #work .tabs20 button{font-size:1.9vw;padding:1.6vw;border-width:3px}
- & #work{padding-top:8.3vw}
+ & #work .tabs20 button{font-size:17px;padding:16px;border-width:3px}
+ & #work{padding-top:var(--space20)}
  & .gallery20{margin-top:3.2vw}
  & .gallery20.show20>div>button:before{background-size:236% 200%;aspect-ratio:1.13}
- & .gallery20 strong,& .reading>div>button{font-size:1.95vw}
+ & .gallery20 strong,& .reading>div>button{font-size:17px}
  & .reading>div{padding-bottom:4vw}
+ & .reading i svg{width:24px;height:24px}
+ & #assets .tabs20 button{font-size:17px}
  & .reading i{background:#072445;color:#6dc9ff}
  & #learn [data-do=write] svg{display:inline-block;vertical-align:middle}
- & #learn [data-do=ask]{padding:.8vw 2.3vw}
+ & #learn [data-do=ask]{padding:10px 23px}
  & #join{padding-block:3vw 2vw}
  & .join20{margin-bottom:3vw}
- & #join .foot20{padding-top:1.8vw;font-size:1.8vw}
- & #join .foot20 button{font-size:1.65vw}
+ & #join .foot20{padding-top:1.8vw;font-size:18px}
+ & #join .foot20 button{font-size:14px}
 }
 }
 
@@ -5678,16 +5680,16 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  & .gallery20.show20>div:nth-child(odd)>button:before{background-position-x:7%}
  & .gallery20.show20>div:nth-child(even)>button:before{background-position-x:93%}
  & .foot20 strong,& .brand{display:flex;align-items:center;gap:1vw}
- & .brand svg,& .foot20 strong svg{width:4vw;height:2.6vw}
+ & .brand svg,& .foot20 strong svg{width:clamp(32px,2.8vw,44px);height:28px}
  & #projects .project-grid:not(.as-list) .project{display:block}
  & #projects .project-grid:not(.as-list) .project small{display:block;margin-top:1vw;text-align:left}
  & #projects .project-grid:not(.as-list) .project p{height:auto}
  & #projects .filters button{border:0}
- & #assets{padding-top:8vw}
+ & #assets{padding-top:var(--space20)}
  & .gallery20 strong{margin-top:1vw}
  & #join{padding-bottom:3vw}
- & .copy20 div:nth-of-type(2){margin-top:3.3vw}
- & .copy20 div:nth-of-type(2) button:first-child{padding:1vw 2.7vw}
+ & .copy20 div:nth-of-type(2){margin-top:30px}
+ & .copy20 div:nth-of-type(2) button:first-child{padding:12px 26px}
  & .reading>button span{margin-top:1.6vw}
  & .reading>button:before{margin-bottom:1.4vw}
  & .hero .project-finder form{border-color:#c4cfda}
