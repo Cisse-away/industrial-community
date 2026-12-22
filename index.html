@@ -5133,7 +5133,8 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
  background:
   radial-gradient(ellipse 48% 84% at 76% 52%,#18336180,transparent 83%) top center/100% var(--cover,500px) no-repeat,
   linear-gradient(106deg,#07090f 12%,#0a1020 72%,#090e1b) top center/100% var(--cover,500px) no-repeat,
-  #f8faff!important;
+  radial-gradient(ellipse 62% 120px at 76% var(--cover,500px),#d8e8fbc9,transparent),
+  linear-gradient(to bottom,#ecf1f7 var(--cover,500px),#f5f7fa calc(var(--cover,500px) + 190px))!important;
  & >header{border-color:#dceaff22}
  & .brand,& .home-nav>button:not(.account-register){color:#f1f6ff}
  & .brand img{filter:brightness(0) invert(1)}
@@ -5182,6 +5183,73 @@ new MutationObserver(sync).observe(journey,{attributes:true,attributeFilter:['da
 }
 @media(max-width:359px){
  #assembly-refined#assembly-refined.cobalt-home:not(.presenting) .project-finder input::placeholder{font-size:12px}
+}
+/* Light reading surface with the masthead's navy controls and ice-blue details. */
+#assembly-refined#assembly-refined.cobalt-home{
+ &.presenting .site-foundation{display:none}
+ &:not(.presenting){
+  --ink-deep:#111827;--action:#2856a8;--rule:#d8e0ea;
+  padding-bottom:0;
+  & :is(#projects,#community-content){--accent:var(--action);--project-blue:var(--action)}
+  & #projects #project-title,& #community-content .workspace-copy>h2,& #projects .project h3,& #cases .case-grid strong{color:var(--ink-deep)}
+  & #projects{border-top:1px solid #cadcf2}
+  & #projects .resource-tabs{border-color:#cbd6e4}
+  & #projects .resource-tabs button[aria-pressed=true]{color:#11243e;border-color:#214b81}
+  & #projects .resource-tabs button[aria-pressed=true] span{color:var(--action)}
+  & #projects .repo-item,& #exchange .workspace-copy section{background:#fff;border-color:var(--rule);box-shadow:0 2px 4px #13294304}
+  & #projects .repo-item:hover,& #projects .repo-item:focus-within{border-color:#94afce;box-shadow:0 6px 20px #1f365712}
+  & #projects .project svg:first-child{color:#203958;background:#edf3fa}
+  & #projects .repo-actions{border-color:#e3e8ef}
+  & #projects .repo-actions a,& #projects .project-display select{color:#354864}
+  & #projects .repo-actions a:hover,& #projects .references a,& #projects .repo-actions [data-demo],& #projects .clear-query{color:var(--action)}
+  & #projects :is(.filters,.project-display) button[aria-pressed=true],& #projects .clear-query{background:#dce8f6;color:#162f50}
+  & #projects button:hover:not(:disabled):not([aria-pressed=true]):not([aria-current]){color:#244f84;background:#e9f0f8}
+  & #projects .task-scope button[aria-pressed=true],& #projects nav button[aria-current]{background:#142238;color:white}
+  & #community-content .community-block{border-color:var(--rule)}
+  & #community-content .scene-expand{color:#293c57;background:#ffffff8c;border-color:#c7d2e1}
+  & #community-content .scene-expand:hover{background:#e3edf9}
+  & #community-content .flow-view>canvas{filter:hue-rotate(-10deg) saturate(.82)}
+  & #cases .case-grid button[aria-pressed=true]{background:white;border-color:#b3c7df;box-shadow:inset 3px 0 #264f7c}
+  & #cases .case-grid button:hover{background:white;border-color:#b3c7df}
+  & #cases .case-grid button[aria-pressed=true] strong,& #cases summary,& .related :is(a,button),& #exchange .line-title button{color:#244f84}
+  & #community-content .flow-view :is(.sheet-title,.ways button,.choices button)[aria-pressed=true]{background:linear-gradient(115deg,#122137,#233e61);border-color:#213b5d;color:#fff;box-shadow:0 4px 12px #1221371a}
+  & #community-content .ways button[aria-pressed=true] :is(svg,small){color:#b9dcff}
+  & #community-content .flow-view .needs button[aria-pressed=true]{border-color:#94adce;background:#e6eff9;color:#193a64}
+  & #community-content .matches i,& #community-content .library-link strong{color:#28568c}
+  & #exchange .workspace-copy section{padding:16px 22px}
+  & #exchange .workspace-copy section+section{margin-top:12px}
+  & #exchange .line-title{margin-top:0}
+  & #exchange .workspace-copy section>:is(a,button){border-color:var(--rule)}
+  & #exchange .workspace-copy section>:is(a,button):hover{background:#eff5fc;color:#214b81}
+  & .site-foundation{
+   --gutter:clamp(18px,5vw,108px);
+   align-self:stretch;margin-inline:calc(-1 * var(--gutter));padding:28px var(--gutter);
+   background:radial-gradient(ellipse 60% 170% at 76% 0,#142540,transparent),#080b13;
+   display:flex;justify-content:space-between;align-items:center;gap:18px;
+  }
+  & .site-foundation .quick-footer,& .site-foundation .governance-foundation{margin:0;padding:0;border:0;width:auto;display:flex;align-items:center;justify-content:center}
+  & .site-foundation .quick-footer{gap:clamp(16px,2vw,34px)}
+  & .site-foundation .quick-footer :is(button,a){color:#e8f1ff;font-size:14px}
+  & .site-foundation .quick-footer :is(button,a):hover{background:none;color:#a8d2ff}
+  & .site-foundation .governance-foundation{gap:12px}
+  & .site-foundation .governance-foundation strong{display:flex;align-items:center;gap:6px;color:#cddef5}
+  & .site-foundation .governance-foundation strong::before{filter:brightness(0) invert(1);opacity:.8}
+  & .site-foundation .governance-foundation span{color:#adbed5}
+  @media(max-width:1099px){
+   & #exchange .workspace-copy section+section{margin-top:0}
+  }
+  & #community-content .example b{background:#e3edf9;color:#244f84}
+  @media(max-width:960px){
+   & .site-foundation{flex-direction:column;gap:14px}
+   & .site-foundation .quick-footer{gap:12px}
+   & .site-foundation .quick-footer :is(button,a){font-size:12px}
+   & .site-foundation .governance-foundation{gap:6px}
+  }
+  @media(max-width:720px){
+   & #exchange .workspace-copy section{padding:14px 16px}
+   & #exchange .workspace-copy section+section{margin-top:12px}
+  }
+ }
 }
 </style>
 <script>(()=>{
@@ -6275,6 +6343,11 @@ const bottom=document.createElement('div');
 bottom.className='quick-footer';
 bottom.innerHTML='<button data-task="5">新手入门</button><button data-task="2">问题反馈</button><button data-task="3">参与贡献</button><a href="#assembly-refined">回到顶部 ↑</a>';
 governance.before(bottom);
+const foundation=document.createElement('div');
+foundation.className='site-foundation';
+foundation.setAttribute('role','contentinfo');
+governance.before(foundation);
+foundation.append(bottom,governance);
 
 // A transparent, reproducible geometry example. No solver or server is involved.
 const hub=document.createElement('div');
